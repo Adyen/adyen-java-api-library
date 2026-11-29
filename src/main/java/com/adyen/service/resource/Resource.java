@@ -31,8 +31,10 @@ import com.adyen.model.ApiError;
 import com.adyen.model.RequestOptions;
 import com.adyen.service.exception.ApiException;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
+import org.apache.hc.core5.net.PercentCodec;
 
 public class Resource {
   protected String endpoint;
@@ -210,7 +212,11 @@ public class Resource {
       }
 
       String varName = endpoint.substring(beginVar + 1, endVar);
-      path.append(params.get(varName));
+      String value = params.get(varName);
+      if (".".equals(value) || "..".equals(value)) {
+        throw new IllegalArgumentException("Invalid value for path parameter: " + varName);
+      }
+      path.append(PercentCodec.encode(value, StandardCharsets.UTF_8));
       i = endVar + 1;
 
     } while (i < endpoint.length());
