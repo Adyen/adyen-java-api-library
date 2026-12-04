@@ -2,7 +2,10 @@ name: Automated Release Preparation
 
 # This workflow runs automatically when a pull request is merged into the main branch.
 # It prepares the next release by creating or updating a "Release PR" with the new version and changelog.
-# The final release publication, which triggers the 'publish.yml' workflow, happens when that "Release PR" is merged.
+# Merging the Release PR itself never runs this workflow, so nothing is published by accident:
+# publishing stays manual and unchanged, via a workflow dispatch with "Publish Github release
+# for the current version" ticked, which creates the GitHub release and triggers the existing
+# 'publish.yml' workflow.
 on:
   workflow_dispatch:
     inputs:
@@ -16,6 +19,12 @@ on:
         type: boolean
         default: false
         description: "Publish Github release for the current version"
+  # Monitor pull request events
+  pull_request:
+    types:
+      - closed
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -24,10 +33,13 @@ permissions:
 jobs:
   release:
     # 1. Allow manual dispatch
-    # 2. OR (If it's a PR, it must be merged AND from the same repository)
+    # 2. OR (If it's a PR, it must be merged AND from the same repository AND not the Release PR itself)
     if: |
       github.event_name == 'workflow_dispatch' || 
-      (github.event.pull_request.merged == true && github.event.pull_request.head.repo.full_name == github.repository)
+      (github.event.pull_request.merged == true &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       !contains(github.event.pull_request.labels.*.name, 'release') &&
+       !startsWith(github.event.pull_request.head.ref, 'promote/'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
