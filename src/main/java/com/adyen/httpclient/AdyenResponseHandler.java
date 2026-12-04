@@ -21,7 +21,7 @@
 package com.adyen.httpclient;
 
 import java.io.IOException;
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,7 +51,7 @@ public class AdyenResponseHandler implements HttpClientResponseHandler<AdyenResp
   private Map<String, List<String>> getHeaders(Header[] allHeaders) {
     Map<String, List<String>> headers = new HashMap<>();
     for (Header header : allHeaders) {
-      headers.put(header.getName(), Collections.singletonList(header.getValue()));
+      headers.computeIfAbsent(header.getName(), k -> new ArrayList<>()).add(header.getValue());
     }
     return headers;
   }
