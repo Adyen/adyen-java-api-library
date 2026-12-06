@@ -22,9 +22,9 @@ package com.adyen.httpclient;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import org.apache.hc.core5.http.ClassicHttpResponse;
 import org.apache.hc.core5.http.Header;
 import org.apache.hc.core5.http.HttpEntity;
@@ -49,7 +49,7 @@ public class AdyenResponseHandler implements HttpClientResponseHandler<AdyenResp
   }
 
   private Map<String, List<String>> getHeaders(Header[] allHeaders) {
-    Map<String, List<String>> headers = new HashMap<>();
+    Map<String, List<String>> headers = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
     for (Header header : allHeaders) {
       headers.computeIfAbsent(header.getName(), k -> new ArrayList<>()).add(header.getValue());
     }

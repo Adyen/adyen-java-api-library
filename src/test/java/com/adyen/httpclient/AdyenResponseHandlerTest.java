@@ -22,4 +22,18 @@ public class AdyenResponseHandlerTest {
     assertEquals(
         Collections.singletonList("application/json"), response.getHeaders().get("Content-Type"));
   }
+
+  @Test
+  public void testHeaderLookupIgnoresCase() throws Exception {
+    BasicClassicHttpResponse httpResponse = new BasicClassicHttpResponse(200);
+    httpResponse.addHeader("content-type", "application/json");
+    httpResponse.addHeader("Set-Cookie", "a=1");
+    httpResponse.addHeader("set-cookie", "b=2");
+
+    AdyenResponse response = new AdyenResponseHandler().handleResponse(httpResponse);
+
+    assertEquals(
+        Collections.singletonList("application/json"), response.getHeaders().get("Content-Type"));
+    assertEquals(Arrays.asList("a=1", "b=2"), response.getHeaders().get("SET-COOKIE"));
+  }
 }
