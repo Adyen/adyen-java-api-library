@@ -1,6 +1,7 @@
 package com.adyen.httpclient;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -35,5 +36,6 @@ public class AdyenResponseHandlerTest {
     assertEquals(
         Collections.singletonList("application/json"), response.getHeaders().get("Content-Type"));
     assertEquals(Arrays.asList("a=1", "b=2"), response.getHeaders().get("SET-COOKIE"));
+    assertNull(response.getHeaders().get(null));
   }
 }
