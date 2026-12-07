@@ -428,4 +428,25 @@ public class ClientTest extends BaseTest {
     client.close();
     client.close();
   }
+
+  @Test
+  public void testBasicAuthenticationEncodesCredentialsAsUtf8() throws Exception {
+    AdyenHttpClient client = new AdyenHttpClient();
+    Config config = new Config().username("ws@Company.Test").password("p\u00e4ssw\u00f6rd\u20ac");
+
+    HttpUriRequestBase request =
+        client.createRequest(
+            "https://pal-test.adyen.com/pal/servlet/Payment/v68/authorise",
+            "{}",
+            config,
+            false,
+            null,
+            ApiConstants.HttpMethod.POST,
+            Map.of());
+
+    Header authorization = request.getFirstHeader("Authorization");
+    assertNotNull(authorization);
+    // Base64 of the UTF-8 bytes of "ws@Company.Test:p\u00e4ssw\u00f6rd\u20ac" (RFC 7617)
+    assertEquals("Basic d3NAQ29tcGFueS5UZXN0OnDDpHNzd8O2cmTigqw=", authorization.getValue());
+  }
 }
