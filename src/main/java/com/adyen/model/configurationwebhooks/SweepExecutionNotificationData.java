@@ -47,8 +47,7 @@ public class SweepExecutionNotificationData {
 
   /**
    * The outcome of the sweep execution. Possible results: - **succeeded**: The sweep payout was
-   * completed successfully. - **failed**: The sweep payout was not completed due to an error. -
-   * **skipped**: The sweep payout was not triggered as expected.
+   * completed successfully. - **failed**: The sweep payout was not completed due to an error.
    */
   public enum ResultEnum {
     FAILED(String.valueOf("failed")),
@@ -244,12 +243,11 @@ public class SweepExecutionNotificationData {
 
   /**
    * The outcome of the sweep execution. Possible results: - **succeeded**: The sweep payout was
-   * completed successfully. - **failed**: The sweep payout was not completed due to an error. -
-   * **skipped**: The sweep payout was not triggered as expected.
+   * completed successfully. - **failed**: The sweep payout was not completed due to an error.
    *
    * @param result The outcome of the sweep execution. Possible results: - **succeeded**: The sweep
    *     payout was completed successfully. - **failed**: The sweep payout was not completed due to
-   *     an error. - **skipped**: The sweep payout was not triggered as expected.
+   *     an error.
    * @return the current {@code SweepExecutionNotificationData} instance, allowing for method
    *     chaining
    */
@@ -260,12 +258,11 @@ public class SweepExecutionNotificationData {
 
   /**
    * The outcome of the sweep execution. Possible results: - **succeeded**: The sweep payout was
-   * completed successfully. - **failed**: The sweep payout was not completed due to an error. -
-   * **skipped**: The sweep payout was not triggered as expected.
+   * completed successfully. - **failed**: The sweep payout was not completed due to an error.
    *
    * @return result The outcome of the sweep execution. Possible results: - **succeeded**: The sweep
    *     payout was completed successfully. - **failed**: The sweep payout was not completed due to
-   *     an error. - **skipped**: The sweep payout was not triggered as expected.
+   *     an error.
    */
   @JsonProperty(JSON_PROPERTY_RESULT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -275,12 +272,11 @@ public class SweepExecutionNotificationData {
 
   /**
    * The outcome of the sweep execution. Possible results: - **succeeded**: The sweep payout was
-   * completed successfully. - **failed**: The sweep payout was not completed due to an error. -
-   * **skipped**: The sweep payout was not triggered as expected.
+   * completed successfully. - **failed**: The sweep payout was not completed due to an error.
    *
    * @param result The outcome of the sweep execution. Possible results: - **succeeded**: The sweep
    *     payout was completed successfully. - **failed**: The sweep payout was not completed due to
-   *     an error. - **skipped**: The sweep payout was not triggered as expected.
+   *     an error.
    */
   @JsonProperty(JSON_PROPERTY_RESULT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
