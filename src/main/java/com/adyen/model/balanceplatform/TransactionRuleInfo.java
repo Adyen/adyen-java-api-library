@@ -31,6 +31,7 @@ import java.util.logging.Logger;
   TransactionRuleInfo.JSON_PROPERTY_ENTITY_KEY,
   TransactionRuleInfo.JSON_PROPERTY_INTERVAL,
   TransactionRuleInfo.JSON_PROPERTY_OUTCOME_TYPE,
+  TransactionRuleInfo.JSON_PROPERTY_OVERRIDES_RULE,
   TransactionRuleInfo.JSON_PROPERTY_PURPOSE,
   TransactionRuleInfo.JSON_PROPERTY_REFERENCE,
   TransactionRuleInfo.JSON_PROPERTY_REQUEST_TYPE,
@@ -80,7 +81,7 @@ public class TransactionRuleInfo {
    * **bankTransfer**. * **enforceSCA**: your user is prompted to verify their identity using [3D
    * Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails
    * or times out, the transaction is declined. This value is only allowed when
-   * &#x60;requestType&#x60; is **authentication**.
+   * &#x60;requestType&#x60; is **authentication** or **authorization**.
    */
   public enum OutcomeTypeEnum {
     ENFORCESCA(String.valueOf("enforceSCA")),
@@ -131,6 +132,12 @@ public class TransactionRuleInfo {
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetOutcomeType = false;
+
+  public static final String JSON_PROPERTY_OVERRIDES_RULE = "overridesRule";
+  private String overridesRule;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetOverridesRule = false;
 
   /**
    * Specifies the reason for creating the rule. Possible values: * **fraud**: the rule is created
@@ -324,16 +331,18 @@ public class TransactionRuleInfo {
   /**
    * The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines
    * if a rule blocks transactions based on individual characteristics or accumulates data. Possible
-   * values: * **blockList**: decline a transaction when the conditions are met. * **maxUsage**: add
-   * the amount or number of transactions for the lifetime of a payment instrument, and then decline
-   * a transaction when the specified limits are met. * **velocity**: add the amount or number of
-   * transactions based on a specified time interval, and then decline a transaction when the
-   * specified limits are met.
+   * values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**. For more
+   * information about the possible values, see [Rule
+   * types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types).
    */
   public enum TypeEnum {
     ALLOWLIST(String.valueOf("allowList")),
 
     BLOCKLIST(String.valueOf("blockList")),
+
+    BYPASS(String.valueOf("bypass")),
+
+    LIMITUSAGE(String.valueOf("limitUsage")),
 
     MAXUSAGE(String.valueOf("maxUsage")),
 
@@ -614,7 +623,7 @@ public class TransactionRuleInfo {
    * **bankTransfer**. * **enforceSCA**: your user is prompted to verify their identity using [3D
    * Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails
    * or times out, the transaction is declined. This value is only allowed when
-   * &#x60;requestType&#x60; is **authentication**.
+   * &#x60;requestType&#x60; is **authentication** or **authorization**.
    *
    * @param outcomeType The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that
    *     will be applied when a transaction meets the conditions of the rule. Possible values: *
@@ -625,7 +634,7 @@ public class TransactionRuleInfo {
    *     verify their identity using [3D Secure
    *     authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or
    *     times out, the transaction is declined. This value is only allowed when
-   *     &#x60;requestType&#x60; is **authentication**.
+   *     &#x60;requestType&#x60; is **authentication** or **authorization**.
    * @return the current {@code TransactionRuleInfo} instance, allowing for method chaining
    */
   public TransactionRuleInfo outcomeType(OutcomeTypeEnum outcomeType) {
@@ -643,7 +652,7 @@ public class TransactionRuleInfo {
    * **bankTransfer**. * **enforceSCA**: your user is prompted to verify their identity using [3D
    * Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails
    * or times out, the transaction is declined. This value is only allowed when
-   * &#x60;requestType&#x60; is **authentication**.
+   * &#x60;requestType&#x60; is **authentication** or **authorization**.
    *
    * @return outcomeType The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome)
    *     that will be applied when a transaction meets the conditions of the rule. Possible values:
@@ -654,7 +663,7 @@ public class TransactionRuleInfo {
    *     verify their identity using [3D Secure
    *     authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or
    *     times out, the transaction is declined. This value is only allowed when
-   *     &#x60;requestType&#x60; is **authentication**.
+   *     &#x60;requestType&#x60; is **authentication** or **authorization**.
    */
   @JsonProperty(JSON_PROPERTY_OUTCOME_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -671,7 +680,7 @@ public class TransactionRuleInfo {
    * **bankTransfer**. * **enforceSCA**: your user is prompted to verify their identity using [3D
    * Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails
    * or times out, the transaction is declined. This value is only allowed when
-   * &#x60;requestType&#x60; is **authentication**.
+   * &#x60;requestType&#x60; is **authentication** or **authorization**.
    *
    * @param outcomeType The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that
    *     will be applied when a transaction meets the conditions of the rule. Possible values: *
@@ -682,13 +691,54 @@ public class TransactionRuleInfo {
    *     verify their identity using [3D Secure
    *     authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or
    *     times out, the transaction is declined. This value is only allowed when
-   *     &#x60;requestType&#x60; is **authentication**.
+   *     &#x60;requestType&#x60; is **authentication** or **authorization**.
    */
   @JsonProperty(JSON_PROPERTY_OUTCOME_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setOutcomeType(OutcomeTypeEnum outcomeType) {
     this.outcomeType = outcomeType;
     isSetOutcomeType = true; // mark as set
+  }
+
+  /**
+   * The &#x60;id&#x60; of the transaction rule you want to override or skip for the specified
+   * &#x60;entityKey&#x60;.
+   *
+   * @param overridesRule The &#x60;id&#x60; of the transaction rule you want to override or skip
+   *     for the specified &#x60;entityKey&#x60;.
+   * @return the current {@code TransactionRuleInfo} instance, allowing for method chaining
+   */
+  public TransactionRuleInfo overridesRule(String overridesRule) {
+    this.overridesRule = overridesRule;
+    isSetOverridesRule = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The &#x60;id&#x60; of the transaction rule you want to override or skip for the specified
+   * &#x60;entityKey&#x60;.
+   *
+   * @return overridesRule The &#x60;id&#x60; of the transaction rule you want to override or skip
+   *     for the specified &#x60;entityKey&#x60;.
+   */
+  @JsonProperty(JSON_PROPERTY_OVERRIDES_RULE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getOverridesRule() {
+    return overridesRule;
+  }
+
+  /**
+   * The &#x60;id&#x60; of the transaction rule you want to override or skip for the specified
+   * &#x60;entityKey&#x60;.
+   *
+   * @param overridesRule The &#x60;id&#x60; of the transaction rule you want to override or skip
+   *     for the specified &#x60;entityKey&#x60;.
+   */
+  @JsonProperty(JSON_PROPERTY_OVERRIDES_RULE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setOverridesRule(String overridesRule) {
+    this.overridesRule = overridesRule;
+    isSetOverridesRule = true; // mark as set
   }
 
   /**
@@ -1014,19 +1064,15 @@ public class TransactionRuleInfo {
   /**
    * The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines
    * if a rule blocks transactions based on individual characteristics or accumulates data. Possible
-   * values: * **blockList**: decline a transaction when the conditions are met. * **maxUsage**: add
-   * the amount or number of transactions for the lifetime of a payment instrument, and then decline
-   * a transaction when the specified limits are met. * **velocity**: add the amount or number of
-   * transactions based on a specified time interval, and then decline a transaction when the
-   * specified limits are met.
+   * values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**. For more
+   * information about the possible values, see [Rule
+   * types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types).
    *
    * @param type The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types),
    *     which defines if a rule blocks transactions based on individual characteristics or
-   *     accumulates data. Possible values: * **blockList**: decline a transaction when the
-   *     conditions are met. * **maxUsage**: add the amount or number of transactions for the
-   *     lifetime of a payment instrument, and then decline a transaction when the specified limits
-   *     are met. * **velocity**: add the amount or number of transactions based on a specified time
-   *     interval, and then decline a transaction when the specified limits are met.
+   *     accumulates data. Possible values: **blockList**, **maxUsage**, **limitUsage**,
+   *     **velocity**, **bypass**. For more information about the possible values, see [Rule
+   *     types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types).
    * @return the current {@code TransactionRuleInfo} instance, allowing for method chaining
    */
   public TransactionRuleInfo type(TypeEnum type) {
@@ -1038,19 +1084,15 @@ public class TransactionRuleInfo {
   /**
    * The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines
    * if a rule blocks transactions based on individual characteristics or accumulates data. Possible
-   * values: * **blockList**: decline a transaction when the conditions are met. * **maxUsage**: add
-   * the amount or number of transactions for the lifetime of a payment instrument, and then decline
-   * a transaction when the specified limits are met. * **velocity**: add the amount or number of
-   * transactions based on a specified time interval, and then decline a transaction when the
-   * specified limits are met.
+   * values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**. For more
+   * information about the possible values, see [Rule
+   * types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types).
    *
    * @return type The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types),
    *     which defines if a rule blocks transactions based on individual characteristics or
-   *     accumulates data. Possible values: * **blockList**: decline a transaction when the
-   *     conditions are met. * **maxUsage**: add the amount or number of transactions for the
-   *     lifetime of a payment instrument, and then decline a transaction when the specified limits
-   *     are met. * **velocity**: add the amount or number of transactions based on a specified time
-   *     interval, and then decline a transaction when the specified limits are met.
+   *     accumulates data. Possible values: **blockList**, **maxUsage**, **limitUsage**,
+   *     **velocity**, **bypass**. For more information about the possible values, see [Rule
+   *     types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types).
    */
   @JsonProperty(JSON_PROPERTY_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1061,19 +1103,15 @@ public class TransactionRuleInfo {
   /**
    * The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines
    * if a rule blocks transactions based on individual characteristics or accumulates data. Possible
-   * values: * **blockList**: decline a transaction when the conditions are met. * **maxUsage**: add
-   * the amount or number of transactions for the lifetime of a payment instrument, and then decline
-   * a transaction when the specified limits are met. * **velocity**: add the amount or number of
-   * transactions based on a specified time interval, and then decline a transaction when the
-   * specified limits are met.
+   * values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**. For more
+   * information about the possible values, see [Rule
+   * types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types).
    *
    * @param type The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types),
    *     which defines if a rule blocks transactions based on individual characteristics or
-   *     accumulates data. Possible values: * **blockList**: decline a transaction when the
-   *     conditions are met. * **maxUsage**: add the amount or number of transactions for the
-   *     lifetime of a payment instrument, and then decline a transaction when the specified limits
-   *     are met. * **velocity**: add the amount or number of transactions based on a specified time
-   *     interval, and then decline a transaction when the specified limits are met.
+   *     accumulates data. Possible values: **blockList**, **maxUsage**, **limitUsage**,
+   *     **velocity**, **bypass**. For more information about the possible values, see [Rule
+   *     types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types).
    */
   @JsonProperty(JSON_PROPERTY_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1124,6 +1162,8 @@ public class TransactionRuleInfo {
         && Objects.equals(this.isSetInterval, transactionRuleInfo.isSetInterval)
         && Objects.equals(this.outcomeType, transactionRuleInfo.outcomeType)
         && Objects.equals(this.isSetOutcomeType, transactionRuleInfo.isSetOutcomeType)
+        && Objects.equals(this.overridesRule, transactionRuleInfo.overridesRule)
+        && Objects.equals(this.isSetOverridesRule, transactionRuleInfo.isSetOverridesRule)
         && Objects.equals(this.purpose, transactionRuleInfo.purpose)
         && Objects.equals(this.isSetPurpose, transactionRuleInfo.isSetPurpose)
         && Objects.equals(this.reference, transactionRuleInfo.reference)
@@ -1157,6 +1197,8 @@ public class TransactionRuleInfo {
         isSetInterval,
         outcomeType,
         isSetOutcomeType,
+        overridesRule,
+        isSetOverridesRule,
         purpose,
         isSetPurpose,
         reference,
@@ -1185,6 +1227,7 @@ public class TransactionRuleInfo {
     sb.append("    entityKey: ").append(toIndentedString(entityKey)).append("\n");
     sb.append("    interval: ").append(toIndentedString(interval)).append("\n");
     sb.append("    outcomeType: ").append(toIndentedString(outcomeType)).append("\n");
+    sb.append("    overridesRule: ").append(toIndentedString(overridesRule)).append("\n");
     sb.append("    purpose: ").append(toIndentedString(purpose)).append("\n");
     sb.append("    reference: ").append(toIndentedString(reference)).append("\n");
     sb.append("    requestType: ").append(toIndentedString(requestType)).append("\n");
@@ -1234,6 +1277,9 @@ public class TransactionRuleInfo {
     }
     if (isSetOutcomeType) {
       addIfNull(nulls, JSON_PROPERTY_OUTCOME_TYPE, this.outcomeType);
+    }
+    if (isSetOverridesRule) {
+      addIfNull(nulls, JSON_PROPERTY_OVERRIDES_RULE, this.overridesRule);
     }
     if (isSetPurpose) {
       addIfNull(nulls, JSON_PROPERTY_PURPOSE, this.purpose);
