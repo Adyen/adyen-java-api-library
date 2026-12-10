@@ -210,11 +210,17 @@ public class Healthcare {
   /**
    * The total healthcare amount, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * Must not be less than
+   * the sum of the positive values of prescriptionValue, visionPrescriptionValue, dentalValue, and
+   * otherMedicalValue. Zero and negative sub-amounts do not contribute to this sum. * Must not
+   * exceed the payment amount.
    *
    * @param totalHealthcareValue The total healthcare amount, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * Must not be
+   *     less than the sum of the positive values of prescriptionValue, visionPrescriptionValue,
+   *     dentalValue, and otherMedicalValue. Zero and negative sub-amounts do not contribute to this
+   *     sum. * Must not exceed the payment amount.
    * @return the current {@code Healthcare} instance, allowing for method chaining
    */
   public Healthcare totalHealthcareValue(Long totalHealthcareValue) {
@@ -226,11 +232,17 @@ public class Healthcare {
   /**
    * The total healthcare amount, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * Must not be less than
+   * the sum of the positive values of prescriptionValue, visionPrescriptionValue, dentalValue, and
+   * otherMedicalValue. Zero and negative sub-amounts do not contribute to this sum. * Must not
+   * exceed the payment amount.
    *
    * @return totalHealthcareValue The total healthcare amount, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * Must not be
+   *     less than the sum of the positive values of prescriptionValue, visionPrescriptionValue,
+   *     dentalValue, and otherMedicalValue. Zero and negative sub-amounts do not contribute to this
+   *     sum. * Must not exceed the payment amount.
    */
   @JsonProperty(JSON_PROPERTY_TOTAL_HEALTHCARE_VALUE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -241,11 +253,17 @@ public class Healthcare {
   /**
    * The total healthcare amount, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * Must not be less than
+   * the sum of the positive values of prescriptionValue, visionPrescriptionValue, dentalValue, and
+   * otherMedicalValue. Zero and negative sub-amounts do not contribute to this sum. * Must not
+   * exceed the payment amount.
    *
    * @param totalHealthcareValue The total healthcare amount, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * Must not be
+   *     less than the sum of the positive values of prescriptionValue, visionPrescriptionValue,
+   *     dentalValue, and otherMedicalValue. Zero and negative sub-amounts do not contribute to this
+   *     sum. * Must not exceed the payment amount.
    */
   @JsonProperty(JSON_PROPERTY_TOTAL_HEALTHCARE_VALUE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
