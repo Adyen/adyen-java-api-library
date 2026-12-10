@@ -1,8 +1,8 @@
 {
   "service": "transferwebhooks",
   "project": "java",
-  "generatedAt": "2026-11-06T10:34:56Z",
-  "openapiCommitSha": "e7986c7dad1253fed107c4e7b90716497165b86d",
+  "generatedAt": "2026-12-10T17:35:33Z",
+  "openapiCommitSha": "a9cc3748db7d9a540357730425bf584a45cf6019",
   "automationCommitSha": "ae7e57613c3a29391a4adb4ff02e9ddda4611b16",
-  "libraryCommitSha": "d3bffab4710911babb99a812e2b50c843c40f556"
+  "libraryCommitSha": "df5e7683345a5967987a1f75877a8fdf80f0423c"
 }
