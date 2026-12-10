@@ -31,6 +31,7 @@ import java.util.logging.Logger;
   PayWithGoogleDetails.JSON_PROPERTY_RECURRING_DETAIL_REFERENCE,
   PayWithGoogleDetails.JSON_PROPERTY_SDK_DATA,
   PayWithGoogleDetails.JSON_PROPERTY_STORED_PAYMENT_METHOD_ID,
+  PayWithGoogleDetails.JSON_PROPERTY_SUBTYPE,
   PayWithGoogleDetails.JSON_PROPERTY_THREE_D_S2_SDK_VERSION,
   PayWithGoogleDetails.JSON_PROPERTY_TYPE
 })
@@ -117,6 +118,53 @@ public class PayWithGoogleDetails {
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetStoredPaymentMethodId = false;
+
+  /** The type of flow to initiate. Set to **express** for the Google Pay express checkout flow. */
+  public enum SubtypeEnum {
+    EXPRESS(String.valueOf("express")),
+
+    SDK(String.valueOf("sdk"));
+
+    private static final Logger LOG = Logger.getLogger(SubtypeEnum.class.getName());
+
+    private String value;
+
+    SubtypeEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static SubtypeEnum fromValue(String value) {
+      for (SubtypeEnum b : SubtypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      // handling unexpected value
+      LOG.warning(
+          "SubtypeEnum: unexpected enum value '"
+              + value
+              + "' - Supported values are "
+              + Arrays.toString(SubtypeEnum.values()));
+      return null;
+    }
+  }
+
+  public static final String JSON_PROPERTY_SUBTYPE = "subtype";
+  private SubtypeEnum subtype;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetSubtype = false;
 
   public static final String JSON_PROPERTY_THREE_D_S2_SDK_VERSION = "threeDS2SdkVersion";
   private String threeDS2SdkVersion;
@@ -428,6 +476,44 @@ public class PayWithGoogleDetails {
   }
 
   /**
+   * The type of flow to initiate. Set to **express** for the Google Pay express checkout flow.
+   *
+   * @param subtype The type of flow to initiate. Set to **express** for the Google Pay express
+   *     checkout flow.
+   * @return the current {@code PayWithGoogleDetails} instance, allowing for method chaining
+   */
+  public PayWithGoogleDetails subtype(SubtypeEnum subtype) {
+    this.subtype = subtype;
+    isSetSubtype = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The type of flow to initiate. Set to **express** for the Google Pay express checkout flow.
+   *
+   * @return subtype The type of flow to initiate. Set to **express** for the Google Pay express
+   *     checkout flow.
+   */
+  @JsonProperty(JSON_PROPERTY_SUBTYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public SubtypeEnum getSubtype() {
+    return subtype;
+  }
+
+  /**
+   * The type of flow to initiate. Set to **express** for the Google Pay express checkout flow.
+   *
+   * @param subtype The type of flow to initiate. Set to **express** for the Google Pay express
+   *     checkout flow.
+   */
+  @JsonProperty(JSON_PROPERTY_SUBTYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSubtype(SubtypeEnum subtype) {
+    this.subtype = subtype;
+    isSetSubtype = true; // mark as set
+  }
+
+  /**
    * Required for mobile integrations. Version of the 3D Secure 2 mobile SDK.
    *
    * @param threeDS2SdkVersion Required for mobile integrations. Version of the 3D Secure 2 mobile
@@ -545,6 +631,8 @@ public class PayWithGoogleDetails {
         && Objects.equals(this.storedPaymentMethodId, payWithGoogleDetails.storedPaymentMethodId)
         && Objects.equals(
             this.isSetStoredPaymentMethodId, payWithGoogleDetails.isSetStoredPaymentMethodId)
+        && Objects.equals(this.subtype, payWithGoogleDetails.subtype)
+        && Objects.equals(this.isSetSubtype, payWithGoogleDetails.isSetSubtype)
         && Objects.equals(this.threeDS2SdkVersion, payWithGoogleDetails.threeDS2SdkVersion)
         && Objects.equals(
             this.isSetThreeDS2SdkVersion, payWithGoogleDetails.isSetThreeDS2SdkVersion)
@@ -567,6 +655,8 @@ public class PayWithGoogleDetails {
         isSetSdkData,
         storedPaymentMethodId,
         isSetStoredPaymentMethodId,
+        subtype,
+        isSetSubtype,
         threeDS2SdkVersion,
         isSetThreeDS2SdkVersion,
         type,
@@ -587,6 +677,7 @@ public class PayWithGoogleDetails {
     sb.append("    storedPaymentMethodId: ")
         .append(toIndentedString(storedPaymentMethodId))
         .append("\n");
+    sb.append("    subtype: ").append(toIndentedString(subtype)).append("\n");
     sb.append("    threeDS2SdkVersion: ").append(toIndentedString(threeDS2SdkVersion)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
@@ -630,6 +721,9 @@ public class PayWithGoogleDetails {
     }
     if (isSetStoredPaymentMethodId) {
       addIfNull(nulls, JSON_PROPERTY_STORED_PAYMENT_METHOD_ID, this.storedPaymentMethodId);
+    }
+    if (isSetSubtype) {
+      addIfNull(nulls, JSON_PROPERTY_SUBTYPE, this.subtype);
     }
     if (isSetThreeDS2SdkVersion) {
       addIfNull(nulls, JSON_PROPERTY_THREE_D_S2_SDK_VERSION, this.threeDS2SdkVersion);

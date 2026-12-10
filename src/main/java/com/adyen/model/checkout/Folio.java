@@ -45,13 +45,13 @@ public class Folio {
   /**
    * The folio cash advances, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.folioCashAdvances&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.folioCashAdvances&#x60;
    *
    * @param cashAdvances The folio cash advances, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.folioCashAdvances&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;lodging.folioCashAdvances&#x60;
    * @return the current {@code Folio} instance, allowing for method chaining
    */
   public Folio cashAdvances(Long cashAdvances) {
@@ -63,13 +63,13 @@ public class Folio {
   /**
    * The folio cash advances, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.folioCashAdvances&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.folioCashAdvances&#x60;
    *
    * @return cashAdvances The folio cash advances, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.folioCashAdvances&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;lodging.folioCashAdvances&#x60;
    */
   @JsonProperty(JSON_PROPERTY_CASH_ADVANCES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -80,13 +80,13 @@ public class Folio {
   /**
    * The folio cash advances, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.folioCashAdvances&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.folioCashAdvances&#x60;
    *
    * @param cashAdvances The folio cash advances, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.folioCashAdvances&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;lodging.folioCashAdvances&#x60;
    */
   @JsonProperty(JSON_PROPERTY_CASH_ADVANCES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -97,12 +97,12 @@ public class Folio {
 
   /**
    * The card acceptor&#39;s internal invoice or billing ID reference number. * Format: Alphanumeric
-   * * Must not start with a space * Must not contain any special characters * Must not be all
-   * zeros. * **additionalData key:** &#x60;lodging.folioNumber&#x60;
+   * * Max length: 25 characters * Must not start with a space * Must not contain any special
+   * characters * Must not be all zeros. * **additionalData key:** &#x60;lodging.folioNumber&#x60;
    *
    * @param number The card acceptor&#39;s internal invoice or billing ID reference number. *
-   *     Format: Alphanumeric * Must not start with a space * Must not contain any special
-   *     characters * Must not be all zeros. * **additionalData key:**
+   *     Format: Alphanumeric * Max length: 25 characters * Must not start with a space * Must not
+   *     contain any special characters * Must not be all zeros. * **additionalData key:**
    *     &#x60;lodging.folioNumber&#x60;
    * @return the current {@code Folio} instance, allowing for method chaining
    */
@@ -114,12 +114,12 @@ public class Folio {
 
   /**
    * The card acceptor&#39;s internal invoice or billing ID reference number. * Format: Alphanumeric
-   * * Must not start with a space * Must not contain any special characters * Must not be all
-   * zeros. * **additionalData key:** &#x60;lodging.folioNumber&#x60;
+   * * Max length: 25 characters * Must not start with a space * Must not contain any special
+   * characters * Must not be all zeros. * **additionalData key:** &#x60;lodging.folioNumber&#x60;
    *
    * @return number The card acceptor&#39;s internal invoice or billing ID reference number. *
-   *     Format: Alphanumeric * Must not start with a space * Must not contain any special
-   *     characters * Must not be all zeros. * **additionalData key:**
+   *     Format: Alphanumeric * Max length: 25 characters * Must not start with a space * Must not
+   *     contain any special characters * Must not be all zeros. * **additionalData key:**
    *     &#x60;lodging.folioNumber&#x60;
    */
   @JsonProperty(JSON_PROPERTY_NUMBER)
@@ -130,12 +130,12 @@ public class Folio {
 
   /**
    * The card acceptor&#39;s internal invoice or billing ID reference number. * Format: Alphanumeric
-   * * Must not start with a space * Must not contain any special characters * Must not be all
-   * zeros. * **additionalData key:** &#x60;lodging.folioNumber&#x60;
+   * * Max length: 25 characters * Must not start with a space * Must not contain any special
+   * characters * Must not be all zeros. * **additionalData key:** &#x60;lodging.folioNumber&#x60;
    *
    * @param number The card acceptor&#39;s internal invoice or billing ID reference number. *
-   *     Format: Alphanumeric * Must not start with a space * Must not contain any special
-   *     characters * Must not be all zeros. * **additionalData key:**
+   *     Format: Alphanumeric * Max length: 25 characters * Must not start with a space * Must not
+   *     contain any special characters * Must not be all zeros. * **additionalData key:**
    *     &#x60;lodging.folioNumber&#x60;
    */
   @JsonProperty(JSON_PROPERTY_NUMBER)

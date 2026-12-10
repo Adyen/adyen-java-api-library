@@ -374,14 +374,15 @@ public class LevelTwoThree {
   /**
    * The postal code of the address where the item is shipped from. * Encoding: ASCII * Max length:
    * 10 characters * For the US, it must be in five or nine digits format. For example, 10001 or
-   * 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. *
-   * **additionalData key:** &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
+   * 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * Must not start
+   * with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
    *
    * @param shipFromPostalCode The postal code of the address where the item is shipped from. *
    *     Encoding: ASCII * Max length: 10 characters * For the US, it must be in five or nine digits
    *     format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For
-   *     example, M4B 1G5. * **additionalData key:**
-   *     &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
+   *     example, M4B 1G5. * Must not start with a space or be all spaces. * Must not be all zeros.
+   *     * **additionalData key:** &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
    * @return the current {@code LevelTwoThree} instance, allowing for method chaining
    */
   public LevelTwoThree shipFromPostalCode(String shipFromPostalCode) {
@@ -393,14 +394,15 @@ public class LevelTwoThree {
   /**
    * The postal code of the address where the item is shipped from. * Encoding: ASCII * Max length:
    * 10 characters * For the US, it must be in five or nine digits format. For example, 10001 or
-   * 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. *
-   * **additionalData key:** &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
+   * 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * Must not start
+   * with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
    *
    * @return shipFromPostalCode The postal code of the address where the item is shipped from. *
    *     Encoding: ASCII * Max length: 10 characters * For the US, it must be in five or nine digits
    *     format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For
-   *     example, M4B 1G5. * **additionalData key:**
-   *     &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
+   *     example, M4B 1G5. * Must not start with a space or be all spaces. * Must not be all zeros.
+   *     * **additionalData key:** &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
    */
   @JsonProperty(JSON_PROPERTY_SHIP_FROM_POSTAL_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -411,14 +413,15 @@ public class LevelTwoThree {
   /**
    * The postal code of the address where the item is shipped from. * Encoding: ASCII * Max length:
    * 10 characters * For the US, it must be in five or nine digits format. For example, 10001 or
-   * 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. *
-   * **additionalData key:** &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
+   * 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * Must not start
+   * with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
    *
    * @param shipFromPostalCode The postal code of the address where the item is shipped from. *
    *     Encoding: ASCII * Max length: 10 characters * For the US, it must be in five or nine digits
    *     format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For
-   *     example, M4B 1G5. * **additionalData key:**
-   *     &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
+   *     example, M4B 1G5. * Must not start with a space or be all spaces. * Must not be all zeros.
+   *     * **additionalData key:** &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
    */
   @JsonProperty(JSON_PROPERTY_SHIP_FROM_POSTAL_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
