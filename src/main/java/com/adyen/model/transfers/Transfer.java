@@ -481,6 +481,14 @@ public class Transfer {
    * bank.
    */
   public enum StatusEnum {
+    ADVICEAUTHADJUSTMENTAUTHORISED(String.valueOf("adviceAuthAdjustmentAuthorised")),
+
+    ADVICEAUTHADJUSTMENTREFUSED(String.valueOf("adviceAuthAdjustmentRefused")),
+
+    ADVICEAUTHORISED(String.valueOf("adviceAuthorised")),
+
+    ADVICEREFUSED(String.valueOf("adviceRefused")),
+
     APPROVALPENDING(String.valueOf("approvalPending")),
 
     ATMWITHDRAWAL(String.valueOf("atmWithdrawal")),
