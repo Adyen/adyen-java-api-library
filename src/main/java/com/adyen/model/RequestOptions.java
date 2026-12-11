@@ -166,17 +166,18 @@ public class RequestOptions {
   @Override
   public String toString() {
     return "RequestOptions{"
-        + "idempotencyKey='"
-        + idempotencyKey
-        + '\''
-        + ", requestedVerificationCodeHeader='"
-        + requestedVerificationCodeHeader
-        + '\''
-        + ", wwwAuthenticateHeader='"
-        + wwwAuthenticateHeader
-        + '\''
-        + ", additionalServiceHeaders="
-        + additionalServiceHeaders
+        + "idempotencyKeyPresent="
+        + isPresent(idempotencyKey)
+        + ", requestedVerificationCodeHeaderPresent="
+        + isPresent(requestedVerificationCodeHeader)
+        + ", wwwAuthenticateHeaderPresent="
+        + isPresent(wwwAuthenticateHeader)
+        + ", additionalServiceHeaderNames="
+        + (additionalServiceHeaders == null ? "[]" : additionalServiceHeaders.keySet())
         + '}';
+  }
+
+  private boolean isPresent(String value) {
+    return value != null && !value.isEmpty();
   }
 }
