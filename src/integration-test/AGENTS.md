@@ -20,8 +20,6 @@ These instructions apply to files under `src/integration-test`.
 - Do not instantiate or close `Client` directly. `BaseIntegrationTest` caches clients by credential
   and closes them after each test.
 - Annotate external tests with `@Tag(IntegrationTestTags.EXTERNAL)`.
-- Also annotate tests requiring a person, terminal, or other dedicated infrastructure with
-  `@Tag(IntegrationTestTags.MANUAL)`.
 - Use behavior-focused names such as `shouldReturnValidationErrorWhenReferenceIsMissing`.
 - Keep one observable behavior per test and use Arrange, Act, Assert sections.
 - Prefer explicit imports, response types, and checked exceptions. Do not use wildcard imports,

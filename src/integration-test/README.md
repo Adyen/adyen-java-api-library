@@ -104,9 +104,9 @@ The JSON fields are:
 | Field | Used by |
 |---|---|
 | `company` | Company account, reserved for future tests |
-| `merchantAccount` | Checkout tests |
+| `merchantAccount` | Checkout and Cloud Device tests |
 | `balancePlatform` | Balance Platform tests |
-| `apiKey` | Checkout tests |
+| `apiKey` | Checkout and Cloud Device tests |
 | `lemApiKey` | Legal Entity Management tests |
 | `bclApiKey` | Balance Platform tests |
 | `givingCampaignId` | Giving campaigns, reserved for future tests |
@@ -115,6 +115,7 @@ The JSON fields are:
 | `documentId` | Legal Entity Management, reserved for future tests |
 | `accountHolderId` | Balance Platform, reserved for future tests |
 | `balanceAccountId` | Balance Platform, reserved for future tests |
+| `cloudDeviceId` | Cloud Device tests; an online, unattended cloud terminal (for example `P400Plus-123456789`) |
 
 Keep API keys in the environment variable or the ignored JSON file. Do not put credentials in
 command-line arguments, tracked files, or logs.
@@ -143,6 +144,13 @@ caches one client per credential during a test and closes all clients after each
 | `ModificationsApiIT` | Authorises and captures a payment |
 | `LegalEntitiesApiIT` | Creates an individual legal entity |
 | `PlatformApiIT` | Retrieves a balance platform |
+| `CloudDeviceApiIT` | Sync terminal payment (retried while the terminal is Busy), connected devices, device status, and Reject event notifications for sync and async payments with an invalid ServiceID |
+
+`CloudDeviceApiIT` is automated even though it uses a terminal. It requires `cloudDeviceId` to be an
+online cloud terminal that completes test payments without a person, and the `apiKey` needs the
+Cloud Device API role for the configured `merchantAccount`. The async test covers only the
+invalid-`ServiceID` `Reject` event notification so it does not leave a payment running on the shared
+terminal. Tests send payments one at a time; do not run them in parallel against the same terminal.
 
 ## Validation without external calls
 

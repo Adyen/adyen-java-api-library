@@ -1,10 +1,12 @@
 {
   "company": "YOUR_COMPANY_ACCOUNT",
   "merchantAccount": "YOUR_MERCHANT_ACCOUNT",
+  "cloudDeviceId": "YOUR_DEVICE_ID",
   "balancePlatform": "YOUR_BALANCE_PLATFORM",
   "apiKey": "YOUR_PSP_API_KEY",
   "lemApiKey": "YOUR_LEM_API_KEY",
   "bclApiKey": "YOUR_BCL_API_KEY",
+  "pspReference": "YOUR_PSP_REFERENCE",
   "givingCampaignId": "YOUR_GIVING_CAMPAIGN_ID",
   "legalEntityId": "YOUR_LEGAL_ENTITY_ID",
   "businessLineId": "YOUR_BUSINESS_LINE_ID",
