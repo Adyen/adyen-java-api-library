@@ -45,6 +45,7 @@ final class IntegrationTestConfiguration {
   private final String documentId;
   private final String accountHolderId;
   private final String balanceAccountId;
+  private final String cloudDeviceId;
 
   private IntegrationTestConfiguration(JsonNode root) {
     List<String> invalidFields = new ArrayList<>();
@@ -61,6 +62,7 @@ final class IntegrationTestConfiguration {
     documentId = requiredTextField(root, "documentId", invalidFields);
     accountHolderId = requiredTextField(root, "accountHolderId", invalidFields);
     balanceAccountId = requiredTextField(root, "balanceAccountId", invalidFields);
+    cloudDeviceId = requiredTextField(root, "cloudDeviceId", invalidFields);
     if (!invalidFields.isEmpty()) {
       throw new IllegalStateException(
           "Invalid integration test configuration: "
@@ -188,5 +190,9 @@ final class IntegrationTestConfiguration {
 
   String getBalanceAccountId() {
     return balanceAccountId;
+  }
+
+  String getCloudDeviceId() {
+    return cloudDeviceId;
   }
 }

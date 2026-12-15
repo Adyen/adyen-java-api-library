@@ -2,6 +2,8 @@
 
 `CloudDeviceApiTerminalIT` contains end-to-end tests that send real requests to a Cloud Device API terminal. All tests are disabled by default and must be enabled manually before running.
 
+Use tests in `CloudDeviceApiTerminalIT` when you want to test using a Payment Terminal (manually).
+
 ## Prerequisites
 
 - A physical POS terminal connected and switched on

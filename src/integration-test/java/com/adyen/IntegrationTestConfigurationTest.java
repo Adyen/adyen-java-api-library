@@ -41,7 +41,8 @@ class IntegrationTestConfigurationTest {
         "businessLineId",
         "documentId",
         "accountHolderId",
-        "balanceAccountId");
+        "balanceAccountId",
+        "cloudDeviceId");
   }
 
   @Test
@@ -61,6 +62,7 @@ class IntegrationTestConfigurationTest {
     assertEquals("TestDocumentId", configuration.getDocumentId());
     assertEquals("TestAccountHolderId", configuration.getAccountHolderId());
     assertEquals("TestBalanceAccountId", configuration.getBalanceAccountId());
+    assertEquals("TestCloudDeviceId", configuration.getCloudDeviceId());
   }
 
   @Test
@@ -180,6 +182,7 @@ class IntegrationTestConfigurationTest {
     values.put("documentId", "TestDocumentId");
     values.put("accountHolderId", "TestAccountHolderId");
     values.put("balanceAccountId", "TestBalanceAccountId");
+    values.put("cloudDeviceId", "TestCloudDeviceId");
     overrides.forEach(
         (field, value) -> {
           if (value == null) {

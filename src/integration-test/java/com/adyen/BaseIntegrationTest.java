@@ -17,6 +17,9 @@ import org.junit.jupiter.api.BeforeAll;
 /** Shared typed configuration and clients for integration tests. */
 public abstract class BaseIntegrationTest {
 
+  // Cloud synchronous Terminal API calls can take up to 150 seconds before the terminal times out.
+  private static final int CLOUD_DEVICE_READ_TIMEOUT_MILLIS = 160_000;
+
   private static IntegrationTestConfiguration configuration;
 
   // Clients cache by credential label (e.g. "balancePlatform")
@@ -37,6 +40,17 @@ public abstract class BaseIntegrationTest {
 
   protected final Client getBalancePlatformClient() {
     return getClient("balancePlatform", configuration.getBclApiKey());
+  }
+
+  protected final Client getCloudDeviceClient() {
+    return clients.computeIfAbsent(
+        "cloudDevice",
+        name ->
+            new Client(
+                new Config()
+                    .apiKey(configuration.getApiKey())
+                    .environment(getEnvironment())
+                    .readTimeoutMillis(CLOUD_DEVICE_READ_TIMEOUT_MILLIS)));
   }
 
   private Client getClient(String clientName, String apiKey) {
@@ -107,5 +121,9 @@ public abstract class BaseIntegrationTest {
 
   protected final String getBalanceAccountId() {
     return configuration.getBalanceAccountId();
+  }
+
+  protected final String getCloudDeviceId() {
+    return configuration.getCloudDeviceId();
   }
 }
