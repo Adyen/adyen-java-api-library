@@ -33,8 +33,7 @@ public class SessionAuthenticationApiIT extends BaseIntegrationTest {
 
   private static final String TEST_BASE_URL =
       "https://softposconfig-test.adyen.com/softposconfig/v3";
-  // The service maps an invalid setup token to its INTERNAL error type, which is returned as 500.
-  private static final int INVALID_SETUP_TOKEN_STATUS = 500;
+  private static final int INVALID_SETUP_TOKEN_STATUS = 422;
   private static final String INVALID_SETUP_TOKEN_ERROR_CODE = "1029_720";
 
   // A valid setup token is a signed JWT issued by the Mobile SDK on a device, so automated runs
