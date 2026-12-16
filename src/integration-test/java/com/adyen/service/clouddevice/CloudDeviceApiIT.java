@@ -43,6 +43,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -270,7 +271,9 @@ public class CloudDeviceApiIT extends BaseIntegrationTest {
 
     TransactionIDType transactionId = new TransactionIDType();
     transactionId.setTransactionID("cloud-device-it-" + id);
-    transactionId.setTimeStamp(OffsetDateTime.now(ZoneOffset.UTC));
+    // Linux OffsetDateTime.now() includes nanoseconds (9 fractional digits), which cloud terminals
+    // can misparse and reject as outside the allowed timestamp window.
+    transactionId.setTimeStamp(OffsetDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.SECONDS));
     SaleData saleData = new SaleData();
     saleData.setSaleTransactionID(transactionId);
 
