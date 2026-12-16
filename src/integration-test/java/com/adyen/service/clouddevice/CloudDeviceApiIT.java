@@ -248,6 +248,9 @@ public class CloudDeviceApiIT extends BaseIntegrationTest {
         () -> "An invalid ServiceID must be rejected: " + eventDetails);
     assertNotNull(eventDetails, "The rejection must include event details");
     assertFalse(eventDetails.isBlank(), "The rejection event details must not be blank");
+    assertTrue(
+        eventDetails.contains("ServiceID"),
+        () -> "Expected rejection for invalid ServiceID, but got: " + eventDetails);
     byte[] rejectedMessage = eventNotification.getRejectedMessage();
     assertNotNull(rejectedMessage, "The rejection must include the rejected message");
     assertTrue(rejectedMessage.length > 0, "The rejected message must not be empty");
