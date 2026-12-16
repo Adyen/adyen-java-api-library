@@ -7,6 +7,7 @@ import com.adyen.security.clouddevice.EncryptionCredentialDetails;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
@@ -160,7 +161,7 @@ public class CloudDeviceApiTerminalIT extends BaseCloudDeviceIntegrationTest {
     SaleData saleData = new SaleData();
     TransactionIDType transactionIdentification = new TransactionIDType();
     transactionIdentification.setTransactionID(randomId);
-    OffsetDateTime timestamp = OffsetDateTime.now(ZoneOffset.UTC);
+    OffsetDateTime timestamp = OffsetDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.SECONDS);
     transactionIdentification.setTimeStamp(timestamp);
     saleData.setSaleTransactionID(transactionIdentification);
 
