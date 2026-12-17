@@ -121,8 +121,8 @@ public class {{classname}} extends AbstractOpenApiSchema{{#vendorExtensions.x-im
                 if (attemptParsing) {
                     // Checks if the unique type of the oneOf json matches any of the object TypeEnum values
                     boolean typeMatch = false;
-                    if(tree.findValue("type") != null) {
-                        typeMatch = Arrays.stream({{{dataType}}}.TypeEnum.values()).anyMatch((t) -> t.getValue().equals(tree.findValue("type").asText()));
+                    if(tree.findValue("{{#discriminator}}{{{propertyBaseName}}}{{/discriminator}}{{^discriminator}}type{{/discriminator}}") != null) {
+                        typeMatch = Arrays.stream({{{dataType}}}.{{#discriminator}}{{#lambda.titlecase}}{{{propertyName}}}{{/lambda.titlecase}}{{/discriminator}}{{^discriminator}}Type{{/discriminator}}Enum.values()).anyMatch((t) -> t.getValue().equals(tree.findValue("{{#discriminator}}{{{propertyBaseName}}}{{/discriminator}}{{^discriminator}}type{{/discriminator}}").asText()));
                     }
 
                     if(typeMatch) {
