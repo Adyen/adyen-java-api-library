@@ -167,6 +167,7 @@ public class CloudDeviceApiIT extends BaseIntegrationTest {
   public void shouldListCloudDeviceAmongConnectedDevices() throws ApiException, IOException {
     // Arrange
     CloudDeviceApi cloudDeviceApi = new CloudDeviceApi(getCloudDeviceClient());
+    String cloudDeviceId = getCloudDeviceId();
 
     // Act
     ConnectedDevicesResponse response = cloudDeviceApi.getConnectedDevices(getMerchantAccount());
@@ -175,7 +176,7 @@ public class CloudDeviceApiIT extends BaseIntegrationTest {
     assertNotNull(response, "The API response must not be null");
     assertNotNull(response.getUniqueDeviceIds(), "The response must contain device IDs");
     assertTrue(
-        response.getUniqueDeviceIds().contains(getCloudDeviceId()),
+        response.getUniqueDeviceIds().contains(cloudDeviceId),
         "The configured cloud device must have an active cloud connection");
   }
 

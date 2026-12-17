@@ -10,6 +10,7 @@ package com.adyen;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -19,30 +20,71 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /** Offline validation of the typed integration-test configuration. */
 class IntegrationTestConfigurationTest {
 
-  static Stream<String> requiredFields() {
+  static Stream<Arguments> fieldAccessors() {
     return Stream.of(
-        "company",
-        "merchantAccount",
-        "balancePlatform",
-        "apiKey",
-        "lemApiKey",
-        "bclApiKey",
-        "givingCampaignId",
-        "legalEntityId",
-        "businessLineId",
-        "documentId",
-        "accountHolderId",
-        "balanceAccountId",
-        "cloudDeviceId");
+        Arguments.of(
+            "company",
+            (Function<IntegrationTestConfiguration, String>)
+                IntegrationTestConfiguration::getCompany),
+        Arguments.of(
+            "merchantAccount",
+            (Function<IntegrationTestConfiguration, String>)
+                IntegrationTestConfiguration::getMerchantAccount),
+        Arguments.of(
+            "balancePlatform",
+            (Function<IntegrationTestConfiguration, String>)
+                IntegrationTestConfiguration::getBalancePlatform),
+        Arguments.of(
+            "apiKey",
+            (Function<IntegrationTestConfiguration, String>)
+                IntegrationTestConfiguration::getApiKey),
+        Arguments.of(
+            "lemApiKey",
+            (Function<IntegrationTestConfiguration, String>)
+                IntegrationTestConfiguration::getLemApiKey),
+        Arguments.of(
+            "bclApiKey",
+            (Function<IntegrationTestConfiguration, String>)
+                IntegrationTestConfiguration::getBclApiKey),
+        Arguments.of(
+            "givingCampaignId",
+            (Function<IntegrationTestConfiguration, String>)
+                IntegrationTestConfiguration::getGivingCampaignId),
+        Arguments.of(
+            "legalEntityId",
+            (Function<IntegrationTestConfiguration, String>)
+                IntegrationTestConfiguration::getLegalEntityId),
+        Arguments.of(
+            "businessLineId",
+            (Function<IntegrationTestConfiguration, String>)
+                IntegrationTestConfiguration::getBusinessLineId),
+        Arguments.of(
+            "documentId",
+            (Function<IntegrationTestConfiguration, String>)
+                IntegrationTestConfiguration::getDocumentId),
+        Arguments.of(
+            "accountHolderId",
+            (Function<IntegrationTestConfiguration, String>)
+                IntegrationTestConfiguration::getAccountHolderId),
+        Arguments.of(
+            "balanceAccountId",
+            (Function<IntegrationTestConfiguration, String>)
+                IntegrationTestConfiguration::getBalanceAccountId),
+        Arguments.of(
+            "cloudDeviceId",
+            (Function<IntegrationTestConfiguration, String>)
+                IntegrationTestConfiguration::getCloudDeviceId));
   }
 
   @Test
@@ -99,22 +141,46 @@ class IntegrationTestConfigurationTest {
         () -> IntegrationTestConfiguration.fromJson("\"TestCompany\""));
   }
 
-  @ParameterizedTest(name = "should reject configuration without field {0}")
-  @MethodSource("requiredFields")
-  public void shouldRejectConfigurationWithMissingRequiredField(String field) {
-    assertThrowsWithFieldListing(configurationJson(Collections.singletonMap(field, null)), field);
+  @Test
+  public void shouldAllowPartialConfigurationWithOnlyUsedFields() {
+    IntegrationTestConfiguration configuration =
+        IntegrationTestConfiguration.fromJson(
+            "{\"apiKey\":\"TestPspApiKey\",\"merchantAccount\":\"TestMerchantAccount\"}");
+
+    assertEquals("TestPspApiKey", configuration.getApiKey());
+    assertEquals("TestMerchantAccount", configuration.getMerchantAccount());
   }
 
-  @ParameterizedTest(name = "should reject configuration with blank field {0}")
-  @MethodSource("requiredFields")
-  public void shouldRejectConfigurationWithBlankRequiredField(String field) {
-    assertThrowsWithFieldListing(configurationJson(Collections.singletonMap(field, "   ")), field);
+  @ParameterizedTest(name = "should reject reading missing field {0}")
+  @MethodSource("fieldAccessors")
+  public void shouldRejectReadingMissingField(
+      String field, Function<IntegrationTestConfiguration, String> accessor) {
+    IntegrationTestConfiguration configuration =
+        IntegrationTestConfiguration.fromJson(
+            configurationJson(Collections.singletonMap(field, null)));
+
+    assertThrowsWithFieldListing(() -> accessor.apply(configuration), field);
+  }
+
+  @ParameterizedTest(name = "should reject reading blank field {0}")
+  @MethodSource("fieldAccessors")
+  public void shouldRejectReadingBlankField(
+      String field, Function<IntegrationTestConfiguration, String> accessor) {
+    IntegrationTestConfiguration configuration =
+        IntegrationTestConfiguration.fromJson(
+            configurationJson(Collections.singletonMap(field, "   ")));
+
+    assertThrowsWithFieldListing(() -> accessor.apply(configuration), field);
   }
 
   @Test
-  public void shouldRejectConfigurationWithNonStringFieldValue() {
-    assertThrowsWithFieldListing(
-        configurationJson(Collections.singletonMap("company", 12345)), "company");
+  public void shouldRejectReadingNonStringFieldValue() {
+    IntegrationTestConfiguration configuration =
+        IntegrationTestConfiguration.fromJson(
+            configurationJson(Collections.singletonMap("company", 12345)));
+
+    assertEquals("TestPspApiKey", configuration.getApiKey());
+    assertThrowsWithFieldListing(configuration::getCompany, "company");
   }
 
   @Test
@@ -129,6 +195,17 @@ class IntegrationTestConfigurationTest {
                 configurationJson(Collections.singletonMap("company", "CompanyFromResource"))));
 
     assertEquals("CompanyFromEnvironment", configuration.getCompany());
+  }
+
+  @Test
+  public void shouldNotFallBackToResourceForFieldsOmittedFromEnvironmentVariable() {
+    IntegrationTestConfiguration configuration =
+        IntegrationTestConfiguration.load(
+            "{\"apiKey\":\"TestPspApiKey\"}",
+            () -> fail("The classpath resource must not be read when the env var is set"));
+
+    assertEquals("TestPspApiKey", configuration.getApiKey());
+    assertThrowsWithFieldListing(configuration::getMerchantAccount, "merchantAccount");
   }
 
   @Test
@@ -154,10 +231,8 @@ class IntegrationTestConfigurationTest {
     assertTrue(exception.getMessage().contains("test-config.json"), exception.getMessage());
   }
 
-  private static void assertThrowsWithFieldListing(String json, String field) {
-    IllegalStateException exception =
-        assertThrows(
-            IllegalStateException.class, () -> IntegrationTestConfiguration.fromJson(json));
+  private static void assertThrowsWithFieldListing(Runnable action, String field) {
+    IllegalStateException exception = assertThrows(IllegalStateException.class, action::run);
 
     assertTrue(
         exception.getMessage().contains(field),

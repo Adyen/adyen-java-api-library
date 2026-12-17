@@ -46,8 +46,8 @@ These instructions apply to files under `src/integration-test`.
 - To add a setting, add the field to `test-config.example.json` and
   `IntegrationTestConfiguration`, then expose it through a typed accessor on `BaseIntegrationTest`.
   Never read configuration directly in tests.
-- Every field must be a non-blank JSON string and is validated at startup. Failures list field
-  names only, never values.
+- Each field must be a non-blank JSON string and is validated lazily when a test reads it, so a
+  run only needs the fields its tests use. Failures list field names only, never values.
 - Keep secrets in the environment variable or the ignored JSON file, never in tracked files.
 
 ## Assertions and Comments
