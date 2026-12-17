@@ -15,9 +15,9 @@ mvn -Pintegration-tests test-compile \
   failsafe:integration-test failsafe:verify
 ```
 
-The first command creates the ignored local configuration. Complete every JSON value before
-running the tests. The Maven command compiles all test sources but executes only integration
-tests.
+The first command creates the ignored local configuration. Complete the JSON values required by
+the tests you want to run. The Maven command compiles all test sources but executes only
+integration tests.
 
 ## Test profiles
 
@@ -92,12 +92,12 @@ this order:
 
 Java system properties are not consulted. Start from
 [`test-config.example.json`](resources/test-config.example.json), copy it to `test-config.json`,
-and complete every value.
+and complete the values needed by the tests you plan to run.
 
-Every field is required and validated once at startup. A field that is missing, blank, or not a
-JSON string fails the run before any test executes and lists the offending field names. Values are
-never included in error messages. Unknown fields are ignored, so the document can grow without
-breaking the run.
+Each field is validated when a test reads it, so a run only needs the fields its tests use. A
+field that is missing, blank, or not a JSON string fails the test that reads it and names the
+offending field. Values are never included in error messages. Unknown fields are ignored, so the
+document can grow without breaking the run.
 
 The JSON fields are:
 
@@ -256,9 +256,9 @@ Add the concrete model, service, and exception imports required by the API under
 
 ### A required configuration field is missing or invalid
 
-The run fails before any test executes and lists the offending JSON field names. Complete the
-fields in `src/integration-test/resources/test-config.json`, or provide the whole document through
-the `ADYEN_API_LIBRARIES_INTEGRATION_TEST_CONFIG` environment variable.
+The test fails when it reads the field and names the offending JSON field. Complete the field in
+`src/integration-test/resources/test-config.json`, or provide the JSON document through the
+`ADYEN_API_LIBRARIES_INTEGRATION_TEST_CONFIG` environment variable.
 
 ### No configuration source is available
 

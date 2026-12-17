@@ -14,8 +14,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
 /**
@@ -23,8 +25,8 @@ import java.util.function.Supplier;
  *
  * <p>The document is taken from the ADYEN_API_LIBRARIES_INTEGRATION_TEST_CONFIG environment
  * variable or, when that variable is absent or blank, from the /test-config.json classpath
- * resource. Every field is required and validated while loading; unknown fields are ignored so the
- * document can grow over time.
+ * resource. Each field is validated when read so a run only needs the fields its tests use; unknown
+ * fields are ignored so the document can grow over time.
  */
 final class IntegrationTestConfiguration {
 
@@ -32,46 +34,36 @@ final class IntegrationTestConfiguration {
       "ADYEN_API_LIBRARIES_INTEGRATION_TEST_CONFIG";
   private static final String CONFIGURATION_RESOURCE = "/test-config.json";
   private static final ObjectMapper JSON_MAPPER = new ObjectMapper();
+  private static final List<String> FIELDS =
+      List.of(
+          "company",
+          "merchantAccount",
+          "balancePlatform",
+          "apiKey",
+          "lemApiKey",
+          "bclApiKey",
+          "givingCampaignId",
+          "legalEntityId",
+          "businessLineId",
+          "documentId",
+          "accountHolderId",
+          "balanceAccountId",
+          "cloudDeviceId");
 
-  private final String company;
-  private final String merchantAccount;
-  private final String balancePlatform;
-  private final String apiKey;
-  private final String lemApiKey;
-  private final String bclApiKey;
-  private final String givingCampaignId;
-  private final String legalEntityId;
-  private final String businessLineId;
-  private final String documentId;
-  private final String accountHolderId;
-  private final String balanceAccountId;
-  private final String cloudDeviceId;
+  private final Map<String, String> values;
 
   private IntegrationTestConfiguration(JsonNode root) {
-    List<String> invalidFields = new ArrayList<>();
-    // validate configuration: all expected variables must exist
-    company = requiredTextField(root, "company", invalidFields);
-    merchantAccount = requiredTextField(root, "merchantAccount", invalidFields);
-    balancePlatform = requiredTextField(root, "balancePlatform", invalidFields);
-    apiKey = requiredTextField(root, "apiKey", invalidFields);
-    lemApiKey = requiredTextField(root, "lemApiKey", invalidFields);
-    bclApiKey = requiredTextField(root, "bclApiKey", invalidFields);
-    givingCampaignId = requiredTextField(root, "givingCampaignId", invalidFields);
-    legalEntityId = requiredTextField(root, "legalEntityId", invalidFields);
-    businessLineId = requiredTextField(root, "businessLineId", invalidFields);
-    documentId = requiredTextField(root, "documentId", invalidFields);
-    accountHolderId = requiredTextField(root, "accountHolderId", invalidFields);
-    balanceAccountId = requiredTextField(root, "balanceAccountId", invalidFields);
-    cloudDeviceId = requiredTextField(root, "cloudDeviceId", invalidFields);
-    if (!invalidFields.isEmpty()) {
-      throw new IllegalStateException(
-          "Invalid integration test configuration: "
-              + String.join(", ", invalidFields)
-              + " must be non-blank JSON strings in the "
-              + ENVIRONMENT_VARIABLE_NAME
-              + " environment variable or in "
-              + CONFIGURATION_RESOURCE);
+    Map<String, String> configuredValues = new HashMap<>();
+    for (String field : FIELDS) {
+      JsonNode node = root.get(field);
+      if (node != null && node.isTextual()) {
+        String value = node.asText().trim();
+        if (!value.isEmpty()) {
+          configuredValues.put(field, value);
+        }
+      }
     }
+    this.values = Collections.unmodifiableMap(configuredValues);
   }
 
   /** Loads the test configuration */
@@ -121,17 +113,20 @@ final class IntegrationTestConfiguration {
     return new IntegrationTestConfiguration(root);
   }
 
-  // variable must be a JSON string
-  private static String requiredTextField(JsonNode root, String field, List<String> invalidFields) {
-    JsonNode node = root.get(field);
-    if (node == null || !node.isTextual()) {
-      invalidFields.add(field);
-      return null;
-    }
-    String value = node.asText().trim();
-    if (value.isEmpty()) {
-      invalidFields.add(field);
-      return null;
+  /**
+   * Returns the trimmed value for the given configuration field, or throws if it was missing,
+   * blank, or not a JSON string.
+   */
+  private String getRequiredValue(String field) {
+    String value = values.get(field);
+    if (value == null) {
+      throw new IllegalStateException(
+          "Invalid integration test configuration: "
+              + field
+              + " must be a non-blank JSON string in the "
+              + ENVIRONMENT_VARIABLE_NAME
+              + " environment variable or in "
+              + CONFIGURATION_RESOURCE);
     }
     return value;
   }
@@ -145,54 +140,54 @@ final class IntegrationTestConfiguration {
   }
 
   String getCompany() {
-    return company;
+    return getRequiredValue("company");
   }
 
   String getMerchantAccount() {
-    return merchantAccount;
+    return getRequiredValue("merchantAccount");
   }
 
   String getBalancePlatform() {
-    return balancePlatform;
+    return getRequiredValue("balancePlatform");
   }
 
   String getApiKey() {
-    return apiKey;
+    return getRequiredValue("apiKey");
   }
 
   String getLemApiKey() {
-    return lemApiKey;
+    return getRequiredValue("lemApiKey");
   }
 
   String getBclApiKey() {
-    return bclApiKey;
+    return getRequiredValue("bclApiKey");
   }
 
   String getGivingCampaignId() {
-    return givingCampaignId;
+    return getRequiredValue("givingCampaignId");
   }
 
   String getLegalEntityId() {
-    return legalEntityId;
+    return getRequiredValue("legalEntityId");
   }
 
   String getBusinessLineId() {
-    return businessLineId;
+    return getRequiredValue("businessLineId");
   }
 
   String getDocumentId() {
-    return documentId;
+    return getRequiredValue("documentId");
   }
 
   String getAccountHolderId() {
-    return accountHolderId;
+    return getRequiredValue("accountHolderId");
   }
 
   String getBalanceAccountId() {
-    return balanceAccountId;
+    return getRequiredValue("balanceAccountId");
   }
 
   String getCloudDeviceId() {
-    return cloudDeviceId;
+    return getRequiredValue("cloudDeviceId");
   }
 }
