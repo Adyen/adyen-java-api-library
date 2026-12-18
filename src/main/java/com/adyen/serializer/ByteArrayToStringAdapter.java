@@ -29,14 +29,15 @@ import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSerializationContext;
 import com.google.gson.JsonSerializer;
 import java.lang.reflect.Type;
+import java.nio.charset.StandardCharsets;
 
 public class ByteArrayToStringAdapter implements JsonSerializer<byte[]>, JsonDeserializer<byte[]> {
   public byte[] deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context)
       throws JsonParseException {
-    return json.getAsString().getBytes();
+    return json.getAsString().getBytes(StandardCharsets.UTF_8);
   }
 
   public JsonElement serialize(byte[] src, Type typeOfSrc, JsonSerializationContext context) {
-    return new JsonPrimitive(new String(src));
+    return new JsonPrimitive(new String(src, StandardCharsets.UTF_8));
   }
 }

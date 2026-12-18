@@ -25,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
+import java.nio.charset.StandardCharsets;
 import org.apache.commons.codec.binary.Base64;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -51,5 +52,15 @@ public class ByteArrayToStringAdapterTest {
     byte[] deserializedBytes = adapter.deserialize(element, null, null);
 
     assertArrayEquals(deserializedBytes, base64Bytes);
+  }
+
+  @Test
+  public void testNonAsciiRoundTripUsesUtf8() {
+    ByteArrayToStringAdapter adapter = new ByteArrayToStringAdapter();
+    String text = "Gr\u00fc\u00dfe \u20ac";
+    byte[] utf8Bytes = text.getBytes(StandardCharsets.UTF_8);
+
+    assertEquals(text, adapter.serialize(utf8Bytes, null, null).getAsString());
+    assertArrayEquals(utf8Bytes, adapter.deserialize(new JsonPrimitive(text), null, null));
   }
 }
