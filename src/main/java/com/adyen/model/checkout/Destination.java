@@ -56,14 +56,16 @@ public class Destination {
    * The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or
    * three-letter [ISO 3166-1 alpha-3 country
    * code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination address. *
-   * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * **additionalData key:**
+   * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * Must contain only
+   * uppercase letters (A-Z). * **additionalData key:**
    * &#x60;enhancedSchemeData.destinationCountryCode&#x60;
    *
    * @param countryCode The two-letter [ISO 3166-1
    *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or three-letter [ISO 3166-1
    *     alpha-3 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination
-   *     address. * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters *
-   *     **additionalData key:** &#x60;enhancedSchemeData.destinationCountryCode&#x60;
+   *     address. * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * Must
+   *     contain only uppercase letters (A-Z). * **additionalData key:**
+   *     &#x60;enhancedSchemeData.destinationCountryCode&#x60;
    * @return the current {@code Destination} instance, allowing for method chaining
    */
   public Destination countryCode(String countryCode) {
@@ -76,14 +78,16 @@ public class Destination {
    * The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or
    * three-letter [ISO 3166-1 alpha-3 country
    * code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination address. *
-   * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * **additionalData key:**
+   * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * Must contain only
+   * uppercase letters (A-Z). * **additionalData key:**
    * &#x60;enhancedSchemeData.destinationCountryCode&#x60;
    *
    * @return countryCode The two-letter [ISO 3166-1
    *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or three-letter [ISO 3166-1
    *     alpha-3 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination
-   *     address. * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters *
-   *     **additionalData key:** &#x60;enhancedSchemeData.destinationCountryCode&#x60;
+   *     address. * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * Must
+   *     contain only uppercase letters (A-Z). * **additionalData key:**
+   *     &#x60;enhancedSchemeData.destinationCountryCode&#x60;
    */
   @JsonProperty(JSON_PROPERTY_COUNTRY_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -95,14 +99,16 @@ public class Destination {
    * The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or
    * three-letter [ISO 3166-1 alpha-3 country
    * code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination address. *
-   * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * **additionalData key:**
+   * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * Must contain only
+   * uppercase letters (A-Z). * **additionalData key:**
    * &#x60;enhancedSchemeData.destinationCountryCode&#x60;
    *
    * @param countryCode The two-letter [ISO 3166-1
    *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or three-letter [ISO 3166-1
    *     alpha-3 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination
-   *     address. * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters *
-   *     **additionalData key:** &#x60;enhancedSchemeData.destinationCountryCode&#x60;
+   *     address. * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * Must
+   *     contain only uppercase letters (A-Z). * **additionalData key:**
+   *     &#x60;enhancedSchemeData.destinationCountryCode&#x60;
    */
   @JsonProperty(JSON_PROPERTY_COUNTRY_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -115,13 +121,14 @@ public class Destination {
    * The postal code of the destination address. * Encoding: ASCII * Max length: 10 characters *
    * Must not start with a space. * For the US, it must be in five or nine digits format. For
    * example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B
-   * 1G5. * **additionalData key:** &#x60;enhancedSchemeData.destinationPostalCode&#x60;
+   * 1G5. * Must not be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;enhancedSchemeData.destinationPostalCode&#x60;
    *
    * @param postalCode The postal code of the destination address. * Encoding: ASCII * Max length:
    *     10 characters * Must not start with a space. * For the US, it must be in five or nine
    *     digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits
-   *     format. For example, M4B 1G5. * **additionalData key:**
-   *     &#x60;enhancedSchemeData.destinationPostalCode&#x60;
+   *     format. For example, M4B 1G5. * Must not be all spaces. * Must not be all zeros. *
+   *     **additionalData key:** &#x60;enhancedSchemeData.destinationPostalCode&#x60;
    * @return the current {@code Destination} instance, allowing for method chaining
    */
   public Destination postalCode(String postalCode) {
@@ -134,13 +141,14 @@ public class Destination {
    * The postal code of the destination address. * Encoding: ASCII * Max length: 10 characters *
    * Must not start with a space. * For the US, it must be in five or nine digits format. For
    * example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B
-   * 1G5. * **additionalData key:** &#x60;enhancedSchemeData.destinationPostalCode&#x60;
+   * 1G5. * Must not be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;enhancedSchemeData.destinationPostalCode&#x60;
    *
    * @return postalCode The postal code of the destination address. * Encoding: ASCII * Max length:
    *     10 characters * Must not start with a space. * For the US, it must be in five or nine
    *     digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits
-   *     format. For example, M4B 1G5. * **additionalData key:**
-   *     &#x60;enhancedSchemeData.destinationPostalCode&#x60;
+   *     format. For example, M4B 1G5. * Must not be all spaces. * Must not be all zeros. *
+   *     **additionalData key:** &#x60;enhancedSchemeData.destinationPostalCode&#x60;
    */
   @JsonProperty(JSON_PROPERTY_POSTAL_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -152,13 +160,14 @@ public class Destination {
    * The postal code of the destination address. * Encoding: ASCII * Max length: 10 characters *
    * Must not start with a space. * For the US, it must be in five or nine digits format. For
    * example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B
-   * 1G5. * **additionalData key:** &#x60;enhancedSchemeData.destinationPostalCode&#x60;
+   * 1G5. * Must not be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;enhancedSchemeData.destinationPostalCode&#x60;
    *
    * @param postalCode The postal code of the destination address. * Encoding: ASCII * Max length:
    *     10 characters * Must not start with a space. * For the US, it must be in five or nine
    *     digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits
-   *     format. For example, M4B 1G5. * **additionalData key:**
-   *     &#x60;enhancedSchemeData.destinationPostalCode&#x60;
+   *     format. For example, M4B 1G5. * Must not be all spaces. * Must not be all zeros. *
+   *     **additionalData key:** &#x60;enhancedSchemeData.destinationPostalCode&#x60;
    */
   @JsonProperty(JSON_PROPERTY_POSTAL_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -169,11 +178,13 @@ public class Destination {
 
   /**
    * The state or province code of the destination address. * Encoding: ASCII * Max length: 3
-   * characters * Must not start with a space. * **additionalData key:**
+   * characters * Must not start with a space. * Min length: 2 characters * Must contain only
+   * uppercase letters (A-Z). * **additionalData key:**
    * &#x60;enhancedSchemeData.destinationStateProvinceCode&#x60;
    *
    * @param stateOrProvince The state or province code of the destination address. * Encoding: ASCII
-   *     * Max length: 3 characters * Must not start with a space. * **additionalData key:**
+   *     * Max length: 3 characters * Must not start with a space. * Min length: 2 characters * Must
+   *     contain only uppercase letters (A-Z). * **additionalData key:**
    *     &#x60;enhancedSchemeData.destinationStateProvinceCode&#x60;
    * @return the current {@code Destination} instance, allowing for method chaining
    */
@@ -185,11 +196,13 @@ public class Destination {
 
   /**
    * The state or province code of the destination address. * Encoding: ASCII * Max length: 3
-   * characters * Must not start with a space. * **additionalData key:**
+   * characters * Must not start with a space. * Min length: 2 characters * Must contain only
+   * uppercase letters (A-Z). * **additionalData key:**
    * &#x60;enhancedSchemeData.destinationStateProvinceCode&#x60;
    *
    * @return stateOrProvince The state or province code of the destination address. * Encoding:
-   *     ASCII * Max length: 3 characters * Must not start with a space. * **additionalData key:**
+   *     ASCII * Max length: 3 characters * Must not start with a space. * Min length: 2 characters
+   *     * Must contain only uppercase letters (A-Z). * **additionalData key:**
    *     &#x60;enhancedSchemeData.destinationStateProvinceCode&#x60;
    */
   @JsonProperty(JSON_PROPERTY_STATE_OR_PROVINCE)
@@ -200,11 +213,13 @@ public class Destination {
 
   /**
    * The state or province code of the destination address. * Encoding: ASCII * Max length: 3
-   * characters * Must not start with a space. * **additionalData key:**
+   * characters * Must not start with a space. * Min length: 2 characters * Must contain only
+   * uppercase letters (A-Z). * **additionalData key:**
    * &#x60;enhancedSchemeData.destinationStateProvinceCode&#x60;
    *
    * @param stateOrProvince The state or province code of the destination address. * Encoding: ASCII
-   *     * Max length: 3 characters * Must not start with a space. * **additionalData key:**
+   *     * Max length: 3 characters * Must not start with a space. * Min length: 2 characters * Must
+   *     contain only uppercase letters (A-Z). * **additionalData key:**
    *     &#x60;enhancedSchemeData.destinationStateProvinceCode&#x60;
    */
   @JsonProperty(JSON_PROPERTY_STATE_OR_PROVINCE)

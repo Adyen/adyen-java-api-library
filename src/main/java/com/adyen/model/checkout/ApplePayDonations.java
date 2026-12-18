@@ -31,6 +31,7 @@ import java.util.logging.Logger;
   ApplePayDonations.JSON_PROPERTY_RECURRING_DETAIL_REFERENCE,
   ApplePayDonations.JSON_PROPERTY_SDK_DATA,
   ApplePayDonations.JSON_PROPERTY_STORED_PAYMENT_METHOD_ID,
+  ApplePayDonations.JSON_PROPERTY_SUBTYPE,
   ApplePayDonations.JSON_PROPERTY_TYPE
 })
 public class ApplePayDonations {
@@ -116,6 +117,53 @@ public class ApplePayDonations {
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetStoredPaymentMethodId = false;
+
+  /** The type of flow to initiate. Set to **express** for the Apple Pay express checkout flow. */
+  public enum SubtypeEnum {
+    EXPRESS(String.valueOf("express")),
+
+    SDK(String.valueOf("sdk"));
+
+    private static final Logger LOG = Logger.getLogger(SubtypeEnum.class.getName());
+
+    private String value;
+
+    SubtypeEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static SubtypeEnum fromValue(String value) {
+      for (SubtypeEnum b : SubtypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      // handling unexpected value
+      LOG.warning(
+          "SubtypeEnum: unexpected enum value '"
+              + value
+              + "' - Supported values are "
+              + Arrays.toString(SubtypeEnum.values()));
+      return null;
+    }
+  }
+
+  public static final String JSON_PROPERTY_SUBTYPE = "subtype";
+  private SubtypeEnum subtype;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetSubtype = false;
 
   /** **applepay** */
   public enum TypeEnum {
@@ -415,6 +463,44 @@ public class ApplePayDonations {
   }
 
   /**
+   * The type of flow to initiate. Set to **express** for the Apple Pay express checkout flow.
+   *
+   * @param subtype The type of flow to initiate. Set to **express** for the Apple Pay express
+   *     checkout flow.
+   * @return the current {@code ApplePayDonations} instance, allowing for method chaining
+   */
+  public ApplePayDonations subtype(SubtypeEnum subtype) {
+    this.subtype = subtype;
+    isSetSubtype = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The type of flow to initiate. Set to **express** for the Apple Pay express checkout flow.
+   *
+   * @return subtype The type of flow to initiate. Set to **express** for the Apple Pay express
+   *     checkout flow.
+   */
+  @JsonProperty(JSON_PROPERTY_SUBTYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public SubtypeEnum getSubtype() {
+    return subtype;
+  }
+
+  /**
+   * The type of flow to initiate. Set to **express** for the Apple Pay express checkout flow.
+   *
+   * @param subtype The type of flow to initiate. Set to **express** for the Apple Pay express
+   *     checkout flow.
+   */
+  @JsonProperty(JSON_PROPERTY_SUBTYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSubtype(SubtypeEnum subtype) {
+    this.subtype = subtype;
+    isSetSubtype = true; // mark as set
+  }
+
+  /**
    * **applepay**
    *
    * @param type **applepay**
@@ -493,6 +579,8 @@ public class ApplePayDonations {
         && Objects.equals(this.storedPaymentMethodId, applePayDonations.storedPaymentMethodId)
         && Objects.equals(
             this.isSetStoredPaymentMethodId, applePayDonations.isSetStoredPaymentMethodId)
+        && Objects.equals(this.subtype, applePayDonations.subtype)
+        && Objects.equals(this.isSetSubtype, applePayDonations.isSetSubtype)
         && Objects.equals(this.type, applePayDonations.type)
         && Objects.equals(this.isSetType, applePayDonations.isSetType);
   }
@@ -512,6 +600,8 @@ public class ApplePayDonations {
         isSetSdkData,
         storedPaymentMethodId,
         isSetStoredPaymentMethodId,
+        subtype,
+        isSetSubtype,
         type,
         isSetType);
   }
@@ -530,6 +620,7 @@ public class ApplePayDonations {
     sb.append("    storedPaymentMethodId: ")
         .append(toIndentedString(storedPaymentMethodId))
         .append("\n");
+    sb.append("    subtype: ").append(toIndentedString(subtype)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -572,6 +663,9 @@ public class ApplePayDonations {
     }
     if (isSetStoredPaymentMethodId) {
       addIfNull(nulls, JSON_PROPERTY_STORED_PAYMENT_METHOD_ID, this.storedPaymentMethodId);
+    }
+    if (isSetSubtype) {
+      addIfNull(nulls, JSON_PROPERTY_SUBTYPE, this.subtype);
     }
     if (isSetType) {
       addIfNull(nulls, JSON_PROPERTY_TYPE, this.type);

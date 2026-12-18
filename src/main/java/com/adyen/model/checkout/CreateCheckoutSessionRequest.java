@@ -90,6 +90,7 @@ import java.util.logging.Logger;
   CreateCheckoutSessionRequest.JSON_PROPERTY_STORE_FILTRATION_MODE,
   CreateCheckoutSessionRequest.JSON_PROPERTY_STORE_PAYMENT_METHOD,
   CreateCheckoutSessionRequest.JSON_PROPERTY_STORE_PAYMENT_METHOD_MODE,
+  CreateCheckoutSessionRequest.JSON_PROPERTY_TAX_CALCULATION,
   CreateCheckoutSessionRequest.JSON_PROPERTY_TELEPHONE_NUMBER,
   CreateCheckoutSessionRequest.JSON_PROPERTY_THEME_ID,
   CreateCheckoutSessionRequest.JSON_PROPERTY_THIRD_PARTY_TOKEN_REDUNDANCY_INFO,
@@ -162,7 +163,7 @@ public class CreateCheckoutSessionRequest {
    * The platform where a payment transaction takes place. This field is optional for filtering out
    * payment methods that are only available on specific platforms. If this value is not set, then
    * we will try to infer it from the &#x60;sdkVersion&#x60; or &#x60;token&#x60;. Possible values:
-   * * **iOS** * **Android** * **Web**
+   * * **iOS** * **Android** * **Web** Not supported when &#x60;mode&#x60; is **hosted**.
    */
   public enum ChannelEnum {
     IOS(String.valueOf("iOS")),
@@ -328,7 +329,12 @@ public class CreateCheckoutSessionRequest {
 
   /**
    * Indicates the type of front end integration. Possible values: * **embedded** (default): Drop-in
-   * or Components integration * **hosted**: Hosted Checkout integration
+   * or Components integration * **hosted**: Hosted Checkout integration The following fields are
+   * not supported when &#x60;mode&#x60; is **hosted**: &#x60;authenticationData&#x60;,
+   * &#x60;channel&#x60;, &#x60;fundOrigin&#x60;, &#x60;fundRecipient&#x60;,
+   * &#x60;platformChargebackLogic&#x60;, &#x60;redirectFromIssuerMethod&#x60;,
+   * &#x60;redirectToIssuerMethod&#x60;, &#x60;shopperIP&#x60;,
+   * &#x60;threeDSAuthenticationOnly&#x60;.
    */
   public enum ModeEnum {
     EMBEDDED(String.valueOf("embedded")),
@@ -753,6 +759,12 @@ public class CreateCheckoutSessionRequest {
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetStorePaymentMethodMode = false;
+
+  public static final String JSON_PROPERTY_TAX_CALCULATION = "taxCalculation";
+  private CreateCheckoutSessionRequestTaxCalculation taxCalculation;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetTaxCalculation = false;
 
   public static final String JSON_PROPERTY_TELEPHONE_NUMBER = "telephoneNumber";
   private String telephoneNumber;
@@ -1226,12 +1238,13 @@ public class CreateCheckoutSessionRequest {
    * The platform where a payment transaction takes place. This field is optional for filtering out
    * payment methods that are only available on specific platforms. If this value is not set, then
    * we will try to infer it from the &#x60;sdkVersion&#x60; or &#x60;token&#x60;. Possible values:
-   * * **iOS** * **Android** * **Web**
+   * * **iOS** * **Android** * **Web** Not supported when &#x60;mode&#x60; is **hosted**.
    *
    * @param channel The platform where a payment transaction takes place. This field is optional for
    *     filtering out payment methods that are only available on specific platforms. If this value
    *     is not set, then we will try to infer it from the &#x60;sdkVersion&#x60; or
-   *     &#x60;token&#x60;. Possible values: * **iOS** * **Android** * **Web**
+   *     &#x60;token&#x60;. Possible values: * **iOS** * **Android** * **Web** Not supported when
+   *     &#x60;mode&#x60; is **hosted**.
    * @return the current {@code CreateCheckoutSessionRequest} instance, allowing for method chaining
    */
   public CreateCheckoutSessionRequest channel(ChannelEnum channel) {
@@ -1244,12 +1257,13 @@ public class CreateCheckoutSessionRequest {
    * The platform where a payment transaction takes place. This field is optional for filtering out
    * payment methods that are only available on specific platforms. If this value is not set, then
    * we will try to infer it from the &#x60;sdkVersion&#x60; or &#x60;token&#x60;. Possible values:
-   * * **iOS** * **Android** * **Web**
+   * * **iOS** * **Android** * **Web** Not supported when &#x60;mode&#x60; is **hosted**.
    *
    * @return channel The platform where a payment transaction takes place. This field is optional
    *     for filtering out payment methods that are only available on specific platforms. If this
    *     value is not set, then we will try to infer it from the &#x60;sdkVersion&#x60; or
-   *     &#x60;token&#x60;. Possible values: * **iOS** * **Android** * **Web**
+   *     &#x60;token&#x60;. Possible values: * **iOS** * **Android** * **Web** Not supported when
+   *     &#x60;mode&#x60; is **hosted**.
    */
   @JsonProperty(JSON_PROPERTY_CHANNEL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1261,12 +1275,13 @@ public class CreateCheckoutSessionRequest {
    * The platform where a payment transaction takes place. This field is optional for filtering out
    * payment methods that are only available on specific platforms. If this value is not set, then
    * we will try to infer it from the &#x60;sdkVersion&#x60; or &#x60;token&#x60;. Possible values:
-   * * **iOS** * **Android** * **Web**
+   * * **iOS** * **Android** * **Web** Not supported when &#x60;mode&#x60; is **hosted**.
    *
    * @param channel The platform where a payment transaction takes place. This field is optional for
    *     filtering out payment methods that are only available on specific platforms. If this value
    *     is not set, then we will try to infer it from the &#x60;sdkVersion&#x60; or
-   *     &#x60;token&#x60;. Possible values: * **iOS** * **Android** * **Web**
+   *     &#x60;token&#x60;. Possible values: * **iOS** * **Android** * **Web** Not supported when
+   *     &#x60;mode&#x60; is **hosted**.
    */
   @JsonProperty(JSON_PROPERTY_CHANNEL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -2141,10 +2156,20 @@ public class CreateCheckoutSessionRequest {
 
   /**
    * Indicates the type of front end integration. Possible values: * **embedded** (default): Drop-in
-   * or Components integration * **hosted**: Hosted Checkout integration
+   * or Components integration * **hosted**: Hosted Checkout integration The following fields are
+   * not supported when &#x60;mode&#x60; is **hosted**: &#x60;authenticationData&#x60;,
+   * &#x60;channel&#x60;, &#x60;fundOrigin&#x60;, &#x60;fundRecipient&#x60;,
+   * &#x60;platformChargebackLogic&#x60;, &#x60;redirectFromIssuerMethod&#x60;,
+   * &#x60;redirectToIssuerMethod&#x60;, &#x60;shopperIP&#x60;,
+   * &#x60;threeDSAuthenticationOnly&#x60;.
    *
    * @param mode Indicates the type of front end integration. Possible values: * **embedded**
-   *     (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration
+   *     (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration The
+   *     following fields are not supported when &#x60;mode&#x60; is **hosted**:
+   *     &#x60;authenticationData&#x60;, &#x60;channel&#x60;, &#x60;fundOrigin&#x60;,
+   *     &#x60;fundRecipient&#x60;, &#x60;platformChargebackLogic&#x60;,
+   *     &#x60;redirectFromIssuerMethod&#x60;, &#x60;redirectToIssuerMethod&#x60;,
+   *     &#x60;shopperIP&#x60;, &#x60;threeDSAuthenticationOnly&#x60;.
    * @return the current {@code CreateCheckoutSessionRequest} instance, allowing for method chaining
    */
   public CreateCheckoutSessionRequest mode(ModeEnum mode) {
@@ -2155,10 +2180,20 @@ public class CreateCheckoutSessionRequest {
 
   /**
    * Indicates the type of front end integration. Possible values: * **embedded** (default): Drop-in
-   * or Components integration * **hosted**: Hosted Checkout integration
+   * or Components integration * **hosted**: Hosted Checkout integration The following fields are
+   * not supported when &#x60;mode&#x60; is **hosted**: &#x60;authenticationData&#x60;,
+   * &#x60;channel&#x60;, &#x60;fundOrigin&#x60;, &#x60;fundRecipient&#x60;,
+   * &#x60;platformChargebackLogic&#x60;, &#x60;redirectFromIssuerMethod&#x60;,
+   * &#x60;redirectToIssuerMethod&#x60;, &#x60;shopperIP&#x60;,
+   * &#x60;threeDSAuthenticationOnly&#x60;.
    *
    * @return mode Indicates the type of front end integration. Possible values: * **embedded**
-   *     (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration
+   *     (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration The
+   *     following fields are not supported when &#x60;mode&#x60; is **hosted**:
+   *     &#x60;authenticationData&#x60;, &#x60;channel&#x60;, &#x60;fundOrigin&#x60;,
+   *     &#x60;fundRecipient&#x60;, &#x60;platformChargebackLogic&#x60;,
+   *     &#x60;redirectFromIssuerMethod&#x60;, &#x60;redirectToIssuerMethod&#x60;,
+   *     &#x60;shopperIP&#x60;, &#x60;threeDSAuthenticationOnly&#x60;.
    */
   @JsonProperty(JSON_PROPERTY_MODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -2168,10 +2203,20 @@ public class CreateCheckoutSessionRequest {
 
   /**
    * Indicates the type of front end integration. Possible values: * **embedded** (default): Drop-in
-   * or Components integration * **hosted**: Hosted Checkout integration
+   * or Components integration * **hosted**: Hosted Checkout integration The following fields are
+   * not supported when &#x60;mode&#x60; is **hosted**: &#x60;authenticationData&#x60;,
+   * &#x60;channel&#x60;, &#x60;fundOrigin&#x60;, &#x60;fundRecipient&#x60;,
+   * &#x60;platformChargebackLogic&#x60;, &#x60;redirectFromIssuerMethod&#x60;,
+   * &#x60;redirectToIssuerMethod&#x60;, &#x60;shopperIP&#x60;,
+   * &#x60;threeDSAuthenticationOnly&#x60;.
    *
    * @param mode Indicates the type of front end integration. Possible values: * **embedded**
-   *     (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration
+   *     (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration The
+   *     following fields are not supported when &#x60;mode&#x60; is **hosted**:
+   *     &#x60;authenticationData&#x60;, &#x60;channel&#x60;, &#x60;fundOrigin&#x60;,
+   *     &#x60;fundRecipient&#x60;, &#x60;platformChargebackLogic&#x60;,
+   *     &#x60;redirectFromIssuerMethod&#x60;, &#x60;redirectToIssuerMethod&#x60;,
+   *     &#x60;shopperIP&#x60;, &#x60;threeDSAuthenticationOnly&#x60;.
    */
   @JsonProperty(JSON_PROPERTY_MODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -2471,10 +2516,11 @@ public class CreateCheckoutSessionRequest {
   }
 
   /**
-   * Specifies the redirect method (GET or POST) when redirecting back from the issuer.
+   * Specifies the redirect method (GET or POST) when redirecting back from the issuer. Not
+   * supported when &#x60;mode&#x60; is **hosted**.
    *
    * @param redirectFromIssuerMethod Specifies the redirect method (GET or POST) when redirecting
-   *     back from the issuer.
+   *     back from the issuer. Not supported when &#x60;mode&#x60; is **hosted**.
    * @return the current {@code CreateCheckoutSessionRequest} instance, allowing for method chaining
    */
   public CreateCheckoutSessionRequest redirectFromIssuerMethod(String redirectFromIssuerMethod) {
@@ -2484,10 +2530,11 @@ public class CreateCheckoutSessionRequest {
   }
 
   /**
-   * Specifies the redirect method (GET or POST) when redirecting back from the issuer.
+   * Specifies the redirect method (GET or POST) when redirecting back from the issuer. Not
+   * supported when &#x60;mode&#x60; is **hosted**.
    *
    * @return redirectFromIssuerMethod Specifies the redirect method (GET or POST) when redirecting
-   *     back from the issuer.
+   *     back from the issuer. Not supported when &#x60;mode&#x60; is **hosted**.
    */
   @JsonProperty(JSON_PROPERTY_REDIRECT_FROM_ISSUER_METHOD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -2496,10 +2543,11 @@ public class CreateCheckoutSessionRequest {
   }
 
   /**
-   * Specifies the redirect method (GET or POST) when redirecting back from the issuer.
+   * Specifies the redirect method (GET or POST) when redirecting back from the issuer. Not
+   * supported when &#x60;mode&#x60; is **hosted**.
    *
    * @param redirectFromIssuerMethod Specifies the redirect method (GET or POST) when redirecting
-   *     back from the issuer.
+   *     back from the issuer. Not supported when &#x60;mode&#x60; is **hosted**.
    */
   @JsonProperty(JSON_PROPERTY_REDIRECT_FROM_ISSUER_METHOD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -2509,10 +2557,11 @@ public class CreateCheckoutSessionRequest {
   }
 
   /**
-   * Specifies the redirect method (GET or POST) when redirecting to the issuer.
+   * Specifies the redirect method (GET or POST) when redirecting to the issuer. Not supported when
+   * &#x60;mode&#x60; is **hosted**.
    *
    * @param redirectToIssuerMethod Specifies the redirect method (GET or POST) when redirecting to
-   *     the issuer.
+   *     the issuer. Not supported when &#x60;mode&#x60; is **hosted**.
    * @return the current {@code CreateCheckoutSessionRequest} instance, allowing for method chaining
    */
   public CreateCheckoutSessionRequest redirectToIssuerMethod(String redirectToIssuerMethod) {
@@ -2522,10 +2571,11 @@ public class CreateCheckoutSessionRequest {
   }
 
   /**
-   * Specifies the redirect method (GET or POST) when redirecting to the issuer.
+   * Specifies the redirect method (GET or POST) when redirecting to the issuer. Not supported when
+   * &#x60;mode&#x60; is **hosted**.
    *
    * @return redirectToIssuerMethod Specifies the redirect method (GET or POST) when redirecting to
-   *     the issuer.
+   *     the issuer. Not supported when &#x60;mode&#x60; is **hosted**.
    */
   @JsonProperty(JSON_PROPERTY_REDIRECT_TO_ISSUER_METHOD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -2534,10 +2584,11 @@ public class CreateCheckoutSessionRequest {
   }
 
   /**
-   * Specifies the redirect method (GET or POST) when redirecting to the issuer.
+   * Specifies the redirect method (GET or POST) when redirecting to the issuer. Not supported when
+   * &#x60;mode&#x60; is **hosted**.
    *
    * @param redirectToIssuerMethod Specifies the redirect method (GET or POST) when redirecting to
-   *     the issuer.
+   *     the issuer. Not supported when &#x60;mode&#x60; is **hosted**.
    */
   @JsonProperty(JSON_PROPERTY_REDIRECT_TO_ISSUER_METHOD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -2825,6 +2876,7 @@ public class CreateCheckoutSessionRequest {
    * integrations, the field is required to support cases where authentication is routed to the
    * redirect flow. This field is also mandatory for some merchants depending on your business
    * model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new).
+   * Not supported when &#x60;mode&#x60; is **hosted**.
    *
    * @param shopperIP The shopper&#39;s IP address. We recommend that you provide this data, as it
    *     is used in a number of risk checks (for instance, number of payment attempts or
@@ -2833,7 +2885,8 @@ public class CreateCheckoutSessionRequest {
    *     &#x60;shopperEmail&#x60;. For native mobile integrations, the field is required to support
    *     cases where authentication is routed to the redirect flow. This field is also mandatory for
    *     some merchants depending on your business model. For more information, [contact
-   *     Support](https://www.adyen.help/hc/en-us/requests/new).
+   *     Support](https://www.adyen.help/hc/en-us/requests/new). Not supported when &#x60;mode&#x60;
+   *     is **hosted**.
    * @return the current {@code CreateCheckoutSessionRequest} instance, allowing for method chaining
    */
   public CreateCheckoutSessionRequest shopperIP(String shopperIP) {
@@ -2850,6 +2903,7 @@ public class CreateCheckoutSessionRequest {
    * integrations, the field is required to support cases where authentication is routed to the
    * redirect flow. This field is also mandatory for some merchants depending on your business
    * model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new).
+   * Not supported when &#x60;mode&#x60; is **hosted**.
    *
    * @return shopperIP The shopper&#39;s IP address. We recommend that you provide this data, as it
    *     is used in a number of risk checks (for instance, number of payment attempts or
@@ -2858,7 +2912,8 @@ public class CreateCheckoutSessionRequest {
    *     &#x60;shopperEmail&#x60;. For native mobile integrations, the field is required to support
    *     cases where authentication is routed to the redirect flow. This field is also mandatory for
    *     some merchants depending on your business model. For more information, [contact
-   *     Support](https://www.adyen.help/hc/en-us/requests/new).
+   *     Support](https://www.adyen.help/hc/en-us/requests/new). Not supported when &#x60;mode&#x60;
+   *     is **hosted**.
    */
   @JsonProperty(JSON_PROPERTY_SHOPPER_I_P)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -2874,6 +2929,7 @@ public class CreateCheckoutSessionRequest {
    * integrations, the field is required to support cases where authentication is routed to the
    * redirect flow. This field is also mandatory for some merchants depending on your business
    * model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new).
+   * Not supported when &#x60;mode&#x60; is **hosted**.
    *
    * @param shopperIP The shopper&#39;s IP address. We recommend that you provide this data, as it
    *     is used in a number of risk checks (for instance, number of payment attempts or
@@ -2882,7 +2938,8 @@ public class CreateCheckoutSessionRequest {
    *     &#x60;shopperEmail&#x60;. For native mobile integrations, the field is required to support
    *     cases where authentication is routed to the redirect flow. This field is also mandatory for
    *     some merchants depending on your business model. For more information, [contact
-   *     Support](https://www.adyen.help/hc/en-us/requests/new).
+   *     Support](https://www.adyen.help/hc/en-us/requests/new). Not supported when &#x60;mode&#x60;
+   *     is **hosted**.
    */
   @JsonProperty(JSON_PROPERTY_SHOPPER_I_P)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -3643,6 +3700,42 @@ public class CreateCheckoutSessionRequest {
   }
 
   /**
+   * taxCalculation
+   *
+   * @param taxCalculation
+   * @return the current {@code CreateCheckoutSessionRequest} instance, allowing for method chaining
+   */
+  public CreateCheckoutSessionRequest taxCalculation(
+      CreateCheckoutSessionRequestTaxCalculation taxCalculation) {
+    this.taxCalculation = taxCalculation;
+    isSetTaxCalculation = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Get taxCalculation
+   *
+   * @return taxCalculation
+   */
+  @JsonProperty(JSON_PROPERTY_TAX_CALCULATION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public CreateCheckoutSessionRequestTaxCalculation getTaxCalculation() {
+    return taxCalculation;
+  }
+
+  /**
+   * taxCalculation
+   *
+   * @param taxCalculation
+   */
+  @JsonProperty(JSON_PROPERTY_TAX_CALCULATION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTaxCalculation(CreateCheckoutSessionRequestTaxCalculation taxCalculation) {
+    this.taxCalculation = taxCalculation;
+    isSetTaxCalculation = true; // mark as set
+  }
+
+  /**
    * The shopper&#39;s telephone number. The phone number must include a plus sign (+) and a country
    * code (1-3 digits), followed by the number (4-15 digits). If the value you provide does not
    * follow the guidelines, we do not submit it for authentication. &gt; Required for Visa and JCB
@@ -3825,12 +3918,13 @@ public class CreateCheckoutSessionRequest {
    * Required to trigger the [authentication-only
    * flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to
    * **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the
-   * payment authorization.Default: **false**.
+   * payment authorization. Default: **false**. Not supported when &#x60;mode&#x60; is **hosted**.
    *
    * @param threeDSAuthenticationOnly Required to trigger the [authentication-only
    *     flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to
    *     **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the
-   *     payment authorization.Default: **false**.
+   *     payment authorization. Default: **false**. Not supported when &#x60;mode&#x60; is
+   *     **hosted**.
    * @return the current {@code CreateCheckoutSessionRequest} instance, allowing for method chaining
    * @deprecated since Adyen Checkout API v69 Use `authenticationData.authenticationOnly` instead.
    */
@@ -3845,12 +3939,13 @@ public class CreateCheckoutSessionRequest {
    * Required to trigger the [authentication-only
    * flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to
    * **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the
-   * payment authorization.Default: **false**.
+   * payment authorization. Default: **false**. Not supported when &#x60;mode&#x60; is **hosted**.
    *
    * @return threeDSAuthenticationOnly Required to trigger the [authentication-only
    *     flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to
    *     **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the
-   *     payment authorization.Default: **false**.
+   *     payment authorization. Default: **false**. Not supported when &#x60;mode&#x60; is
+   *     **hosted**.
    * @deprecated since Adyen Checkout API v69 Use `authenticationData.authenticationOnly` instead.
    */
   @Deprecated
@@ -3864,12 +3959,13 @@ public class CreateCheckoutSessionRequest {
    * Required to trigger the [authentication-only
    * flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to
    * **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the
-   * payment authorization.Default: **false**.
+   * payment authorization. Default: **false**. Not supported when &#x60;mode&#x60; is **hosted**.
    *
    * @param threeDSAuthenticationOnly Required to trigger the [authentication-only
    *     flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to
    *     **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the
-   *     payment authorization.Default: **false**.
+   *     payment authorization. Default: **false**. Not supported when &#x60;mode&#x60; is
+   *     **hosted**.
    * @deprecated since Adyen Checkout API v69 Use `authenticationData.authenticationOnly` instead.
    */
   @Deprecated
@@ -4121,6 +4217,9 @@ public class CreateCheckoutSessionRequest {
         && Objects.equals(
             this.isSetStorePaymentMethodMode,
             createCheckoutSessionRequest.isSetStorePaymentMethodMode)
+        && Objects.equals(this.taxCalculation, createCheckoutSessionRequest.taxCalculation)
+        && Objects.equals(
+            this.isSetTaxCalculation, createCheckoutSessionRequest.isSetTaxCalculation)
         && Objects.equals(this.telephoneNumber, createCheckoutSessionRequest.telephoneNumber)
         && Objects.equals(
             this.isSetTelephoneNumber, createCheckoutSessionRequest.isSetTelephoneNumber)
@@ -4267,6 +4366,8 @@ public class CreateCheckoutSessionRequest {
         isSetStorePaymentMethod,
         storePaymentMethodMode,
         isSetStorePaymentMethodMode,
+        taxCalculation,
+        isSetTaxCalculation,
         telephoneNumber,
         isSetTelephoneNumber,
         themeId,
@@ -4372,6 +4473,7 @@ public class CreateCheckoutSessionRequest {
     sb.append("    storePaymentMethodMode: ")
         .append(toIndentedString(storePaymentMethodMode))
         .append("\n");
+    sb.append("    taxCalculation: ").append(toIndentedString(taxCalculation)).append("\n");
     sb.append("    telephoneNumber: ").append(toIndentedString(telephoneNumber)).append("\n");
     sb.append("    themeId: ").append(toIndentedString(themeId)).append("\n");
     sb.append("    thirdPartyTokenRedundancyInfo: ")
@@ -4587,6 +4689,9 @@ public class CreateCheckoutSessionRequest {
     }
     if (isSetStorePaymentMethodMode) {
       addIfNull(nulls, JSON_PROPERTY_STORE_PAYMENT_METHOD_MODE, this.storePaymentMethodMode);
+    }
+    if (isSetTaxCalculation) {
+      addIfNull(nulls, JSON_PROPERTY_TAX_CALCULATION, this.taxCalculation);
     }
     if (isSetTelephoneNumber) {
       addIfNull(nulls, JSON_PROPERTY_TELEPHONE_NUMBER, this.telephoneNumber);

@@ -89,13 +89,13 @@ public class Room {
   /**
    * Room rate per night, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.room[N].rate&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * **additionalData
+   * key:** &#x60;lodging.room[N].rate&#x60;
    *
    * @param rate Room rate per night, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.room[N].rate&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 *
+   *     **additionalData key:** &#x60;lodging.room[N].rate&#x60;
    * @return the current {@code Room} instance, allowing for method chaining
    */
   public Room rate(Long rate) {
@@ -107,13 +107,13 @@ public class Room {
   /**
    * Room rate per night, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.room[N].rate&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * **additionalData
+   * key:** &#x60;lodging.room[N].rate&#x60;
    *
    * @return rate Room rate per night, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.room[N].rate&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 *
+   *     **additionalData key:** &#x60;lodging.room[N].rate&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RATE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -124,13 +124,13 @@ public class Room {
   /**
    * Room rate per night, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.room[N].rate&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * **additionalData
+   * key:** &#x60;lodging.room[N].rate&#x60;
    *
    * @param rate Room rate per night, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.room[N].rate&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 *
+   *     **additionalData key:** &#x60;lodging.room[N].rate&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RATE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
