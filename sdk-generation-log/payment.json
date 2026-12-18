@@ -1,8 +1,8 @@
 {
   "service": "payment",
   "project": "java",
-  "generatedAt": "2026-08-19T14:40:09Z",
-  "openapiCommitSha": "bee086f2cd666ac7cb5b5ba2813a8b5dc943c2d2",
-  "automationCommitSha": "09e65f31d70416e30f8464ec7cf29e94eda443fc",
-  "libraryCommitSha": "dfdb26c68877141b3e73243a776a6a6595478bcd"
+  "generatedAt": "2026-12-18T14:49:05Z",
+  "openapiCommitSha": "08f2ebeb2ef2f459c7c2e1a5a6d61d8f11cb16ec",
+  "automationCommitSha": "9872e44709a9bc04da59f3d6e48b97f33a3fbf97",
+  "libraryCommitSha": "d6f5bdd835d5cfe9939e5a97da2acf43226939d2"
 }
