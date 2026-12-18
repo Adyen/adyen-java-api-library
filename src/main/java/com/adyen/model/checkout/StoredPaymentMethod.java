@@ -41,6 +41,7 @@ import java.util.List;
   StoredPaymentMethod.JSON_PROPERTY_SHOPPER_EMAIL,
   StoredPaymentMethod.JSON_PROPERTY_SUPPORTED_RECURRING_PROCESSING_MODELS,
   StoredPaymentMethod.JSON_PROPERTY_SUPPORTED_SHOPPER_INTERACTIONS,
+  StoredPaymentMethod.JSON_PROPERTY_TRANSACTION_LINK_ID,
   StoredPaymentMethod.JSON_PROPERTY_TYPE
 })
 public class StoredPaymentMethod {
@@ -153,6 +154,12 @@ public class StoredPaymentMethod {
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetSupportedShopperInteractions = false;
+
+  public static final String JSON_PROPERTY_TRANSACTION_LINK_ID = "transactionLinkId";
+  private String transactionLinkId;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetTransactionLinkId = false;
 
   public static final String JSON_PROPERTY_TYPE = "type";
   private String type;
@@ -850,6 +857,47 @@ public class StoredPaymentMethod {
   }
 
   /**
+   * The Mastercard transaction link ID associated with the stored payment method. Treat this value
+   * as an opaque identifier.
+   *
+   * @param transactionLinkId The Mastercard transaction link ID associated with the stored payment
+   *     method. Treat this value as an opaque identifier.
+   * @return the current {@code StoredPaymentMethod} instance, allowing for method chaining
+   */
+  public StoredPaymentMethod transactionLinkId(String transactionLinkId) {
+    this.transactionLinkId = transactionLinkId;
+    isSetTransactionLinkId = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The Mastercard transaction link ID associated with the stored payment method. Treat this value
+   * as an opaque identifier.
+   *
+   * @return transactionLinkId The Mastercard transaction link ID associated with the stored payment
+   *     method. Treat this value as an opaque identifier.
+   */
+  @JsonProperty(JSON_PROPERTY_TRANSACTION_LINK_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getTransactionLinkId() {
+    return transactionLinkId;
+  }
+
+  /**
+   * The Mastercard transaction link ID associated with the stored payment method. Treat this value
+   * as an opaque identifier.
+   *
+   * @param transactionLinkId The Mastercard transaction link ID associated with the stored payment
+   *     method. Treat this value as an opaque identifier.
+   */
+  @JsonProperty(JSON_PROPERTY_TRANSACTION_LINK_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTransactionLinkId(String transactionLinkId) {
+    this.transactionLinkId = transactionLinkId;
+    isSetTransactionLinkId = true; // mark as set
+  }
+
+  /**
    * The type of payment method.
    *
    * @param type The type of payment method.
@@ -957,6 +1005,8 @@ public class StoredPaymentMethod {
         && Objects.equals(
             this.isSetSupportedShopperInteractions,
             storedPaymentMethod.isSetSupportedShopperInteractions)
+        && Objects.equals(this.transactionLinkId, storedPaymentMethod.transactionLinkId)
+        && Objects.equals(this.isSetTransactionLinkId, storedPaymentMethod.isSetTransactionLinkId)
         && Objects.equals(this.type, storedPaymentMethod.type)
         && Objects.equals(this.isSetType, storedPaymentMethod.isSetType);
   }
@@ -1000,6 +1050,8 @@ public class StoredPaymentMethod {
         isSetSupportedRecurringProcessingModels,
         supportedShopperInteractions,
         isSetSupportedShopperInteractions,
+        transactionLinkId,
+        isSetTransactionLinkId,
         type,
         isSetType);
   }
@@ -1030,6 +1082,7 @@ public class StoredPaymentMethod {
     sb.append("    supportedShopperInteractions: ")
         .append(toIndentedString(supportedShopperInteractions))
         .append("\n");
+    sb.append("    transactionLinkId: ").append(toIndentedString(transactionLinkId)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -1112,6 +1165,9 @@ public class StoredPaymentMethod {
     if (isSetSupportedShopperInteractions) {
       addIfNull(
           nulls, JSON_PROPERTY_SUPPORTED_SHOPPER_INTERACTIONS, this.supportedShopperInteractions);
+    }
+    if (isSetTransactionLinkId) {
+      addIfNull(nulls, JSON_PROPERTY_TRANSACTION_LINK_ID, this.transactionLinkId);
     }
     if (isSetType) {
       addIfNull(nulls, JSON_PROPERTY_TYPE, this.type);

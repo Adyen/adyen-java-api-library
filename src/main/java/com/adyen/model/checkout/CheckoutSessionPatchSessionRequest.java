@@ -18,12 +18,17 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /** CheckoutSessionPatchSessionRequest */
 @JsonPropertyOrder({
   CheckoutSessionPatchSessionRequest.JSON_PROPERTY_AMOUNT,
+  CheckoutSessionPatchSessionRequest.JSON_PROPERTY_LINE_ITEMS,
   CheckoutSessionPatchSessionRequest.JSON_PROPERTY_PAYABLE,
-  CheckoutSessionPatchSessionRequest.JSON_PROPERTY_SESSION_DATA
+  CheckoutSessionPatchSessionRequest.JSON_PROPERTY_RETURN_URL,
+  CheckoutSessionPatchSessionRequest.JSON_PROPERTY_SESSION_DATA,
+  CheckoutSessionPatchSessionRequest.JSON_PROPERTY_SPLITS
 })
 public class CheckoutSessionPatchSessionRequest {
   public static final String JSON_PROPERTY_AMOUNT = "amount";
@@ -32,17 +37,35 @@ public class CheckoutSessionPatchSessionRequest {
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetAmount = false;
 
+  public static final String JSON_PROPERTY_LINE_ITEMS = "lineItems";
+  private List<SessionPatchLineItem> lineItems;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetLineItems = false;
+
   public static final String JSON_PROPERTY_PAYABLE = "payable";
   private Boolean payable;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetPayable = false;
 
+  public static final String JSON_PROPERTY_RETURN_URL = "returnUrl";
+  private String returnUrl;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetReturnUrl = false;
+
   public static final String JSON_PROPERTY_SESSION_DATA = "sessionData";
   private String sessionData;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetSessionData = false;
+
+  public static final String JSON_PROPERTY_SPLITS = "splits";
+  private List<SessionPatchSplit> splits;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetSplits = false;
 
   /**
    * Sets whether attributes with null values should be explicitly included in the JSON payload.
@@ -86,6 +109,71 @@ public class CheckoutSessionPatchSessionRequest {
   public void setAmount(SessionAmountUpdate amount) {
     this.amount = amount;
     isSetAmount = true; // mark as set
+  }
+
+  /**
+   * The price and product information about the purchased items. Replaces all line items of the
+   * session. * If you do not include this field, or send &#x60;null&#x60;, the session keeps its
+   * current line items. * If you send an empty array, the session&#39;s line items are removed. *
+   * Otherwise, the total of the line items must equal the session amount after the update.
+   *
+   * @param lineItems The price and product information about the purchased items. Replaces all line
+   *     items of the session. * If you do not include this field, or send &#x60;null&#x60;, the
+   *     session keeps its current line items. * If you send an empty array, the session&#39;s line
+   *     items are removed. * Otherwise, the total of the line items must equal the session amount
+   *     after the update.
+   * @return the current {@code CheckoutSessionPatchSessionRequest} instance, allowing for method
+   *     chaining
+   */
+  public CheckoutSessionPatchSessionRequest lineItems(List<SessionPatchLineItem> lineItems) {
+    this.lineItems = lineItems;
+    isSetLineItems = true; // mark as set
+    return this;
+  }
+
+  public CheckoutSessionPatchSessionRequest addLineItemsItem(SessionPatchLineItem lineItemsItem) {
+    if (this.lineItems == null) {
+      this.lineItems = new ArrayList<>();
+    }
+    this.lineItems.add(lineItemsItem);
+    return this;
+  }
+
+  /**
+   * The price and product information about the purchased items. Replaces all line items of the
+   * session. * If you do not include this field, or send &#x60;null&#x60;, the session keeps its
+   * current line items. * If you send an empty array, the session&#39;s line items are removed. *
+   * Otherwise, the total of the line items must equal the session amount after the update.
+   *
+   * @return lineItems The price and product information about the purchased items. Replaces all
+   *     line items of the session. * If you do not include this field, or send &#x60;null&#x60;,
+   *     the session keeps its current line items. * If you send an empty array, the session&#39;s
+   *     line items are removed. * Otherwise, the total of the line items must equal the session
+   *     amount after the update.
+   */
+  @JsonProperty(JSON_PROPERTY_LINE_ITEMS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<SessionPatchLineItem> getLineItems() {
+    return lineItems;
+  }
+
+  /**
+   * The price and product information about the purchased items. Replaces all line items of the
+   * session. * If you do not include this field, or send &#x60;null&#x60;, the session keeps its
+   * current line items. * If you send an empty array, the session&#39;s line items are removed. *
+   * Otherwise, the total of the line items must equal the session amount after the update.
+   *
+   * @param lineItems The price and product information about the purchased items. Replaces all line
+   *     items of the session. * If you do not include this field, or send &#x60;null&#x60;, the
+   *     session keeps its current line items. * If you send an empty array, the session&#39;s line
+   *     items are removed. * Otherwise, the total of the line items must equal the session amount
+   *     after the update.
+   */
+  @JsonProperty(JSON_PROPERTY_LINE_ITEMS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setLineItems(List<SessionPatchLineItem> lineItems) {
+    this.lineItems = lineItems;
+    isSetLineItems = true; // mark as set
   }
 
   /**
@@ -149,16 +237,149 @@ public class CheckoutSessionPatchSessionRequest {
   }
 
   /**
-   * The encoded payment session data from the &#x60;beforeSubmit&#x60; callback from
+   * The URL to return to in case of a redirection. Replaces the session&#39;s
+   * &#x60;returnUrl&#x60;. If you do not include this field, or send &#x60;null&#x60;, the session
+   * keeps its current &#x60;returnUrl&#x60;. It cannot be removed. The format depends on the
+   * channel. * For web, include the protocol &#x60;http://&#x60; or &#x60;https://&#x60;. You can
+   * also include your own additional query parameters, for example, shopper ID or order reference
+   * number. Example: &#x60;https://your-company.example.com/checkout?shopperOrder&#x3D;12xy&#x60; *
+   * For iOS, use the custom URL for your app. To know more about setting custom URL schemes, refer
+   * to the [Apple Developer
+   * documentation](https://developer.apple.com/documentation/uikit/inter-process_communication/allowing_apps_and_websites_to_link_to_your_content/defining_a_custom_url_scheme_for_your_app).
+   * Example: &#x60;my-app://&#x60; * For Android, use a custom URL handled by an Activity on your
+   * app. You can configure it with an [intent
+   * filter](https://developer.android.com/guide/components/intents-filters). Example:
+   * &#x60;my-app://your.package.name&#x60; If the URL to return to includes non-ASCII characters,
+   * like spaces or special letters, URL encode the value. &gt; The URL must not include personally
+   * identifiable information (PII), for example name or email address.
+   *
+   * @param returnUrl The URL to return to in case of a redirection. Replaces the session&#39;s
+   *     &#x60;returnUrl&#x60;. If you do not include this field, or send &#x60;null&#x60;, the
+   *     session keeps its current &#x60;returnUrl&#x60;. It cannot be removed. The format depends
+   *     on the channel. * For web, include the protocol &#x60;http://&#x60; or
+   *     &#x60;https://&#x60;. You can also include your own additional query parameters, for
+   *     example, shopper ID or order reference number. Example:
+   *     &#x60;https://your-company.example.com/checkout?shopperOrder&#x3D;12xy&#x60; * For iOS, use
+   *     the custom URL for your app. To know more about setting custom URL schemes, refer to the
+   *     [Apple Developer
+   *     documentation](https://developer.apple.com/documentation/uikit/inter-process_communication/allowing_apps_and_websites_to_link_to_your_content/defining_a_custom_url_scheme_for_your_app).
+   *     Example: &#x60;my-app://&#x60; * For Android, use a custom URL handled by an Activity on
+   *     your app. You can configure it with an [intent
+   *     filter](https://developer.android.com/guide/components/intents-filters). Example:
+   *     &#x60;my-app://your.package.name&#x60; If the URL to return to includes non-ASCII
+   *     characters, like spaces or special letters, URL encode the value. &gt; The URL must not
+   *     include personally identifiable information (PII), for example name or email address.
+   * @return the current {@code CheckoutSessionPatchSessionRequest} instance, allowing for method
+   *     chaining
+   */
+  public CheckoutSessionPatchSessionRequest returnUrl(String returnUrl) {
+    this.returnUrl = returnUrl;
+    isSetReturnUrl = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The URL to return to in case of a redirection. Replaces the session&#39;s
+   * &#x60;returnUrl&#x60;. If you do not include this field, or send &#x60;null&#x60;, the session
+   * keeps its current &#x60;returnUrl&#x60;. It cannot be removed. The format depends on the
+   * channel. * For web, include the protocol &#x60;http://&#x60; or &#x60;https://&#x60;. You can
+   * also include your own additional query parameters, for example, shopper ID or order reference
+   * number. Example: &#x60;https://your-company.example.com/checkout?shopperOrder&#x3D;12xy&#x60; *
+   * For iOS, use the custom URL for your app. To know more about setting custom URL schemes, refer
+   * to the [Apple Developer
+   * documentation](https://developer.apple.com/documentation/uikit/inter-process_communication/allowing_apps_and_websites_to_link_to_your_content/defining_a_custom_url_scheme_for_your_app).
+   * Example: &#x60;my-app://&#x60; * For Android, use a custom URL handled by an Activity on your
+   * app. You can configure it with an [intent
+   * filter](https://developer.android.com/guide/components/intents-filters). Example:
+   * &#x60;my-app://your.package.name&#x60; If the URL to return to includes non-ASCII characters,
+   * like spaces or special letters, URL encode the value. &gt; The URL must not include personally
+   * identifiable information (PII), for example name or email address.
+   *
+   * @return returnUrl The URL to return to in case of a redirection. Replaces the session&#39;s
+   *     &#x60;returnUrl&#x60;. If you do not include this field, or send &#x60;null&#x60;, the
+   *     session keeps its current &#x60;returnUrl&#x60;. It cannot be removed. The format depends
+   *     on the channel. * For web, include the protocol &#x60;http://&#x60; or
+   *     &#x60;https://&#x60;. You can also include your own additional query parameters, for
+   *     example, shopper ID or order reference number. Example:
+   *     &#x60;https://your-company.example.com/checkout?shopperOrder&#x3D;12xy&#x60; * For iOS, use
+   *     the custom URL for your app. To know more about setting custom URL schemes, refer to the
+   *     [Apple Developer
+   *     documentation](https://developer.apple.com/documentation/uikit/inter-process_communication/allowing_apps_and_websites_to_link_to_your_content/defining_a_custom_url_scheme_for_your_app).
+   *     Example: &#x60;my-app://&#x60; * For Android, use a custom URL handled by an Activity on
+   *     your app. You can configure it with an [intent
+   *     filter](https://developer.android.com/guide/components/intents-filters). Example:
+   *     &#x60;my-app://your.package.name&#x60; If the URL to return to includes non-ASCII
+   *     characters, like spaces or special letters, URL encode the value. &gt; The URL must not
+   *     include personally identifiable information (PII), for example name or email address.
+   */
+  @JsonProperty(JSON_PROPERTY_RETURN_URL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getReturnUrl() {
+    return returnUrl;
+  }
+
+  /**
+   * The URL to return to in case of a redirection. Replaces the session&#39;s
+   * &#x60;returnUrl&#x60;. If you do not include this field, or send &#x60;null&#x60;, the session
+   * keeps its current &#x60;returnUrl&#x60;. It cannot be removed. The format depends on the
+   * channel. * For web, include the protocol &#x60;http://&#x60; or &#x60;https://&#x60;. You can
+   * also include your own additional query parameters, for example, shopper ID or order reference
+   * number. Example: &#x60;https://your-company.example.com/checkout?shopperOrder&#x3D;12xy&#x60; *
+   * For iOS, use the custom URL for your app. To know more about setting custom URL schemes, refer
+   * to the [Apple Developer
+   * documentation](https://developer.apple.com/documentation/uikit/inter-process_communication/allowing_apps_and_websites_to_link_to_your_content/defining_a_custom_url_scheme_for_your_app).
+   * Example: &#x60;my-app://&#x60; * For Android, use a custom URL handled by an Activity on your
+   * app. You can configure it with an [intent
+   * filter](https://developer.android.com/guide/components/intents-filters). Example:
+   * &#x60;my-app://your.package.name&#x60; If the URL to return to includes non-ASCII characters,
+   * like spaces or special letters, URL encode the value. &gt; The URL must not include personally
+   * identifiable information (PII), for example name or email address.
+   *
+   * @param returnUrl The URL to return to in case of a redirection. Replaces the session&#39;s
+   *     &#x60;returnUrl&#x60;. If you do not include this field, or send &#x60;null&#x60;, the
+   *     session keeps its current &#x60;returnUrl&#x60;. It cannot be removed. The format depends
+   *     on the channel. * For web, include the protocol &#x60;http://&#x60; or
+   *     &#x60;https://&#x60;. You can also include your own additional query parameters, for
+   *     example, shopper ID or order reference number. Example:
+   *     &#x60;https://your-company.example.com/checkout?shopperOrder&#x3D;12xy&#x60; * For iOS, use
+   *     the custom URL for your app. To know more about setting custom URL schemes, refer to the
+   *     [Apple Developer
+   *     documentation](https://developer.apple.com/documentation/uikit/inter-process_communication/allowing_apps_and_websites_to_link_to_your_content/defining_a_custom_url_scheme_for_your_app).
+   *     Example: &#x60;my-app://&#x60; * For Android, use a custom URL handled by an Activity on
+   *     your app. You can configure it with an [intent
+   *     filter](https://developer.android.com/guide/components/intents-filters). Example:
+   *     &#x60;my-app://your.package.name&#x60; If the URL to return to includes non-ASCII
+   *     characters, like spaces or special letters, URL encode the value. &gt; The URL must not
+   *     include personally identifiable information (PII), for example name or email address.
+   */
+  @JsonProperty(JSON_PROPERTY_RETURN_URL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setReturnUrl(String returnUrl) {
+    this.returnUrl = returnUrl;
+    isSetReturnUrl = true; // mark as set
+  }
+
+  /**
+   * For a session that you have not updated: The encoded payment session data from the
+   * &#x60;beforeSubmit&#x60; callback from
    * [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount)
    * or [the
    * Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
+   * If you have already updated the session: The &#x60;sessionData&#x60; returned by your previous
+   * update of this session. Each successful update returns a new &#x60;sessionData&#x60; value. Use
+   * it for further updates to the session, and pass it to Drop-in or the Component. Previous
+   * &#x60;sessionData&#x60; can no longer be used to update the session.
    *
-   * @param sessionData The encoded payment session data from the &#x60;beforeSubmit&#x60; callback
-   *     from
+   * @param sessionData For a session that you have not updated: The encoded payment session data
+   *     from the &#x60;beforeSubmit&#x60; callback from
    *     [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount)
    *     or [the
    *     Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
+   *     If you have already updated the session: The &#x60;sessionData&#x60; returned by your
+   *     previous update of this session. Each successful update returns a new
+   *     &#x60;sessionData&#x60; value. Use it for further updates to the session, and pass it to
+   *     Drop-in or the Component. Previous &#x60;sessionData&#x60; can no longer be used to update
+   *     the session.
    * @return the current {@code CheckoutSessionPatchSessionRequest} instance, allowing for method
    *     chaining
    */
@@ -169,16 +390,26 @@ public class CheckoutSessionPatchSessionRequest {
   }
 
   /**
-   * The encoded payment session data from the &#x60;beforeSubmit&#x60; callback from
+   * For a session that you have not updated: The encoded payment session data from the
+   * &#x60;beforeSubmit&#x60; callback from
    * [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount)
    * or [the
    * Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
+   * If you have already updated the session: The &#x60;sessionData&#x60; returned by your previous
+   * update of this session. Each successful update returns a new &#x60;sessionData&#x60; value. Use
+   * it for further updates to the session, and pass it to Drop-in or the Component. Previous
+   * &#x60;sessionData&#x60; can no longer be used to update the session.
    *
-   * @return sessionData The encoded payment session data from the &#x60;beforeSubmit&#x60; callback
-   *     from
+   * @return sessionData For a session that you have not updated: The encoded payment session data
+   *     from the &#x60;beforeSubmit&#x60; callback from
    *     [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount)
    *     or [the
    *     Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
+   *     If you have already updated the session: The &#x60;sessionData&#x60; returned by your
+   *     previous update of this session. Each successful update returns a new
+   *     &#x60;sessionData&#x60; value. Use it for further updates to the session, and pass it to
+   *     Drop-in or the Component. Previous &#x60;sessionData&#x60; can no longer be used to update
+   *     the session.
    */
   @JsonProperty(JSON_PROPERTY_SESSION_DATA)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -187,22 +418,118 @@ public class CheckoutSessionPatchSessionRequest {
   }
 
   /**
-   * The encoded payment session data from the &#x60;beforeSubmit&#x60; callback from
+   * For a session that you have not updated: The encoded payment session data from the
+   * &#x60;beforeSubmit&#x60; callback from
    * [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount)
    * or [the
    * Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
+   * If you have already updated the session: The &#x60;sessionData&#x60; returned by your previous
+   * update of this session. Each successful update returns a new &#x60;sessionData&#x60; value. Use
+   * it for further updates to the session, and pass it to Drop-in or the Component. Previous
+   * &#x60;sessionData&#x60; can no longer be used to update the session.
    *
-   * @param sessionData The encoded payment session data from the &#x60;beforeSubmit&#x60; callback
-   *     from
+   * @param sessionData For a session that you have not updated: The encoded payment session data
+   *     from the &#x60;beforeSubmit&#x60; callback from
    *     [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount)
    *     or [the
    *     Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
+   *     If you have already updated the session: The &#x60;sessionData&#x60; returned by your
+   *     previous update of this session. Each successful update returns a new
+   *     &#x60;sessionData&#x60; value. Use it for further updates to the session, and pass it to
+   *     Drop-in or the Component. Previous &#x60;sessionData&#x60; can no longer be used to update
+   *     the session.
    */
   @JsonProperty(JSON_PROPERTY_SESSION_DATA)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setSessionData(String sessionData) {
     this.sessionData = sessionData;
     isSetSessionData = true; // mark as set
+  }
+
+  /**
+   * An array of objects specifying how to split a payment when using [Adyen for
+   * Platforms](https://docs.adyen.com/platforms/process-payments#providing-split-information),
+   * [Classic Platforms
+   * integration](https://docs.adyen.com/classic-platforms/processing-payments#providing-split-information),
+   * or [Issuing](https://docs.adyen.com/issuing/manage-funds#split). Replaces all splits of the
+   * session. * If you do not include this field, or send &#x60;null&#x60;, the session keeps its
+   * current splits. * If you send an empty array, the session&#39;s splits are removed. *
+   * Otherwise, the splits are validated against the session amount after the update.
+   *
+   * @param splits An array of objects specifying how to split a payment when using [Adyen for
+   *     Platforms](https://docs.adyen.com/platforms/process-payments#providing-split-information),
+   *     [Classic Platforms
+   *     integration](https://docs.adyen.com/classic-platforms/processing-payments#providing-split-information),
+   *     or [Issuing](https://docs.adyen.com/issuing/manage-funds#split). Replaces all splits of the
+   *     session. * If you do not include this field, or send &#x60;null&#x60;, the session keeps
+   *     its current splits. * If you send an empty array, the session&#39;s splits are removed. *
+   *     Otherwise, the splits are validated against the session amount after the update.
+   * @return the current {@code CheckoutSessionPatchSessionRequest} instance, allowing for method
+   *     chaining
+   */
+  public CheckoutSessionPatchSessionRequest splits(List<SessionPatchSplit> splits) {
+    this.splits = splits;
+    isSetSplits = true; // mark as set
+    return this;
+  }
+
+  public CheckoutSessionPatchSessionRequest addSplitsItem(SessionPatchSplit splitsItem) {
+    if (this.splits == null) {
+      this.splits = new ArrayList<>();
+    }
+    this.splits.add(splitsItem);
+    return this;
+  }
+
+  /**
+   * An array of objects specifying how to split a payment when using [Adyen for
+   * Platforms](https://docs.adyen.com/platforms/process-payments#providing-split-information),
+   * [Classic Platforms
+   * integration](https://docs.adyen.com/classic-platforms/processing-payments#providing-split-information),
+   * or [Issuing](https://docs.adyen.com/issuing/manage-funds#split). Replaces all splits of the
+   * session. * If you do not include this field, or send &#x60;null&#x60;, the session keeps its
+   * current splits. * If you send an empty array, the session&#39;s splits are removed. *
+   * Otherwise, the splits are validated against the session amount after the update.
+   *
+   * @return splits An array of objects specifying how to split a payment when using [Adyen for
+   *     Platforms](https://docs.adyen.com/platforms/process-payments#providing-split-information),
+   *     [Classic Platforms
+   *     integration](https://docs.adyen.com/classic-platforms/processing-payments#providing-split-information),
+   *     or [Issuing](https://docs.adyen.com/issuing/manage-funds#split). Replaces all splits of the
+   *     session. * If you do not include this field, or send &#x60;null&#x60;, the session keeps
+   *     its current splits. * If you send an empty array, the session&#39;s splits are removed. *
+   *     Otherwise, the splits are validated against the session amount after the update.
+   */
+  @JsonProperty(JSON_PROPERTY_SPLITS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<SessionPatchSplit> getSplits() {
+    return splits;
+  }
+
+  /**
+   * An array of objects specifying how to split a payment when using [Adyen for
+   * Platforms](https://docs.adyen.com/platforms/process-payments#providing-split-information),
+   * [Classic Platforms
+   * integration](https://docs.adyen.com/classic-platforms/processing-payments#providing-split-information),
+   * or [Issuing](https://docs.adyen.com/issuing/manage-funds#split). Replaces all splits of the
+   * session. * If you do not include this field, or send &#x60;null&#x60;, the session keeps its
+   * current splits. * If you send an empty array, the session&#39;s splits are removed. *
+   * Otherwise, the splits are validated against the session amount after the update.
+   *
+   * @param splits An array of objects specifying how to split a payment when using [Adyen for
+   *     Platforms](https://docs.adyen.com/platforms/process-payments#providing-split-information),
+   *     [Classic Platforms
+   *     integration](https://docs.adyen.com/classic-platforms/processing-payments#providing-split-information),
+   *     or [Issuing](https://docs.adyen.com/issuing/manage-funds#split). Replaces all splits of the
+   *     session. * If you do not include this field, or send &#x60;null&#x60;, the session keeps
+   *     its current splits. * If you send an empty array, the session&#39;s splits are removed. *
+   *     Otherwise, the splits are validated against the session amount after the update.
+   */
+  @JsonProperty(JSON_PROPERTY_SPLITS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSplits(List<SessionPatchSplit> splits) {
+    this.splits = splits;
+    isSetSplits = true; // mark as set
   }
 
   /**
@@ -238,16 +565,34 @@ public class CheckoutSessionPatchSessionRequest {
         (CheckoutSessionPatchSessionRequest) o;
     return Objects.equals(this.amount, checkoutSessionPatchSessionRequest.amount)
         && Objects.equals(this.isSetAmount, checkoutSessionPatchSessionRequest.isSetAmount)
+        && Objects.equals(this.lineItems, checkoutSessionPatchSessionRequest.lineItems)
+        && Objects.equals(this.isSetLineItems, checkoutSessionPatchSessionRequest.isSetLineItems)
         && Objects.equals(this.payable, checkoutSessionPatchSessionRequest.payable)
         && Objects.equals(this.isSetPayable, checkoutSessionPatchSessionRequest.isSetPayable)
+        && Objects.equals(this.returnUrl, checkoutSessionPatchSessionRequest.returnUrl)
+        && Objects.equals(this.isSetReturnUrl, checkoutSessionPatchSessionRequest.isSetReturnUrl)
         && Objects.equals(this.sessionData, checkoutSessionPatchSessionRequest.sessionData)
         && Objects.equals(
-            this.isSetSessionData, checkoutSessionPatchSessionRequest.isSetSessionData);
+            this.isSetSessionData, checkoutSessionPatchSessionRequest.isSetSessionData)
+        && Objects.equals(this.splits, checkoutSessionPatchSessionRequest.splits)
+        && Objects.equals(this.isSetSplits, checkoutSessionPatchSessionRequest.isSetSplits);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amount, isSetAmount, payable, isSetPayable, sessionData, isSetSessionData);
+    return Objects.hash(
+        amount,
+        isSetAmount,
+        lineItems,
+        isSetLineItems,
+        payable,
+        isSetPayable,
+        returnUrl,
+        isSetReturnUrl,
+        sessionData,
+        isSetSessionData,
+        splits,
+        isSetSplits);
   }
 
   @Override
@@ -255,8 +600,11 @@ public class CheckoutSessionPatchSessionRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class CheckoutSessionPatchSessionRequest {\n");
     sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append("    lineItems: ").append(toIndentedString(lineItems)).append("\n");
     sb.append("    payable: ").append(toIndentedString(payable)).append("\n");
+    sb.append("    returnUrl: ").append(toIndentedString(returnUrl)).append("\n");
     sb.append("    sessionData: ").append(toIndentedString(sessionData)).append("\n");
+    sb.append("    splits: ").append(toIndentedString(splits)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -284,11 +632,20 @@ public class CheckoutSessionPatchSessionRequest {
     if (isSetAmount) {
       addIfNull(nulls, JSON_PROPERTY_AMOUNT, this.amount);
     }
+    if (isSetLineItems) {
+      addIfNull(nulls, JSON_PROPERTY_LINE_ITEMS, this.lineItems);
+    }
     if (isSetPayable) {
       addIfNull(nulls, JSON_PROPERTY_PAYABLE, this.payable);
     }
+    if (isSetReturnUrl) {
+      addIfNull(nulls, JSON_PROPERTY_RETURN_URL, this.returnUrl);
+    }
     if (isSetSessionData) {
       addIfNull(nulls, JSON_PROPERTY_SESSION_DATA, this.sessionData);
+    }
+    if (isSetSplits) {
+      addIfNull(nulls, JSON_PROPERTY_SPLITS, this.splits);
     }
 
     return nulls;

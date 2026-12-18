@@ -55,13 +55,13 @@ public class RentalSurcharges {
   /**
    * The fuel charges associated with the rental, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;carRental.fuelCharges&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;carRental.fuelCharges&#x60;
    *
    * @param fuel The fuel charges associated with the rental, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;carRental.fuelCharges&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;carRental.fuelCharges&#x60;
    * @return the current {@code RentalSurcharges} instance, allowing for method chaining
    */
   public RentalSurcharges fuel(Long fuel) {
@@ -73,13 +73,13 @@ public class RentalSurcharges {
   /**
    * The fuel charges associated with the rental, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;carRental.fuelCharges&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;carRental.fuelCharges&#x60;
    *
    * @return fuel The fuel charges associated with the rental, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;carRental.fuelCharges&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;carRental.fuelCharges&#x60;
    */
   @JsonProperty(JSON_PROPERTY_FUEL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -90,13 +90,13 @@ public class RentalSurcharges {
   /**
    * The fuel charges associated with the rental, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;carRental.fuelCharges&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;carRental.fuelCharges&#x60;
    *
    * @param fuel The fuel charges associated with the rental, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;carRental.fuelCharges&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;carRental.fuelCharges&#x60;
    */
   @JsonProperty(JSON_PROPERTY_FUEL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -108,13 +108,13 @@ public class RentalSurcharges {
   /**
    * Any insurance charges associated with the rental, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;carRental.insuranceCharges&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;carRental.insuranceCharges&#x60;
    *
    * @param insurance Any insurance charges associated with the rental, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;carRental.insuranceCharges&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;carRental.insuranceCharges&#x60;
    * @return the current {@code RentalSurcharges} instance, allowing for method chaining
    */
   public RentalSurcharges insurance(Long insurance) {
@@ -126,13 +126,13 @@ public class RentalSurcharges {
   /**
    * Any insurance charges associated with the rental, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;carRental.insuranceCharges&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;carRental.insuranceCharges&#x60;
    *
    * @return insurance Any insurance charges associated with the rental, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;carRental.insuranceCharges&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;carRental.insuranceCharges&#x60;
    */
   @JsonProperty(JSON_PROPERTY_INSURANCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -143,13 +143,13 @@ public class RentalSurcharges {
   /**
    * Any insurance charges associated with the rental, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;carRental.insuranceCharges&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;carRental.insuranceCharges&#x60;
    *
    * @param insurance Any insurance charges associated with the rental, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;carRental.insuranceCharges&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;carRental.insuranceCharges&#x60;
    */
   @JsonProperty(JSON_PROPERTY_INSURANCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -161,13 +161,13 @@ public class RentalSurcharges {
   /**
    * The charge for not returning a car to the original rental location, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;carRental.oneWayDropOffCharges&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;carRental.oneWayDropOffCharges&#x60;
    *
    * @param oneWayDropOff The charge for not returning a car to the original rental location, in
    *     [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example,
-   *     2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData
-   *     key:** &#x60;carRental.oneWayDropOffCharges&#x60;
+   *     2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative.
+   *     * **additionalData key:** &#x60;carRental.oneWayDropOffCharges&#x60;
    * @return the current {@code RentalSurcharges} instance, allowing for method chaining
    */
   public RentalSurcharges oneWayDropOff(Long oneWayDropOff) {
@@ -179,13 +179,13 @@ public class RentalSurcharges {
   /**
    * The charge for not returning a car to the original rental location, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;carRental.oneWayDropOffCharges&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;carRental.oneWayDropOffCharges&#x60;
    *
    * @return oneWayDropOff The charge for not returning a car to the original rental location, in
    *     [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example,
-   *     2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData
-   *     key:** &#x60;carRental.oneWayDropOffCharges&#x60;
+   *     2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative.
+   *     * **additionalData key:** &#x60;carRental.oneWayDropOffCharges&#x60;
    */
   @JsonProperty(JSON_PROPERTY_ONE_WAY_DROP_OFF)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -196,13 +196,13 @@ public class RentalSurcharges {
   /**
    * The charge for not returning a car to the original rental location, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;carRental.oneWayDropOffCharges&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;carRental.oneWayDropOffCharges&#x60;
    *
    * @param oneWayDropOff The charge for not returning a car to the original rental location, in
    *     [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example,
-   *     2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData
-   *     key:** &#x60;carRental.oneWayDropOffCharges&#x60;
+   *     2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative.
+   *     * **additionalData key:** &#x60;carRental.oneWayDropOffCharges&#x60;
    */
   @JsonProperty(JSON_PROPERTY_ONE_WAY_DROP_OFF)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)

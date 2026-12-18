@@ -167,14 +167,15 @@ public class CarRental {
   /**
    * The customer service phone number of the car rental company. * Format: Alphanumeric *
    * maxLength: 17 * For US and CA numbers must be 10 characters in length * Must not contain any
-   * special characters such as + or - * Must not start with a space or be all spaces. * Must not be
-   * all zeros. * **additionalData key:** &#x60;carRental.customerServiceTollFreeNumber&#x60;
+   * special characters such as + or - * Must not end with a space. * Must not start with a space or
+   * be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;carRental.customerServiceTollFreeNumber&#x60;
    *
    * @param customerServicePhoneNumber The customer service phone number of the car rental company.
    *     * Format: Alphanumeric * maxLength: 17 * For US and CA numbers must be 10 characters in
-   *     length * Must not contain any special characters such as + or - * Must not start with a
-   *     space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   *     &#x60;carRental.customerServiceTollFreeNumber&#x60;
+   *     length * Must not contain any special characters such as + or - * Must not end with a
+   *     space. * Must not start with a space or be all spaces. * Must not be all zeros. *
+   *     **additionalData key:** &#x60;carRental.customerServiceTollFreeNumber&#x60;
    * @return the current {@code CarRental} instance, allowing for method chaining
    */
   public CarRental customerServicePhoneNumber(String customerServicePhoneNumber) {
@@ -186,14 +187,15 @@ public class CarRental {
   /**
    * The customer service phone number of the car rental company. * Format: Alphanumeric *
    * maxLength: 17 * For US and CA numbers must be 10 characters in length * Must not contain any
-   * special characters such as + or - * Must not start with a space or be all spaces. * Must not be
-   * all zeros. * **additionalData key:** &#x60;carRental.customerServiceTollFreeNumber&#x60;
+   * special characters such as + or - * Must not end with a space. * Must not start with a space or
+   * be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;carRental.customerServiceTollFreeNumber&#x60;
    *
    * @return customerServicePhoneNumber The customer service phone number of the car rental company.
    *     * Format: Alphanumeric * maxLength: 17 * For US and CA numbers must be 10 characters in
-   *     length * Must not contain any special characters such as + or - * Must not start with a
-   *     space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   *     &#x60;carRental.customerServiceTollFreeNumber&#x60;
+   *     length * Must not contain any special characters such as + or - * Must not end with a
+   *     space. * Must not start with a space or be all spaces. * Must not be all zeros. *
+   *     **additionalData key:** &#x60;carRental.customerServiceTollFreeNumber&#x60;
    */
   @JsonProperty(JSON_PROPERTY_CUSTOMER_SERVICE_PHONE_NUMBER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -204,14 +206,15 @@ public class CarRental {
   /**
    * The customer service phone number of the car rental company. * Format: Alphanumeric *
    * maxLength: 17 * For US and CA numbers must be 10 characters in length * Must not contain any
-   * special characters such as + or - * Must not start with a space or be all spaces. * Must not be
-   * all zeros. * **additionalData key:** &#x60;carRental.customerServiceTollFreeNumber&#x60;
+   * special characters such as + or - * Must not end with a space. * Must not start with a space or
+   * be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;carRental.customerServiceTollFreeNumber&#x60;
    *
    * @param customerServicePhoneNumber The customer service phone number of the car rental company.
    *     * Format: Alphanumeric * maxLength: 17 * For US and CA numbers must be 10 characters in
-   *     length * Must not contain any special characters such as + or - * Must not start with a
-   *     space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   *     &#x60;carRental.customerServiceTollFreeNumber&#x60;
+   *     length * Must not contain any special characters such as + or - * Must not end with a
+   *     space. * Must not start with a space or be all spaces. * Must not be all zeros. *
+   *     **additionalData key:** &#x60;carRental.customerServiceTollFreeNumber&#x60;
    */
   @JsonProperty(JSON_PROPERTY_CUSTOMER_SERVICE_PHONE_NUMBER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -338,13 +341,14 @@ public class CarRental {
   }
 
   /**
-   * The rental agreement number for the car rental. * Format: ASCII * maxLength: 9 characters *
-   * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData
-   * key:** &#x60;carRental.rentalAgreementNumber&#x60;
+   * The rental agreement number for the car rental. * Format: ASCII * minLength: 1 character *
+   * maxLength: 9 characters * Must not start with a space or be all spaces. * Must not be all
+   * zeros. * **additionalData key:** &#x60;carRental.rentalAgreementNumber&#x60;
    *
    * @param rentalAgreementNumber The rental agreement number for the car rental. * Format: ASCII *
-   *     maxLength: 9 characters * Must not start with a space or be all spaces. * Must not be all
-   *     zeros. * **additionalData key:** &#x60;carRental.rentalAgreementNumber&#x60;
+   *     minLength: 1 character * maxLength: 9 characters * Must not start with a space or be all
+   *     spaces. * Must not be all zeros. * **additionalData key:**
+   *     &#x60;carRental.rentalAgreementNumber&#x60;
    * @return the current {@code CarRental} instance, allowing for method chaining
    */
   public CarRental rentalAgreementNumber(String rentalAgreementNumber) {
@@ -354,13 +358,14 @@ public class CarRental {
   }
 
   /**
-   * The rental agreement number for the car rental. * Format: ASCII * maxLength: 9 characters *
-   * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData
-   * key:** &#x60;carRental.rentalAgreementNumber&#x60;
+   * The rental agreement number for the car rental. * Format: ASCII * minLength: 1 character *
+   * maxLength: 9 characters * Must not start with a space or be all spaces. * Must not be all
+   * zeros. * **additionalData key:** &#x60;carRental.rentalAgreementNumber&#x60;
    *
    * @return rentalAgreementNumber The rental agreement number for the car rental. * Format: ASCII *
-   *     maxLength: 9 characters * Must not start with a space or be all spaces. * Must not be all
-   *     zeros. * **additionalData key:** &#x60;carRental.rentalAgreementNumber&#x60;
+   *     minLength: 1 character * maxLength: 9 characters * Must not start with a space or be all
+   *     spaces. * Must not be all zeros. * **additionalData key:**
+   *     &#x60;carRental.rentalAgreementNumber&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RENTAL_AGREEMENT_NUMBER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -369,13 +374,14 @@ public class CarRental {
   }
 
   /**
-   * The rental agreement number for the car rental. * Format: ASCII * maxLength: 9 characters *
-   * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData
-   * key:** &#x60;carRental.rentalAgreementNumber&#x60;
+   * The rental agreement number for the car rental. * Format: ASCII * minLength: 1 character *
+   * maxLength: 9 characters * Must not start with a space or be all spaces. * Must not be all
+   * zeros. * **additionalData key:** &#x60;carRental.rentalAgreementNumber&#x60;
    *
    * @param rentalAgreementNumber The rental agreement number for the car rental. * Format: ASCII *
-   *     maxLength: 9 characters * Must not start with a space or be all spaces. * Must not be all
-   *     zeros. * **additionalData key:** &#x60;carRental.rentalAgreementNumber&#x60;
+   *     minLength: 1 character * maxLength: 9 characters * Must not start with a space or be all
+   *     spaces. * Must not be all zeros. * **additionalData key:**
+   *     &#x60;carRental.rentalAgreementNumber&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RENTAL_AGREEMENT_NUMBER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -385,13 +391,13 @@ public class CarRental {
   }
 
   /**
-   * The classification of the rental car. * Format: Alphanumeric * maxLength: 4 characters * Must
-   * not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;carRental.rentalClassId&#x60;
+   * The classification of the rental car. * Format: Alphanumeric * minLength: 4 characters *
+   * maxLength: 4 characters * Must not start with a space or be all spaces. * Must not be all
+   * zeros. * **additionalData key:** &#x60;carRental.rentalClassId&#x60;
    *
-   * @param rentalClassId The classification of the rental car. * Format: Alphanumeric * maxLength:
-   *     4 characters * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;carRental.rentalClassId&#x60;
+   * @param rentalClassId The classification of the rental car. * Format: Alphanumeric * minLength:
+   *     4 characters * maxLength: 4 characters * Must not start with a space or be all spaces. *
+   *     Must not be all zeros. * **additionalData key:** &#x60;carRental.rentalClassId&#x60;
    * @return the current {@code CarRental} instance, allowing for method chaining
    */
   public CarRental rentalClassId(String rentalClassId) {
@@ -401,13 +407,13 @@ public class CarRental {
   }
 
   /**
-   * The classification of the rental car. * Format: Alphanumeric * maxLength: 4 characters * Must
-   * not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;carRental.rentalClassId&#x60;
+   * The classification of the rental car. * Format: Alphanumeric * minLength: 4 characters *
+   * maxLength: 4 characters * Must not start with a space or be all spaces. * Must not be all
+   * zeros. * **additionalData key:** &#x60;carRental.rentalClassId&#x60;
    *
-   * @return rentalClassId The classification of the rental car. * Format: Alphanumeric * maxLength:
-   *     4 characters * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;carRental.rentalClassId&#x60;
+   * @return rentalClassId The classification of the rental car. * Format: Alphanumeric * minLength:
+   *     4 characters * maxLength: 4 characters * Must not start with a space or be all spaces. *
+   *     Must not be all zeros. * **additionalData key:** &#x60;carRental.rentalClassId&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RENTAL_CLASS_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -416,13 +422,13 @@ public class CarRental {
   }
 
   /**
-   * The classification of the rental car. * Format: Alphanumeric * maxLength: 4 characters * Must
-   * not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;carRental.rentalClassId&#x60;
+   * The classification of the rental car. * Format: Alphanumeric * minLength: 4 characters *
+   * maxLength: 4 characters * Must not start with a space or be all spaces. * Must not be all
+   * zeros. * **additionalData key:** &#x60;carRental.rentalClassId&#x60;
    *
-   * @param rentalClassId The classification of the rental car. * Format: Alphanumeric * maxLength:
-   *     4 characters * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;carRental.rentalClassId&#x60;
+   * @param rentalClassId The classification of the rental car. * Format: Alphanumeric * minLength:
+   *     4 characters * maxLength: 4 characters * Must not start with a space or be all spaces. *
+   *     Must not be all zeros. * **additionalData key:** &#x60;carRental.rentalClassId&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RENTAL_CLASS_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -432,11 +438,11 @@ public class CarRental {
   }
 
   /**
-   * The number of days the car is rented for. * Format: Numeric * Max value: 9999 *
+   * The number of days the car is rented for. * Format: Numeric * Min value: 1 * Max value: 9999 *
    * **additionalData key:** &#x60;carRental.daysRented&#x60;
    *
-   * @param rentalDays The number of days the car is rented for. * Format: Numeric * Max value: 9999
-   *     * **additionalData key:** &#x60;carRental.daysRented&#x60;
+   * @param rentalDays The number of days the car is rented for. * Format: Numeric * Min value: 1 *
+   *     Max value: 9999 * **additionalData key:** &#x60;carRental.daysRented&#x60;
    * @return the current {@code CarRental} instance, allowing for method chaining
    */
   public CarRental rentalDays(Integer rentalDays) {
@@ -446,11 +452,11 @@ public class CarRental {
   }
 
   /**
-   * The number of days the car is rented for. * Format: Numeric * Max value: 9999 *
+   * The number of days the car is rented for. * Format: Numeric * Min value: 1 * Max value: 9999 *
    * **additionalData key:** &#x60;carRental.daysRented&#x60;
    *
-   * @return rentalDays The number of days the car is rented for. * Format: Numeric * Max value:
-   *     9999 * **additionalData key:** &#x60;carRental.daysRented&#x60;
+   * @return rentalDays The number of days the car is rented for. * Format: Numeric * Min value: 1 *
+   *     Max value: 9999 * **additionalData key:** &#x60;carRental.daysRented&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RENTAL_DAYS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -459,11 +465,11 @@ public class CarRental {
   }
 
   /**
-   * The number of days the car is rented for. * Format: Numeric * Max value: 9999 *
+   * The number of days the car is rented for. * Format: Numeric * Min value: 1 * Max value: 9999 *
    * **additionalData key:** &#x60;carRental.daysRented&#x60;
    *
-   * @param rentalDays The number of days the car is rented for. * Format: Numeric * Max value: 9999
-   *     * **additionalData key:** &#x60;carRental.daysRented&#x60;
+   * @param rentalDays The number of days the car is rented for. * Format: Numeric * Min value: 1 *
+   *     Max value: 9999 * **additionalData key:** &#x60;carRental.daysRented&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RENTAL_DAYS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -474,14 +480,14 @@ public class CarRental {
 
   /**
    * Rental rate, in [minor units](https://docs.adyen.com/development-resources/currency-codes). *
-   * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Frequency of
-   * the rental rate is specified in the rateType field. * **additionalData key:**
+   * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1
+   * * Frequency of the rental rate is specified in the rateType field. * **additionalData key:**
    * &#x60;carRental.rate&#x60;
    *
    * @param rentalRate Rental rate, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Frequency of the rental
-   *     rate is specified in the rateType field. * **additionalData key:**
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * Frequency of
+   *     the rental rate is specified in the rateType field. * **additionalData key:**
    *     &#x60;carRental.rate&#x60;
    * @return the current {@code CarRental} instance, allowing for method chaining
    */
@@ -493,14 +499,14 @@ public class CarRental {
 
   /**
    * Rental rate, in [minor units](https://docs.adyen.com/development-resources/currency-codes). *
-   * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Frequency of
-   * the rental rate is specified in the rateType field. * **additionalData key:**
+   * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1
+   * * Frequency of the rental rate is specified in the rateType field. * **additionalData key:**
    * &#x60;carRental.rate&#x60;
    *
    * @return rentalRate Rental rate, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Frequency of the rental
-   *     rate is specified in the rateType field. * **additionalData key:**
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * Frequency of
+   *     the rental rate is specified in the rateType field. * **additionalData key:**
    *     &#x60;carRental.rate&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RENTAL_RATE)
@@ -511,14 +517,14 @@ public class CarRental {
 
   /**
    * Rental rate, in [minor units](https://docs.adyen.com/development-resources/currency-codes). *
-   * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Frequency of
-   * the rental rate is specified in the rateType field. * **additionalData key:**
+   * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1
+   * * Frequency of the rental rate is specified in the rateType field. * **additionalData key:**
    * &#x60;carRental.rate&#x60;
    *
    * @param rentalRate Rental rate, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Frequency of the rental
-   *     rate is specified in the rateType field. * **additionalData key:**
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * Frequency of
+   *     the rental rate is specified in the rateType field. * **additionalData key:**
    *     &#x60;carRental.rate&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RENTAL_RATE)
@@ -564,12 +570,13 @@ public class CarRental {
   }
 
   /**
-   * The name of the person renting the car. * Format: ASCII * Must not start with a space or be all
-   * spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.renterName&#x60;
+   * The name of the person renting the car. * Format: ASCII * minLength: 1 character * maxLength:
+   * 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. *
+   * **additionalData key:** &#x60;carRental.renterName&#x60;
    *
-   * @param renterName The name of the person renting the car. * Format: ASCII * Must not start with
-   *     a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   *     &#x60;carRental.renterName&#x60;
+   * @param renterName The name of the person renting the car. * Format: ASCII * minLength: 1
+   *     character * maxLength: 40 characters * Must not start with a space or be all spaces. * Must
+   *     not be all zeros. * **additionalData key:** &#x60;carRental.renterName&#x60;
    * @return the current {@code CarRental} instance, allowing for method chaining
    */
   public CarRental renterName(String renterName) {
@@ -579,12 +586,13 @@ public class CarRental {
   }
 
   /**
-   * The name of the person renting the car. * Format: ASCII * Must not start with a space or be all
-   * spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.renterName&#x60;
+   * The name of the person renting the car. * Format: ASCII * minLength: 1 character * maxLength:
+   * 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. *
+   * **additionalData key:** &#x60;carRental.renterName&#x60;
    *
-   * @return renterName The name of the person renting the car. * Format: ASCII * Must not start
-   *     with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   *     &#x60;carRental.renterName&#x60;
+   * @return renterName The name of the person renting the car. * Format: ASCII * minLength: 1
+   *     character * maxLength: 40 characters * Must not start with a space or be all spaces. * Must
+   *     not be all zeros. * **additionalData key:** &#x60;carRental.renterName&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RENTER_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -593,12 +601,13 @@ public class CarRental {
   }
 
   /**
-   * The name of the person renting the car. * Format: ASCII * Must not start with a space or be all
-   * spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.renterName&#x60;
+   * The name of the person renting the car. * Format: ASCII * minLength: 1 character * maxLength:
+   * 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. *
+   * **additionalData key:** &#x60;carRental.renterName&#x60;
    *
-   * @param renterName The name of the person renting the car. * Format: ASCII * Must not start with
-   *     a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   *     &#x60;carRental.renterName&#x60;
+   * @param renterName The name of the person renting the car. * Format: ASCII * minLength: 1
+   *     character * maxLength: 40 characters * Must not start with a space or be all spaces. * Must
+   *     not be all zeros. * **additionalData key:** &#x60;carRental.renterName&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RENTER_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
