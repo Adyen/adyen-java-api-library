@@ -23,7 +23,10 @@ import java.util.*;
 @JsonPropertyOrder({
   Standalone.JSON_PROPERTY_CURRENCY_CODE,
   Standalone.JSON_PROPERTY_ENABLE_GRATUITIES,
-  Standalone.JSON_PROPERTY_ENABLE_STANDALONE
+  Standalone.JSON_PROPERTY_ENABLE_STANDALONE,
+  Standalone.JSON_PROPERTY_MERCHANT_REFERENCE,
+  Standalone.JSON_PROPERTY_SHOW_MERCHANT_REFERENCE,
+  Standalone.JSON_PROPERTY_SHOW_STANDALONE_PAYMENT_BUTTON
 })
 public class Standalone {
   public static final String JSON_PROPERTY_CURRENCY_CODE = "currencyCode";
@@ -43,6 +46,25 @@ public class Standalone {
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetEnableStandalone = false;
+
+  public static final String JSON_PROPERTY_MERCHANT_REFERENCE = "merchantReference";
+  private String merchantReference;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetMerchantReference = false;
+
+  public static final String JSON_PROPERTY_SHOW_MERCHANT_REFERENCE = "showMerchantReference";
+  private Boolean showMerchantReference;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetShowMerchantReference = false;
+
+  public static final String JSON_PROPERTY_SHOW_STANDALONE_PAYMENT_BUTTON =
+      "showStandalonePaymentButton";
+  private Boolean showStandalonePaymentButton;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetShowStandalonePaymentButton = false;
 
   /**
    * Sets whether attributes with null values should be explicitly included in the JSON payload.
@@ -170,6 +192,150 @@ public class Standalone {
   }
 
   /**
+   * The merchant reference to be sent with every transaction when the terminal is in standalone
+   * mode. Used for reconciliation. This property also accepts one or more variables as input,
+   * together with plain text. When this property reaches the terminal, the terminal replaces the
+   * variables with the values that apply to it. For the list of allowed variables, see [Configure
+   * the merchant
+   * reference](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#configure-merchant-reference).
+   *
+   * @param merchantReference The merchant reference to be sent with every transaction when the
+   *     terminal is in standalone mode. Used for reconciliation. This property also accepts one or
+   *     more variables as input, together with plain text. When this property reaches the terminal,
+   *     the terminal replaces the variables with the values that apply to it. For the list of
+   *     allowed variables, see [Configure the merchant
+   *     reference](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#configure-merchant-reference).
+   * @return the current {@code Standalone} instance, allowing for method chaining
+   */
+  public Standalone merchantReference(String merchantReference) {
+    this.merchantReference = merchantReference;
+    isSetMerchantReference = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The merchant reference to be sent with every transaction when the terminal is in standalone
+   * mode. Used for reconciliation. This property also accepts one or more variables as input,
+   * together with plain text. When this property reaches the terminal, the terminal replaces the
+   * variables with the values that apply to it. For the list of allowed variables, see [Configure
+   * the merchant
+   * reference](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#configure-merchant-reference).
+   *
+   * @return merchantReference The merchant reference to be sent with every transaction when the
+   *     terminal is in standalone mode. Used for reconciliation. This property also accepts one or
+   *     more variables as input, together with plain text. When this property reaches the terminal,
+   *     the terminal replaces the variables with the values that apply to it. For the list of
+   *     allowed variables, see [Configure the merchant
+   *     reference](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#configure-merchant-reference).
+   */
+  @JsonProperty(JSON_PROPERTY_MERCHANT_REFERENCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getMerchantReference() {
+    return merchantReference;
+  }
+
+  /**
+   * The merchant reference to be sent with every transaction when the terminal is in standalone
+   * mode. Used for reconciliation. This property also accepts one or more variables as input,
+   * together with plain text. When this property reaches the terminal, the terminal replaces the
+   * variables with the values that apply to it. For the list of allowed variables, see [Configure
+   * the merchant
+   * reference](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#configure-merchant-reference).
+   *
+   * @param merchantReference The merchant reference to be sent with every transaction when the
+   *     terminal is in standalone mode. Used for reconciliation. This property also accepts one or
+   *     more variables as input, together with plain text. When this property reaches the terminal,
+   *     the terminal replaces the variables with the values that apply to it. For the list of
+   *     allowed variables, see [Configure the merchant
+   *     reference](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#configure-merchant-reference).
+   */
+  @JsonProperty(JSON_PROPERTY_MERCHANT_REFERENCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setMerchantReference(String merchantReference) {
+    this.merchantReference = merchantReference;
+    isSetMerchantReference = true; // mark as set
+  }
+
+  /**
+   * Indicates whether a standalone payment terminal shows the merchant reference on the last screen
+   * of the transaction flow.
+   *
+   * @param showMerchantReference Indicates whether a standalone payment terminal shows the merchant
+   *     reference on the last screen of the transaction flow.
+   * @return the current {@code Standalone} instance, allowing for method chaining
+   */
+  public Standalone showMerchantReference(Boolean showMerchantReference) {
+    this.showMerchantReference = showMerchantReference;
+    isSetShowMerchantReference = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Indicates whether a standalone payment terminal shows the merchant reference on the last screen
+   * of the transaction flow.
+   *
+   * @return showMerchantReference Indicates whether a standalone payment terminal shows the
+   *     merchant reference on the last screen of the transaction flow.
+   */
+  @JsonProperty(JSON_PROPERTY_SHOW_MERCHANT_REFERENCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getShowMerchantReference() {
+    return showMerchantReference;
+  }
+
+  /**
+   * Indicates whether a standalone payment terminal shows the merchant reference on the last screen
+   * of the transaction flow.
+   *
+   * @param showMerchantReference Indicates whether a standalone payment terminal shows the merchant
+   *     reference on the last screen of the transaction flow.
+   */
+  @JsonProperty(JSON_PROPERTY_SHOW_MERCHANT_REFERENCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setShowMerchantReference(Boolean showMerchantReference) {
+    this.showMerchantReference = showMerchantReference;
+    isSetShowMerchantReference = true; // mark as set
+  }
+
+  /**
+   * Indicates whether a standalone payment terminal shows a button to start a payment.
+   *
+   * @param showStandalonePaymentButton Indicates whether a standalone payment terminal shows a
+   *     button to start a payment.
+   * @return the current {@code Standalone} instance, allowing for method chaining
+   */
+  public Standalone showStandalonePaymentButton(Boolean showStandalonePaymentButton) {
+    this.showStandalonePaymentButton = showStandalonePaymentButton;
+    isSetShowStandalonePaymentButton = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Indicates whether a standalone payment terminal shows a button to start a payment.
+   *
+   * @return showStandalonePaymentButton Indicates whether a standalone payment terminal shows a
+   *     button to start a payment.
+   */
+  @JsonProperty(JSON_PROPERTY_SHOW_STANDALONE_PAYMENT_BUTTON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getShowStandalonePaymentButton() {
+    return showStandalonePaymentButton;
+  }
+
+  /**
+   * Indicates whether a standalone payment terminal shows a button to start a payment.
+   *
+   * @param showStandalonePaymentButton Indicates whether a standalone payment terminal shows a
+   *     button to start a payment.
+   */
+  @JsonProperty(JSON_PROPERTY_SHOW_STANDALONE_PAYMENT_BUTTON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setShowStandalonePaymentButton(Boolean showStandalonePaymentButton) {
+    this.showStandalonePaymentButton = showStandalonePaymentButton;
+    isSetShowStandalonePaymentButton = true; // mark as set
+  }
+
+  /**
    * Configures whether null values are explicitly serialized in the JSON payload. Default is false.
    */
   public Standalone includeNullValues(boolean includeNullValues) {
@@ -204,7 +370,14 @@ public class Standalone {
         && Objects.equals(this.enableGratuities, standalone.enableGratuities)
         && Objects.equals(this.isSetEnableGratuities, standalone.isSetEnableGratuities)
         && Objects.equals(this.enableStandalone, standalone.enableStandalone)
-        && Objects.equals(this.isSetEnableStandalone, standalone.isSetEnableStandalone);
+        && Objects.equals(this.isSetEnableStandalone, standalone.isSetEnableStandalone)
+        && Objects.equals(this.merchantReference, standalone.merchantReference)
+        && Objects.equals(this.isSetMerchantReference, standalone.isSetMerchantReference)
+        && Objects.equals(this.showMerchantReference, standalone.showMerchantReference)
+        && Objects.equals(this.isSetShowMerchantReference, standalone.isSetShowMerchantReference)
+        && Objects.equals(this.showStandalonePaymentButton, standalone.showStandalonePaymentButton)
+        && Objects.equals(
+            this.isSetShowStandalonePaymentButton, standalone.isSetShowStandalonePaymentButton);
   }
 
   @Override
@@ -215,7 +388,13 @@ public class Standalone {
         enableGratuities,
         isSetEnableGratuities,
         enableStandalone,
-        isSetEnableStandalone);
+        isSetEnableStandalone,
+        merchantReference,
+        isSetMerchantReference,
+        showMerchantReference,
+        isSetShowMerchantReference,
+        showStandalonePaymentButton,
+        isSetShowStandalonePaymentButton);
   }
 
   @Override
@@ -225,6 +404,13 @@ public class Standalone {
     sb.append("    currencyCode: ").append(toIndentedString(currencyCode)).append("\n");
     sb.append("    enableGratuities: ").append(toIndentedString(enableGratuities)).append("\n");
     sb.append("    enableStandalone: ").append(toIndentedString(enableStandalone)).append("\n");
+    sb.append("    merchantReference: ").append(toIndentedString(merchantReference)).append("\n");
+    sb.append("    showMerchantReference: ")
+        .append(toIndentedString(showMerchantReference))
+        .append("\n");
+    sb.append("    showStandalonePaymentButton: ")
+        .append(toIndentedString(showStandalonePaymentButton))
+        .append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -257,6 +443,16 @@ public class Standalone {
     }
     if (isSetEnableStandalone) {
       addIfNull(nulls, JSON_PROPERTY_ENABLE_STANDALONE, this.enableStandalone);
+    }
+    if (isSetMerchantReference) {
+      addIfNull(nulls, JSON_PROPERTY_MERCHANT_REFERENCE, this.merchantReference);
+    }
+    if (isSetShowMerchantReference) {
+      addIfNull(nulls, JSON_PROPERTY_SHOW_MERCHANT_REFERENCE, this.showMerchantReference);
+    }
+    if (isSetShowStandalonePaymentButton) {
+      addIfNull(
+          nulls, JSON_PROPERTY_SHOW_STANDALONE_PAYMENT_BUTTON, this.showStandalonePaymentButton);
     }
 
     return nulls;
