@@ -21,16 +21,31 @@ import java.util.*;
 
 /** Hardware */
 @JsonPropertyOrder({
+  Hardware.JSON_PROPERTY_ACCESSIBILITY,
   Hardware.JSON_PROPERTY_DISPLAY_MAXIMUM_BACK_LIGHT,
+  Hardware.JSON_PROPERTY_MAINTENANCE_INTERVAL,
   Hardware.JSON_PROPERTY_RESET_TOTALS_HOUR,
-  Hardware.JSON_PROPERTY_RESTART_HOUR
+  Hardware.JSON_PROPERTY_RESTART_HOUR,
+  Hardware.JSON_PROPERTY_VOLUME
 })
 public class Hardware {
+  public static final String JSON_PROPERTY_ACCESSIBILITY = "accessibility";
+  private Accessibility accessibility;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetAccessibility = false;
+
   public static final String JSON_PROPERTY_DISPLAY_MAXIMUM_BACK_LIGHT = "displayMaximumBackLight";
   private Integer displayMaximumBackLight;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetDisplayMaximumBackLight = false;
+
+  public static final String JSON_PROPERTY_MAINTENANCE_INTERVAL = "maintenanceInterval";
+  private Integer maintenanceInterval;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetMaintenanceInterval = false;
 
   public static final String JSON_PROPERTY_RESET_TOTALS_HOUR = "resetTotalsHour";
   private Integer resetTotalsHour;
@@ -44,6 +59,12 @@ public class Hardware {
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetRestartHour = false;
 
+  public static final String JSON_PROPERTY_VOLUME = "volume";
+  private Volume volume;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetVolume = false;
+
   /**
    * Sets whether attributes with null values should be explicitly included in the JSON payload.
    * Default is false.
@@ -51,6 +72,41 @@ public class Hardware {
   @JsonIgnore private boolean includeNullValues = false;
 
   public Hardware() {}
+
+  /**
+   * accessibility
+   *
+   * @param accessibility
+   * @return the current {@code Hardware} instance, allowing for method chaining
+   */
+  public Hardware accessibility(Accessibility accessibility) {
+    this.accessibility = accessibility;
+    isSetAccessibility = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Get accessibility
+   *
+   * @return accessibility
+   */
+  @JsonProperty(JSON_PROPERTY_ACCESSIBILITY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Accessibility getAccessibility() {
+    return accessibility;
+  }
+
+  /**
+   * accessibility
+   *
+   * @param accessibility
+   */
+  @JsonProperty(JSON_PROPERTY_ACCESSIBILITY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAccessibility(Accessibility accessibility) {
+    this.accessibility = accessibility;
+    isSetAccessibility = true; // mark as set
+  }
 
   /**
    * The brightness of the display when the terminal is being used, expressed as a percentage.
@@ -88,6 +144,53 @@ public class Hardware {
   public void setDisplayMaximumBackLight(Integer displayMaximumBackLight) {
     this.displayMaximumBackLight = displayMaximumBackLight;
     isSetDisplayMaximumBackLight = true; // mark as set
+  }
+
+  /**
+   * The time, in minutes, between maintenance calls, when the terminal checks the Adyen platform
+   * for pending configuration changes or releases. By default, the maintenance interval is 180
+   * minutes. Minimum value: 15, maximum value: 720.
+   *
+   * @param maintenanceInterval The time, in minutes, between maintenance calls, when the terminal
+   *     checks the Adyen platform for pending configuration changes or releases. By default, the
+   *     maintenance interval is 180 minutes. Minimum value: 15, maximum value: 720.
+   * @return the current {@code Hardware} instance, allowing for method chaining
+   */
+  public Hardware maintenanceInterval(Integer maintenanceInterval) {
+    this.maintenanceInterval = maintenanceInterval;
+    isSetMaintenanceInterval = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The time, in minutes, between maintenance calls, when the terminal checks the Adyen platform
+   * for pending configuration changes or releases. By default, the maintenance interval is 180
+   * minutes. Minimum value: 15, maximum value: 720.
+   *
+   * @return maintenanceInterval The time, in minutes, between maintenance calls, when the terminal
+   *     checks the Adyen platform for pending configuration changes or releases. By default, the
+   *     maintenance interval is 180 minutes. Minimum value: 15, maximum value: 720.
+   */
+  @JsonProperty(JSON_PROPERTY_MAINTENANCE_INTERVAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Integer getMaintenanceInterval() {
+    return maintenanceInterval;
+  }
+
+  /**
+   * The time, in minutes, between maintenance calls, when the terminal checks the Adyen platform
+   * for pending configuration changes or releases. By default, the maintenance interval is 180
+   * minutes. Minimum value: 15, maximum value: 720.
+   *
+   * @param maintenanceInterval The time, in minutes, between maintenance calls, when the terminal
+   *     checks the Adyen platform for pending configuration changes or releases. By default, the
+   *     maintenance interval is 180 minutes. Minimum value: 15, maximum value: 720.
+   */
+  @JsonProperty(JSON_PROPERTY_MAINTENANCE_INTERVAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setMaintenanceInterval(Integer maintenanceInterval) {
+    this.maintenanceInterval = maintenanceInterval;
+    isSetMaintenanceInterval = true; // mark as set
   }
 
   /**
@@ -182,6 +285,41 @@ public class Hardware {
   }
 
   /**
+   * volume
+   *
+   * @param volume
+   * @return the current {@code Hardware} instance, allowing for method chaining
+   */
+  public Hardware volume(Volume volume) {
+    this.volume = volume;
+    isSetVolume = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Get volume
+   *
+   * @return volume
+   */
+  @JsonProperty(JSON_PROPERTY_VOLUME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Volume getVolume() {
+    return volume;
+  }
+
+  /**
+   * volume
+   *
+   * @param volume
+   */
+  @JsonProperty(JSON_PROPERTY_VOLUME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setVolume(Volume volume) {
+    this.volume = volume;
+    isSetVolume = true; // mark as set
+  }
+
+  /**
    * Configures whether null values are explicitly serialized in the JSON payload. Default is false.
    */
   public Hardware includeNullValues(boolean includeNullValues) {
@@ -211,34 +349,51 @@ public class Hardware {
       return false;
     }
     Hardware hardware = (Hardware) o;
-    return Objects.equals(this.displayMaximumBackLight, hardware.displayMaximumBackLight)
+    return Objects.equals(this.accessibility, hardware.accessibility)
+        && Objects.equals(this.isSetAccessibility, hardware.isSetAccessibility)
+        && Objects.equals(this.displayMaximumBackLight, hardware.displayMaximumBackLight)
         && Objects.equals(this.isSetDisplayMaximumBackLight, hardware.isSetDisplayMaximumBackLight)
+        && Objects.equals(this.maintenanceInterval, hardware.maintenanceInterval)
+        && Objects.equals(this.isSetMaintenanceInterval, hardware.isSetMaintenanceInterval)
         && Objects.equals(this.resetTotalsHour, hardware.resetTotalsHour)
         && Objects.equals(this.isSetResetTotalsHour, hardware.isSetResetTotalsHour)
         && Objects.equals(this.restartHour, hardware.restartHour)
-        && Objects.equals(this.isSetRestartHour, hardware.isSetRestartHour);
+        && Objects.equals(this.isSetRestartHour, hardware.isSetRestartHour)
+        && Objects.equals(this.volume, hardware.volume)
+        && Objects.equals(this.isSetVolume, hardware.isSetVolume);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
+        accessibility,
+        isSetAccessibility,
         displayMaximumBackLight,
         isSetDisplayMaximumBackLight,
+        maintenanceInterval,
+        isSetMaintenanceInterval,
         resetTotalsHour,
         isSetResetTotalsHour,
         restartHour,
-        isSetRestartHour);
+        isSetRestartHour,
+        volume,
+        isSetVolume);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Hardware {\n");
+    sb.append("    accessibility: ").append(toIndentedString(accessibility)).append("\n");
     sb.append("    displayMaximumBackLight: ")
         .append(toIndentedString(displayMaximumBackLight))
         .append("\n");
+    sb.append("    maintenanceInterval: ")
+        .append(toIndentedString(maintenanceInterval))
+        .append("\n");
     sb.append("    resetTotalsHour: ").append(toIndentedString(resetTotalsHour)).append("\n");
     sb.append("    restartHour: ").append(toIndentedString(restartHour)).append("\n");
+    sb.append("    volume: ").append(toIndentedString(volume)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -263,14 +418,23 @@ public class Hardware {
 
     Map<String, Object> nulls = new HashMap<>();
 
+    if (isSetAccessibility) {
+      addIfNull(nulls, JSON_PROPERTY_ACCESSIBILITY, this.accessibility);
+    }
     if (isSetDisplayMaximumBackLight) {
       addIfNull(nulls, JSON_PROPERTY_DISPLAY_MAXIMUM_BACK_LIGHT, this.displayMaximumBackLight);
+    }
+    if (isSetMaintenanceInterval) {
+      addIfNull(nulls, JSON_PROPERTY_MAINTENANCE_INTERVAL, this.maintenanceInterval);
     }
     if (isSetResetTotalsHour) {
       addIfNull(nulls, JSON_PROPERTY_RESET_TOTALS_HOUR, this.resetTotalsHour);
     }
     if (isSetRestartHour) {
       addIfNull(nulls, JSON_PROPERTY_RESTART_HOUR, this.restartHour);
+    }
+    if (isSetVolume) {
+      addIfNull(nulls, JSON_PROPERTY_VOLUME, this.volume);
     }
 
     return nulls;

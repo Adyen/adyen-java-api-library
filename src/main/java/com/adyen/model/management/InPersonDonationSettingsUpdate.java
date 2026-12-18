@@ -64,13 +64,13 @@ public class InPersonDonationSettingsUpdate {
   private boolean isSetMerchantAccounts = false;
 
   public static final String JSON_PROPERTY_PRESENT_CARD_TIMEOUT_MS = "presentCardTimeoutMs";
-  private Object presentCardTimeoutMs;
+  private Long presentCardTimeoutMs;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetPresentCardTimeoutMs = false;
 
   public static final String JSON_PROPERTY_PROMPT_TIMEOUT_MS = "promptTimeoutMs";
-  private Object promptTimeoutMs;
+  private Long promptTimeoutMs;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetPromptTimeoutMs = false;
@@ -291,7 +291,7 @@ public class InPersonDonationSettingsUpdate {
    * @return the current {@code InPersonDonationSettingsUpdate} instance, allowing for method
    *     chaining
    */
-  public InPersonDonationSettingsUpdate presentCardTimeoutMs(Object presentCardTimeoutMs) {
+  public InPersonDonationSettingsUpdate presentCardTimeoutMs(Long presentCardTimeoutMs) {
     this.presentCardTimeoutMs = presentCardTimeoutMs;
     isSetPresentCardTimeoutMs = true; // mark as set
     return this;
@@ -308,7 +308,7 @@ public class InPersonDonationSettingsUpdate {
    */
   @JsonProperty(JSON_PROPERTY_PRESENT_CARD_TIMEOUT_MS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Object getPresentCardTimeoutMs() {
+  public Long getPresentCardTimeoutMs() {
     return presentCardTimeoutMs;
   }
 
@@ -323,7 +323,7 @@ public class InPersonDonationSettingsUpdate {
    */
   @JsonProperty(JSON_PROPERTY_PRESENT_CARD_TIMEOUT_MS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPresentCardTimeoutMs(Object presentCardTimeoutMs) {
+  public void setPresentCardTimeoutMs(Long presentCardTimeoutMs) {
     this.presentCardTimeoutMs = presentCardTimeoutMs;
     isSetPresentCardTimeoutMs = true; // mark as set
   }
@@ -338,7 +338,7 @@ public class InPersonDonationSettingsUpdate {
    * @return the current {@code InPersonDonationSettingsUpdate} instance, allowing for method
    *     chaining
    */
-  public InPersonDonationSettingsUpdate promptTimeoutMs(Object promptTimeoutMs) {
+  public InPersonDonationSettingsUpdate promptTimeoutMs(Long promptTimeoutMs) {
     this.promptTimeoutMs = promptTimeoutMs;
     isSetPromptTimeoutMs = true; // mark as set
     return this;
@@ -354,7 +354,7 @@ public class InPersonDonationSettingsUpdate {
    */
   @JsonProperty(JSON_PROPERTY_PROMPT_TIMEOUT_MS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Object getPromptTimeoutMs() {
+  public Long getPromptTimeoutMs() {
     return promptTimeoutMs;
   }
 
@@ -368,7 +368,7 @@ public class InPersonDonationSettingsUpdate {
    */
   @JsonProperty(JSON_PROPERTY_PROMPT_TIMEOUT_MS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPromptTimeoutMs(Object promptTimeoutMs) {
+  public void setPromptTimeoutMs(Long promptTimeoutMs) {
     this.promptTimeoutMs = promptTimeoutMs;
     isSetPromptTimeoutMs = true; // mark as set
   }
