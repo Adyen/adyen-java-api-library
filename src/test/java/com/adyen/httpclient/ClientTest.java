@@ -18,6 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.stream.Stream;
 import javax.net.ssl.SSLContext;
+import org.apache.hc.client5.http.classic.methods.HttpDelete;
 import org.apache.hc.client5.http.classic.methods.HttpUriRequestBase;
 import org.apache.hc.client5.http.config.Configurable;
 import org.apache.hc.client5.http.config.RequestConfig;
@@ -225,6 +226,57 @@ public class ClientTest extends BaseTest {
     assertEquals(10000, requestConfig.getConnectTimeout().toMilliseconds());
     assertEquals(20000, requestConfig.getResponseTimeout().toMilliseconds());
     assertEquals(30000, requestConfig.getConnectionRequestTimeout().toMilliseconds());
+  }
+
+  private static Stream<Arguments> provideDeleteRequestBodies() {
+    return Stream.of(
+        Arguments.of(
+            "one SCA device",
+            "{\"entityId\":\"AH00000000000000000000001\","
+                + "\"entityType\":\"accountHolder\","
+                + "\"scaDeviceIds\":[\"BSDR00000000000000000000000001\"]}"),
+        Arguments.of(
+            "multiple SCA devices",
+            "{\"entityId\":\"PI00000000000000000000001\","
+                + "\"entityType\":\"paymentInstrument\","
+                + "\"scaDeviceIds\":[\"BSDR00000000000000000000000001\","
+                + "\"BSDR00000000000000000000000002\"]}"));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("provideDeleteRequestBodies")
+  public void testDeleteRequestPreservesJsonBody(String description, String requestBody)
+      throws Exception {
+    HttpUriRequestBase request = createDeleteRequest(requestBody);
+
+    assertInstanceOf(HttpDelete.class, request);
+    assertEquals("DELETE", request.getMethod());
+    assertNotNull(request.getEntity());
+    assertEquals(
+        requestBody,
+        new String(request.getEntity().getContent().readAllBytes(), StandardCharsets.UTF_8));
+  }
+
+  @Test
+  public void testDeleteRequestWithNullBodyDoesNotAttachEntity() throws Exception {
+    assertNull(createDeleteRequest(null).getEntity());
+  }
+
+  @Test
+  public void testDeleteRequestWithEmptyBodyDoesNotAttachEntity() throws Exception {
+    assertNull(createDeleteRequest("").getEntity());
+  }
+
+  private HttpUriRequestBase createDeleteRequest(String requestBody) throws Exception {
+    return new AdyenHttpClient()
+        .createRequest(
+            "https://balanceplatform-api-test.adyen.com/bcl/v2/scaAssociations",
+            requestBody,
+            new Config().apiKey("test-api-key"),
+            true,
+            null,
+            ApiConstants.HttpMethod.DELETE,
+            Map.of());
   }
 
   @Test

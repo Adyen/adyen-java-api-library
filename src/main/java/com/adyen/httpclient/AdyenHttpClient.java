@@ -397,7 +397,9 @@ public class AdyenHttpClient implements ClientInterface {
         httpPatch.setEntity(requestEntity);
         return httpPatch;
       case DELETE:
-        return new HttpDelete(endpoint);
+        HttpDelete httpDelete = new HttpDelete(endpoint);
+        httpDelete.setEntity(requestEntity);
+        return httpDelete;
       default:
         // Default to POST if httpMethod is not provided
         HttpPost httpPost = new HttpPost(endpoint);
