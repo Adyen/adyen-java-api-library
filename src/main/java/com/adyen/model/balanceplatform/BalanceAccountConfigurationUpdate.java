@@ -39,13 +39,13 @@ import java.util.logging.Logger;
 })
 public class BalanceAccountConfigurationUpdate {
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
-  private Object description;
+  private String description;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetDescription = false;
 
   public static final String JSON_PROPERTY_ENABLED = "enabled";
-  private Object enabled;
+  private Boolean enabled;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetEnabled = false;
@@ -106,37 +106,37 @@ public class BalanceAccountConfigurationUpdate {
   private boolean isSetFrequency = false;
 
   public static final String JSON_PROPERTY_FREQUENCY_VALUE = "frequencyValue";
-  private Object frequencyValue;
+  private Integer frequencyValue;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetFrequencyValue = false;
 
   public static final String JSON_PROPERTY_MAX_PAYOUT_AMOUNT = "maxPayoutAmount";
-  private Object maxPayoutAmount;
+  private Long maxPayoutAmount;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetMaxPayoutAmount = false;
 
   public static final String JSON_PROPERTY_MIN_PAYOUT_AMOUNT = "minPayoutAmount";
-  private Object minPayoutAmount;
+  private Long minPayoutAmount;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetMinPayoutAmount = false;
 
   public static final String JSON_PROPERTY_REFERENCE = "reference";
-  private Object reference;
+  private String reference;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetReference = false;
 
   public static final String JSON_PROPERTY_REFERENCE_FOR_BENEFICIARY = "referenceForBeneficiary";
-  private Object referenceForBeneficiary;
+  private String referenceForBeneficiary;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetReferenceForBeneficiary = false;
 
   public static final String JSON_PROPERTY_RETAINED_AMOUNT = "retainedAmount";
-  private Object retainedAmount;
+  private Long retainedAmount;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetRetainedAmount = false;
@@ -174,7 +174,7 @@ public class BalanceAccountConfigurationUpdate {
    * @return the current {@code BalanceAccountConfigurationUpdate} instance, allowing for method
    *     chaining
    */
-  public BalanceAccountConfigurationUpdate description(Object description) {
+  public BalanceAccountConfigurationUpdate description(String description) {
     this.description = description;
     isSetDescription = true; // mark as set
     return this;
@@ -192,7 +192,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_DESCRIPTION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Object getDescription() {
+  public String getDescription() {
     return description;
   }
 
@@ -208,7 +208,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_DESCRIPTION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDescription(Object description) {
+  public void setDescription(String description) {
     this.description = description;
     isSetDescription = true; // mark as set
   }
@@ -221,7 +221,7 @@ public class BalanceAccountConfigurationUpdate {
    * @return the current {@code BalanceAccountConfigurationUpdate} instance, allowing for method
    *     chaining
    */
-  public BalanceAccountConfigurationUpdate enabled(Object enabled) {
+  public BalanceAccountConfigurationUpdate enabled(Boolean enabled) {
     this.enabled = enabled;
     isSetEnabled = true; // mark as set
     return this;
@@ -235,7 +235,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_ENABLED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Object getEnabled() {
+  public Boolean getEnabled() {
     return enabled;
   }
 
@@ -247,7 +247,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_ENABLED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setEnabled(Object enabled) {
+  public void setEnabled(Boolean enabled) {
     this.enabled = enabled;
     isSetEnabled = true; // mark as set
   }
@@ -320,7 +320,7 @@ public class BalanceAccountConfigurationUpdate {
    * @return the current {@code BalanceAccountConfigurationUpdate} instance, allowing for method
    *     chaining
    */
-  public BalanceAccountConfigurationUpdate frequencyValue(Object frequencyValue) {
+  public BalanceAccountConfigurationUpdate frequencyValue(Integer frequencyValue) {
     this.frequencyValue = frequencyValue;
     isSetFrequencyValue = true; // mark as set
     return this;
@@ -346,7 +346,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_FREQUENCY_VALUE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Object getFrequencyValue() {
+  public Integer getFrequencyValue() {
     return frequencyValue;
   }
 
@@ -370,7 +370,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_FREQUENCY_VALUE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setFrequencyValue(Object frequencyValue) {
+  public void setFrequencyValue(Integer frequencyValue) {
     this.frequencyValue = frequencyValue;
     isSetFrequencyValue = true; // mark as set
   }
@@ -384,7 +384,7 @@ public class BalanceAccountConfigurationUpdate {
    * @return the current {@code BalanceAccountConfigurationUpdate} instance, allowing for method
    *     chaining
    */
-  public BalanceAccountConfigurationUpdate maxPayoutAmount(Object maxPayoutAmount) {
+  public BalanceAccountConfigurationUpdate maxPayoutAmount(Long maxPayoutAmount) {
     this.maxPayoutAmount = maxPayoutAmount;
     isSetMaxPayoutAmount = true; // mark as set
     return this;
@@ -399,7 +399,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_MAX_PAYOUT_AMOUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Object getMaxPayoutAmount() {
+  public Long getMaxPayoutAmount() {
     return maxPayoutAmount;
   }
 
@@ -412,7 +412,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_MAX_PAYOUT_AMOUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMaxPayoutAmount(Object maxPayoutAmount) {
+  public void setMaxPayoutAmount(Long maxPayoutAmount) {
     this.maxPayoutAmount = maxPayoutAmount;
     isSetMaxPayoutAmount = true; // mark as set
   }
@@ -426,7 +426,7 @@ public class BalanceAccountConfigurationUpdate {
    * @return the current {@code BalanceAccountConfigurationUpdate} instance, allowing for method
    *     chaining
    */
-  public BalanceAccountConfigurationUpdate minPayoutAmount(Object minPayoutAmount) {
+  public BalanceAccountConfigurationUpdate minPayoutAmount(Long minPayoutAmount) {
     this.minPayoutAmount = minPayoutAmount;
     isSetMinPayoutAmount = true; // mark as set
     return this;
@@ -441,7 +441,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_MIN_PAYOUT_AMOUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Object getMinPayoutAmount() {
+  public Long getMinPayoutAmount() {
     return minPayoutAmount;
   }
 
@@ -454,7 +454,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_MIN_PAYOUT_AMOUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setMinPayoutAmount(Object minPayoutAmount) {
+  public void setMinPayoutAmount(Long minPayoutAmount) {
     this.minPayoutAmount = minPayoutAmount;
     isSetMinPayoutAmount = true; // mark as set
   }
@@ -466,7 +466,7 @@ public class BalanceAccountConfigurationUpdate {
    * @return the current {@code BalanceAccountConfigurationUpdate} instance, allowing for method
    *     chaining
    */
-  public BalanceAccountConfigurationUpdate reference(Object reference) {
+  public BalanceAccountConfigurationUpdate reference(String reference) {
     this.reference = reference;
     isSetReference = true; // mark as set
     return this;
@@ -479,7 +479,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_REFERENCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Object getReference() {
+  public String getReference() {
     return reference;
   }
 
@@ -490,7 +490,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_REFERENCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setReference(Object reference) {
+  public void setReference(String reference) {
     this.reference = reference;
     isSetReference = true; // mark as set
   }
@@ -513,7 +513,7 @@ public class BalanceAccountConfigurationUpdate {
    * @return the current {@code BalanceAccountConfigurationUpdate} instance, allowing for method
    *     chaining
    */
-  public BalanceAccountConfigurationUpdate referenceForBeneficiary(Object referenceForBeneficiary) {
+  public BalanceAccountConfigurationUpdate referenceForBeneficiary(String referenceForBeneficiary) {
     this.referenceForBeneficiary = referenceForBeneficiary;
     isSetReferenceForBeneficiary = true; // mark as set
     return this;
@@ -537,7 +537,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_REFERENCE_FOR_BENEFICIARY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Object getReferenceForBeneficiary() {
+  public String getReferenceForBeneficiary() {
     return referenceForBeneficiary;
   }
 
@@ -559,7 +559,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_REFERENCE_FOR_BENEFICIARY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setReferenceForBeneficiary(Object referenceForBeneficiary) {
+  public void setReferenceForBeneficiary(String referenceForBeneficiary) {
     this.referenceForBeneficiary = referenceForBeneficiary;
     isSetReferenceForBeneficiary = true; // mark as set
   }
@@ -575,7 +575,7 @@ public class BalanceAccountConfigurationUpdate {
    * @return the current {@code BalanceAccountConfigurationUpdate} instance, allowing for method
    *     chaining
    */
-  public BalanceAccountConfigurationUpdate retainedAmount(Object retainedAmount) {
+  public BalanceAccountConfigurationUpdate retainedAmount(Long retainedAmount) {
     this.retainedAmount = retainedAmount;
     isSetRetainedAmount = true; // mark as set
     return this;
@@ -592,7 +592,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_RETAINED_AMOUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Object getRetainedAmount() {
+  public Long getRetainedAmount() {
     return retainedAmount;
   }
 
@@ -607,7 +607,7 @@ public class BalanceAccountConfigurationUpdate {
    */
   @JsonProperty(JSON_PROPERTY_RETAINED_AMOUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setRetainedAmount(Object retainedAmount) {
+  public void setRetainedAmount(Long retainedAmount) {
     this.retainedAmount = retainedAmount;
     isSetRetainedAmount = true; // mark as set
   }
