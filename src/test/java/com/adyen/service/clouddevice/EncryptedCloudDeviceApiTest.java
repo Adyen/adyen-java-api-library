@@ -187,6 +187,149 @@ public class EncryptedCloudDeviceApiTest extends BaseTest {
   }
 
   @Test
+  public void syncRejectsPlaintextSuccessResponse() throws Exception {
+    String plaintextSuccess =
+        "{\"SaleToPOIResponse\":{\"MessageHeader\":{\"ProtocolVersion\":\"3.0\","
+            + "\"MessageClass\":\"Service\",\"MessageCategory\":\"Payment\","
+            + "\"MessageType\":\"Response\",\"SaleID\":\"001\",\"ServiceID\":\"001\","
+            + "\"POIID\":\"MX915-284251016\"},\"PaymentResponse\":{\"Response\":"
+            + "{\"Result\":\"Success\"}}}}";
+    Client client = createMockClientFromResponse(plaintextSuccess);
+    EncryptedCloudDeviceApi api = new EncryptedCloudDeviceApi(client, DEFAULT_CREDENTIALS);
+
+    Assertions.assertThrows(
+        NexoSecurityException.class,
+        () ->
+            api.sync(
+                "TestMerchantAccount", "MX915-284251016", createCloudDeviceAPIPaymentRequest()));
+  }
+
+  @Test
+  public void syncRejectsPlaintextPartialResponse() throws Exception {
+    String plaintextPartial =
+        "{\"SaleToPOIResponse\":{\"PaymentResponse\":{\"Response\":{\"Result\":\"Partial\"}}}}";
+    Client client = createMockClientFromResponse(plaintextPartial);
+    EncryptedCloudDeviceApi api = new EncryptedCloudDeviceApi(client, DEFAULT_CREDENTIALS);
+
+    Assertions.assertThrows(
+        NexoSecurityException.class,
+        () ->
+            api.sync(
+                "TestMerchantAccount", "MX915-284251016", createCloudDeviceAPIPaymentRequest()));
+  }
+
+  @Test
+  public void syncRejectsPlaintextNestedSuccessResponses() throws Exception {
+    String[] nestedPayloads = {
+      "{\"SaleToPOIResponse\":{\"InputResponse\":{\"InputResult\":{\"Response\":"
+          + "{\"Result\":\"Success\"}}}}}",
+      "{\"SaleToPOIResponse\":{\"DisplayResponse\":{\"OutputResult\":[{\"Response\":"
+          + "{\"Result\":\"Success\"}}]}}}",
+      "{\"SaleToPOIResponse\":{\"TransactionStatusResponse\":{\"Response\":"
+          + "{\"Result\":\"Failure\"},\"RepeatedMessageResponse\":"
+          + "{\"RepeatedResponseMessageBody\":{\"PaymentResponse\":{\"Response\":"
+          + "{\"Result\":\"Success\"}}}}}}}"
+    };
+
+    for (String payload : nestedPayloads) {
+      Client client = createMockClientFromResponse(payload);
+      EncryptedCloudDeviceApi api = new EncryptedCloudDeviceApi(client, DEFAULT_CREDENTIALS);
+
+      Assertions.assertThrows(
+          NexoSecurityException.class,
+          () ->
+              api.sync(
+                  "TestMerchantAccount", "MX915-284251016", createCloudDeviceAPIPaymentRequest()),
+          "Expected NexoSecurityException for payload: " + payload);
+    }
+  }
+
+  @Test
+  public void syncRejectsUnclassifiablePlaintextResponses() throws Exception {
+    String[] invalidPayloads = {
+      "{}",
+      "{\"SaleToPOIResponse\":{}}",
+      "{\"SaleToPOIResponse\":{\"PaymentResponse\":{\"Response\":{}}}}",
+      "{\"SaleToPOIResponse\":{\"UnknownResponse\":{\"Response\":{\"Result\":\"Failure\"}}}}",
+      "{\"SaleToPOIRequest\":{\"EventNotification\":{\"EventToNotify\":\"Completed\"}}}",
+      "{\"SaleToPOIResponse\":{\"PaymentResponse\":{\"Response\":{\"Result\":\"Success\"}}},"
+          + "\"SaleToPOIRequest\":{\"EventNotification\":{\"EventToNotify\":\"Reject\"}}}"
+    };
+
+    for (String payload : invalidPayloads) {
+      Client client = createMockClientFromResponse(payload);
+      EncryptedCloudDeviceApi api = new EncryptedCloudDeviceApi(client, DEFAULT_CREDENTIALS);
+
+      Assertions.assertThrows(
+          NexoSecurityException.class,
+          () ->
+              api.sync(
+                  "TestMerchantAccount", "MX915-284251016", createCloudDeviceAPIPaymentRequest()),
+          "Expected NexoSecurityException for payload: " + payload);
+    }
+  }
+
+  @Test
+  public void syncAllowsPlaintextNestedFailureResponse() throws Exception {
+    String nestedFailure =
+        "{\"SaleToPOIResponse\":{\"InputResponse\":{\"InputResult\":{\"Response\":"
+            + "{\"Result\":\"Failure\",\"ErrorCondition\":\"UnreachableHost\"}}}}}";
+    Client client = createMockClientFromResponse(nestedFailure);
+    EncryptedCloudDeviceApi api = new EncryptedCloudDeviceApi(client, DEFAULT_CREDENTIALS);
+
+    var response =
+        api.sync("TestMerchantAccount", "MX915-284251016", createCloudDeviceAPIPaymentRequest());
+
+    Assertions.assertNotNull(response.getSaleToPOIResponse());
+    Assertions.assertNotNull(response.getSaleToPOIResponse().getInputResponse());
+    Assertions.assertEquals(
+        Result.FAILURE,
+        response
+            .getSaleToPOIResponse()
+            .getInputResponse()
+            .getInputResult()
+            .getResponse()
+            .getResult());
+  }
+
+  @Test
+  public void syncAllowsPlaintextRejectEventNotification() throws Exception {
+    Client client = createMockClientFromFile("mocks/clouddevice/payment-async-error.json");
+    EncryptedCloudDeviceApi api = new EncryptedCloudDeviceApi(client, DEFAULT_CREDENTIALS);
+
+    var response =
+        api.sync("TestMerchantAccount", "MX915-284251016", createCloudDeviceAPIPaymentRequest());
+
+    Assertions.assertNotNull(response);
+    Assertions.assertNotNull(response.getSaleToPOIRequest());
+    Assertions.assertEquals(
+        EventToNotify.REJECT,
+        response.getSaleToPOIRequest().getEventNotification().getEventToNotify());
+  }
+
+  @Test
+  public void asyncRejectsPlaintextNonRejectAndMalformedResponses() throws Exception {
+    String[] invalidPayloads = {
+      "{}",
+      "{\"Result\":\"ok\"}",
+      "{\"SaleToPOIRequest\":{\"EventNotification\":{\"EventToNotify\":\"Completed\"}}}",
+      "{\"SaleToPOIResponse\":{\"PaymentResponse\":{\"Response\":{\"Result\":\"Success\"}}}}"
+    };
+
+    for (String payload : invalidPayloads) {
+      Client client = createMockClientFromResponse(payload);
+      EncryptedCloudDeviceApi api = new EncryptedCloudDeviceApi(client, DEFAULT_CREDENTIALS);
+
+      Assertions.assertThrows(
+          NexoSecurityException.class,
+          () ->
+              api.async(
+                  "TestMerchantAccount", "MX915-284251016", createCloudDeviceAPIPaymentRequest()),
+          "Expected NexoSecurityException for payload: " + payload);
+    }
+  }
+
+  @Test
   public void decryptNotificationInvalidPayload() throws Exception {
     Client client = createMockClientFromResponse("");
     EncryptedCloudDeviceApi api =

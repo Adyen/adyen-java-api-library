@@ -24,6 +24,9 @@ import com.adyen.Client;
 import com.adyen.Service;
 import com.adyen.constants.ApiConstants;
 import com.adyen.model.clouddevice.*;
+import com.adyen.model.tapi.EventToNotify;
+import com.adyen.model.tapi.Result;
+import com.adyen.model.tapi.SaleToPOIRequest;
 import com.adyen.security.clouddevice.EncryptionCredentialDetails;
 import com.adyen.security.clouddevice.NexoSecurityException;
 import com.adyen.security.clouddevice.NexoSecurityManager;
@@ -32,6 +35,7 @@ import com.adyen.service.resource.Resource;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /** Service of the Cloud Device API with encrypted payloads */
@@ -129,8 +133,13 @@ public class EncryptedCloudDeviceApi extends Service {
     SaleToPOISecuredMessage saleToPOISecuredResponse =
         cloudDeviceApiSecuredResponse.getSaleToPOIResponse();
     if (saleToPOISecuredResponse == null || saleToPOISecuredResponse.getNexoBlob() == null) {
+      CloudDeviceApiResponse unencryptedResponse = CloudDeviceApiResponse.fromJson(response);
+      if (!isUnencryptedSyncError(unencryptedResponse)) {
+        throw new NexoSecurityException(
+            "Unexpected unencrypted response: expected an encrypted Nexo response");
+      }
       // Terminal returned an unencrypted error response (e.g. terminal unreachable)
-      return CloudDeviceApiResponse.fromJson(response);
+      return unencryptedResponse;
     }
 
     return CloudDeviceApiResponse.fromJson(nexoSecurityManager.decrypt(saleToPOISecuredResponse));
@@ -198,8 +207,15 @@ public class EncryptedCloudDeviceApi extends Service {
       CloudDeviceApiSecuredRequest encryptedError = CloudDeviceApiSecuredRequest.fromJson(response);
       SaleToPOISecuredMessage encryptedErrorRequest = encryptedError.getSaleToPOIRequest();
       if (encryptedErrorRequest == null || encryptedErrorRequest.getNexoBlob() == null) {
+        SaleToPOIRequest unencryptedRequest =
+            CloudDeviceApiAsyncResponse.fromJson(response).getSaleToPOIRequest();
+        if (!isUnencryptedAsyncError(unencryptedRequest)) {
+          throw new NexoSecurityException(
+              "Unexpected unencrypted response: expected an encrypted Nexo response");
+        }
         // Terminal returned an unencrypted error response (e.g. terminal unreachable)
-        return CloudDeviceApiAsyncResponse.fromJson(response);
+        cloudDeviceApiAsyncResponse.setSaleToPOIRequest(unencryptedRequest);
+        return cloudDeviceApiAsyncResponse;
       }
       String decryptedJson = nexoSecurityManager.decrypt(encryptedErrorRequest);
       CloudDeviceApiAsyncResponse errorResponse =
@@ -246,5 +262,36 @@ public class EncryptedCloudDeviceApi extends Service {
     } catch (Exception e) {
       throw new NexoSecurityException(e.getMessage(), e);
     }
+  }
+
+  /**
+   * Checks whether an unencrypted sync response is a recognized error: either a SaleToPOIResponse
+   * where every Response.Result is "Failure", or a Reject EventNotification.
+   */
+  private boolean isUnencryptedSyncError(CloudDeviceApiResponse response) {
+    if (response.getSaleToPOIResponse() != null) {
+      JsonNode node =
+          com.adyen.model.tapi.JSON.getMapper().valueToTree(response.getSaleToPOIResponse());
+      List<JsonNode> responses = node.findValues("Response");
+      return !responses.isEmpty()
+          && responses.stream()
+              .allMatch(r -> Result.FAILURE.getValue().equals(r.path("Result").asText(null)));
+    }
+    return isRejectEventNotification(response.getSaleToPOIRequest());
+  }
+
+  /**
+   * Checks whether an unencrypted async response is a recognized error: a SaleToPOIRequest
+   * containing a Reject EventNotification.
+   */
+  private boolean isUnencryptedAsyncError(SaleToPOIRequest request) {
+    return isRejectEventNotification(request);
+  }
+
+  /** Checks whether the given SaleToPOIRequest contains a Reject EventNotification. */
+  private boolean isRejectEventNotification(SaleToPOIRequest request) {
+    return request != null
+        && request.getEventNotification() != null
+        && EventToNotify.REJECT.equals(request.getEventNotification().getEventToNotify());
   }
 }
