@@ -24,6 +24,7 @@ import java.util.List;
 /** CreateCompanyUserResponse */
 @JsonPropertyOrder({
   CreateCompanyUserResponse.JSON_PROPERTY_LINKS,
+  CreateCompanyUserResponse.JSON_PROPERTY_ACCOUNT_ACCESS,
   CreateCompanyUserResponse.JSON_PROPERTY_ACCOUNT_GROUPS,
   CreateCompanyUserResponse.JSON_PROPERTY_ACTIVE,
   CreateCompanyUserResponse.JSON_PROPERTY_APPS,
@@ -41,6 +42,12 @@ public class CreateCompanyUserResponse {
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetLinks = false;
+
+  public static final String JSON_PROPERTY_ACCOUNT_ACCESS = "accountAccess";
+  private AccountAccess accountAccess;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetAccountAccess = false;
 
   public static final String JSON_PROPERTY_ACCOUNT_GROUPS = "accountGroups";
   private List<String> accountGroups;
@@ -144,6 +151,41 @@ public class CreateCompanyUserResponse {
   public void setLinks(Links links) {
     this.links = links;
     isSetLinks = true; // mark as set
+  }
+
+  /**
+   * accountAccess
+   *
+   * @param accountAccess
+   * @return the current {@code CreateCompanyUserResponse} instance, allowing for method chaining
+   */
+  public CreateCompanyUserResponse accountAccess(AccountAccess accountAccess) {
+    this.accountAccess = accountAccess;
+    isSetAccountAccess = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Get accountAccess
+   *
+   * @return accountAccess
+   */
+  @JsonProperty(JSON_PROPERTY_ACCOUNT_ACCESS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public AccountAccess getAccountAccess() {
+    return accountAccess;
+  }
+
+  /**
+   * accountAccess
+   *
+   * @param accountAccess
+   */
+  @JsonProperty(JSON_PROPERTY_ACCOUNT_ACCESS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAccountAccess(AccountAccess accountAccess) {
+    this.accountAccess = accountAccess;
+    isSetAccountAccess = true; // mark as set
   }
 
   /**
@@ -592,6 +634,8 @@ public class CreateCompanyUserResponse {
     CreateCompanyUserResponse createCompanyUserResponse = (CreateCompanyUserResponse) o;
     return Objects.equals(this.links, createCompanyUserResponse.links)
         && Objects.equals(this.isSetLinks, createCompanyUserResponse.isSetLinks)
+        && Objects.equals(this.accountAccess, createCompanyUserResponse.accountAccess)
+        && Objects.equals(this.isSetAccountAccess, createCompanyUserResponse.isSetAccountAccess)
         && Objects.equals(this.accountGroups, createCompanyUserResponse.accountGroups)
         && Objects.equals(this.isSetAccountGroups, createCompanyUserResponse.isSetAccountGroups)
         && Objects.equals(this.active, createCompanyUserResponse.active)
@@ -622,6 +666,8 @@ public class CreateCompanyUserResponse {
     return Objects.hash(
         links,
         isSetLinks,
+        accountAccess,
+        isSetAccountAccess,
         accountGroups,
         isSetAccountGroups,
         active,
@@ -649,6 +695,7 @@ public class CreateCompanyUserResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateCompanyUserResponse {\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
+    sb.append("    accountAccess: ").append(toIndentedString(accountAccess)).append("\n");
     sb.append("    accountGroups: ").append(toIndentedString(accountGroups)).append("\n");
     sb.append("    active: ").append(toIndentedString(active)).append("\n");
     sb.append("    apps: ").append(toIndentedString(apps)).append("\n");
@@ -687,6 +734,9 @@ public class CreateCompanyUserResponse {
 
     if (isSetLinks) {
       addIfNull(nulls, JSON_PROPERTY_LINKS, this.links);
+    }
+    if (isSetAccountAccess) {
+      addIfNull(nulls, JSON_PROPERTY_ACCOUNT_ACCESS, this.accountAccess);
     }
     if (isSetAccountGroups) {
       addIfNull(nulls, JSON_PROPERTY_ACCOUNT_GROUPS, this.accountGroups);

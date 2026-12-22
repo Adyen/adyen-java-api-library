@@ -23,6 +23,7 @@ import java.util.*;
 @JsonPropertyOrder({
   Passcodes.JSON_PROPERTY_ADMIN_MENU_PIN,
   Passcodes.JSON_PROPERTY_REFUND_PIN,
+  Passcodes.JSON_PROPERTY_SCREEN_LOCK_ENABLED,
   Passcodes.JSON_PROPERTY_SCREEN_LOCK_PIN,
   Passcodes.JSON_PROPERTY_TX_MENU_PIN
 })
@@ -38,6 +39,12 @@ public class Passcodes {
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetRefundPin = false;
+
+  public static final String JSON_PROPERTY_SCREEN_LOCK_ENABLED = "screenLockEnabled";
+  private Boolean screenLockEnabled;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetScreenLockEnabled = false;
 
   public static final String JSON_PROPERTY_SCREEN_LOCK_PIN = "screenLockPin";
   private String screenLockPin;
@@ -130,9 +137,59 @@ public class Passcodes {
   }
 
   /**
-   * The passcode to unlock the terminal screen after a timeout.
+   * Indicates if a passcode is needed to unlock the terminal after a period of inactivity: * If
+   * **true** and a &#x60;screenLockPin&#x60; is set, the passcode must be entered. * No passcode is
+   * needed if **false**, or if **true** and no &#x60;screenLockPin&#x60; is set.
    *
-   * @param screenLockPin The passcode to unlock the terminal screen after a timeout.
+   * @param screenLockEnabled Indicates if a passcode is needed to unlock the terminal after a
+   *     period of inactivity: * If **true** and a &#x60;screenLockPin&#x60; is set, the passcode
+   *     must be entered. * No passcode is needed if **false**, or if **true** and no
+   *     &#x60;screenLockPin&#x60; is set.
+   * @return the current {@code Passcodes} instance, allowing for method chaining
+   */
+  public Passcodes screenLockEnabled(Boolean screenLockEnabled) {
+    this.screenLockEnabled = screenLockEnabled;
+    isSetScreenLockEnabled = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Indicates if a passcode is needed to unlock the terminal after a period of inactivity: * If
+   * **true** and a &#x60;screenLockPin&#x60; is set, the passcode must be entered. * No passcode is
+   * needed if **false**, or if **true** and no &#x60;screenLockPin&#x60; is set.
+   *
+   * @return screenLockEnabled Indicates if a passcode is needed to unlock the terminal after a
+   *     period of inactivity: * If **true** and a &#x60;screenLockPin&#x60; is set, the passcode
+   *     must be entered. * No passcode is needed if **false**, or if **true** and no
+   *     &#x60;screenLockPin&#x60; is set.
+   */
+  @JsonProperty(JSON_PROPERTY_SCREEN_LOCK_ENABLED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getScreenLockEnabled() {
+    return screenLockEnabled;
+  }
+
+  /**
+   * Indicates if a passcode is needed to unlock the terminal after a period of inactivity: * If
+   * **true** and a &#x60;screenLockPin&#x60; is set, the passcode must be entered. * No passcode is
+   * needed if **false**, or if **true** and no &#x60;screenLockPin&#x60; is set.
+   *
+   * @param screenLockEnabled Indicates if a passcode is needed to unlock the terminal after a
+   *     period of inactivity: * If **true** and a &#x60;screenLockPin&#x60; is set, the passcode
+   *     must be entered. * No passcode is needed if **false**, or if **true** and no
+   *     &#x60;screenLockPin&#x60; is set.
+   */
+  @JsonProperty(JSON_PROPERTY_SCREEN_LOCK_ENABLED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setScreenLockEnabled(Boolean screenLockEnabled) {
+    this.screenLockEnabled = screenLockEnabled;
+    isSetScreenLockEnabled = true; // mark as set
+  }
+
+  /**
+   * The passcode to unlock the terminal screen after a period of inactivity.
+   *
+   * @param screenLockPin The passcode to unlock the terminal screen after a period of inactivity.
    * @return the current {@code Passcodes} instance, allowing for method chaining
    */
   public Passcodes screenLockPin(String screenLockPin) {
@@ -142,9 +199,9 @@ public class Passcodes {
   }
 
   /**
-   * The passcode to unlock the terminal screen after a timeout.
+   * The passcode to unlock the terminal screen after a period of inactivity.
    *
-   * @return screenLockPin The passcode to unlock the terminal screen after a timeout.
+   * @return screenLockPin The passcode to unlock the terminal screen after a period of inactivity.
    */
   @JsonProperty(JSON_PROPERTY_SCREEN_LOCK_PIN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -153,9 +210,9 @@ public class Passcodes {
   }
 
   /**
-   * The passcode to unlock the terminal screen after a timeout.
+   * The passcode to unlock the terminal screen after a period of inactivity.
    *
-   * @param screenLockPin The passcode to unlock the terminal screen after a timeout.
+   * @param screenLockPin The passcode to unlock the terminal screen after a period of inactivity.
    */
   @JsonProperty(JSON_PROPERTY_SCREEN_LOCK_PIN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -233,6 +290,8 @@ public class Passcodes {
         && Objects.equals(this.isSetAdminMenuPin, passcodes.isSetAdminMenuPin)
         && Objects.equals(this.refundPin, passcodes.refundPin)
         && Objects.equals(this.isSetRefundPin, passcodes.isSetRefundPin)
+        && Objects.equals(this.screenLockEnabled, passcodes.screenLockEnabled)
+        && Objects.equals(this.isSetScreenLockEnabled, passcodes.isSetScreenLockEnabled)
         && Objects.equals(this.screenLockPin, passcodes.screenLockPin)
         && Objects.equals(this.isSetScreenLockPin, passcodes.isSetScreenLockPin)
         && Objects.equals(this.txMenuPin, passcodes.txMenuPin)
@@ -246,6 +305,8 @@ public class Passcodes {
         isSetAdminMenuPin,
         refundPin,
         isSetRefundPin,
+        screenLockEnabled,
+        isSetScreenLockEnabled,
         screenLockPin,
         isSetScreenLockPin,
         txMenuPin,
@@ -258,6 +319,7 @@ public class Passcodes {
     sb.append("class Passcodes {\n");
     sb.append("    adminMenuPin: ").append(toIndentedString(adminMenuPin)).append("\n");
     sb.append("    refundPin: ").append(toIndentedString(refundPin)).append("\n");
+    sb.append("    screenLockEnabled: ").append(toIndentedString(screenLockEnabled)).append("\n");
     sb.append("    screenLockPin: ").append(toIndentedString(screenLockPin)).append("\n");
     sb.append("    txMenuPin: ").append(toIndentedString(txMenuPin)).append("\n");
     sb.append("}");
@@ -289,6 +351,9 @@ public class Passcodes {
     }
     if (isSetRefundPin) {
       addIfNull(nulls, JSON_PROPERTY_REFUND_PIN, this.refundPin);
+    }
+    if (isSetScreenLockEnabled) {
+      addIfNull(nulls, JSON_PROPERTY_SCREEN_LOCK_ENABLED, this.screenLockEnabled);
     }
     if (isSetScreenLockPin) {
       addIfNull(nulls, JSON_PROPERTY_SCREEN_LOCK_PIN, this.screenLockPin);

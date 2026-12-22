@@ -25,10 +25,17 @@ import java.util.logging.Logger;
 
 /** Connectivity */
 @JsonPropertyOrder({
+  Connectivity.JSON_PROPERTY_SIM2_APN,
   Connectivity.JSON_PROPERTY_SIMCARD_STATUS,
   Connectivity.JSON_PROPERTY_TERMINAL_I_P_ADDRESS_U_R_L
 })
 public class Connectivity {
+  public static final String JSON_PROPERTY_SIM2_APN = "sim2Apn";
+  private String sim2Apn;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetSim2Apn = false;
+
   /**
    * Indicates the status of the SIM card in the payment terminal. Can be updated and received only
    * at terminal level, and only for models that support cellular connectivity. Possible values: *
@@ -95,6 +102,59 @@ public class Connectivity {
   @JsonIgnore private boolean includeNullValues = false;
 
   public Connectivity() {}
+
+  /**
+   * The Access Point Name (APN) that the terminal uses to connect to the mobile network through the
+   * SIM card in its second SIM slot. Use this setting when configuring a third-party SIM card. For
+   * more information, see [activating a third-party SIM
+   * card](https://docs.adyen.com/point-of-sale/design-your-integration/network-and-connectivity/cellular-failover#activating-a-third-party-sim-card).
+   *
+   * @param sim2Apn The Access Point Name (APN) that the terminal uses to connect to the mobile
+   *     network through the SIM card in its second SIM slot. Use this setting when configuring a
+   *     third-party SIM card. For more information, see [activating a third-party SIM
+   *     card](https://docs.adyen.com/point-of-sale/design-your-integration/network-and-connectivity/cellular-failover#activating-a-third-party-sim-card).
+   * @return the current {@code Connectivity} instance, allowing for method chaining
+   */
+  public Connectivity sim2Apn(String sim2Apn) {
+    this.sim2Apn = sim2Apn;
+    isSetSim2Apn = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The Access Point Name (APN) that the terminal uses to connect to the mobile network through the
+   * SIM card in its second SIM slot. Use this setting when configuring a third-party SIM card. For
+   * more information, see [activating a third-party SIM
+   * card](https://docs.adyen.com/point-of-sale/design-your-integration/network-and-connectivity/cellular-failover#activating-a-third-party-sim-card).
+   *
+   * @return sim2Apn The Access Point Name (APN) that the terminal uses to connect to the mobile
+   *     network through the SIM card in its second SIM slot. Use this setting when configuring a
+   *     third-party SIM card. For more information, see [activating a third-party SIM
+   *     card](https://docs.adyen.com/point-of-sale/design-your-integration/network-and-connectivity/cellular-failover#activating-a-third-party-sim-card).
+   */
+  @JsonProperty(JSON_PROPERTY_SIM2_APN)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getSim2Apn() {
+    return sim2Apn;
+  }
+
+  /**
+   * The Access Point Name (APN) that the terminal uses to connect to the mobile network through the
+   * SIM card in its second SIM slot. Use this setting when configuring a third-party SIM card. For
+   * more information, see [activating a third-party SIM
+   * card](https://docs.adyen.com/point-of-sale/design-your-integration/network-and-connectivity/cellular-failover#activating-a-third-party-sim-card).
+   *
+   * @param sim2Apn The Access Point Name (APN) that the terminal uses to connect to the mobile
+   *     network through the SIM card in its second SIM slot. Use this setting when configuring a
+   *     third-party SIM card. For more information, see [activating a third-party SIM
+   *     card](https://docs.adyen.com/point-of-sale/design-your-integration/network-and-connectivity/cellular-failover#activating-a-third-party-sim-card).
+   */
+  @JsonProperty(JSON_PROPERTY_SIM2_APN)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSim2Apn(String sim2Apn) {
+    this.sim2Apn = sim2Apn;
+    isSetSim2Apn = true; // mark as set
+  }
 
   /**
    * Indicates the status of the SIM card in the payment terminal. Can be updated and received only
@@ -223,7 +283,9 @@ public class Connectivity {
       return false;
     }
     Connectivity connectivity = (Connectivity) o;
-    return Objects.equals(this.simcardStatus, connectivity.simcardStatus)
+    return Objects.equals(this.sim2Apn, connectivity.sim2Apn)
+        && Objects.equals(this.isSetSim2Apn, connectivity.isSetSim2Apn)
+        && Objects.equals(this.simcardStatus, connectivity.simcardStatus)
         && Objects.equals(this.isSetSimcardStatus, connectivity.isSetSimcardStatus)
         && Objects.equals(this.terminalIPAddressURL, connectivity.terminalIPAddressURL)
         && Objects.equals(this.isSetTerminalIPAddressURL, connectivity.isSetTerminalIPAddressURL);
@@ -232,13 +294,19 @@ public class Connectivity {
   @Override
   public int hashCode() {
     return Objects.hash(
-        simcardStatus, isSetSimcardStatus, terminalIPAddressURL, isSetTerminalIPAddressURL);
+        sim2Apn,
+        isSetSim2Apn,
+        simcardStatus,
+        isSetSimcardStatus,
+        terminalIPAddressURL,
+        isSetTerminalIPAddressURL);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Connectivity {\n");
+    sb.append("    sim2Apn: ").append(toIndentedString(sim2Apn)).append("\n");
     sb.append("    simcardStatus: ").append(toIndentedString(simcardStatus)).append("\n");
     sb.append("    terminalIPAddressURL: ")
         .append(toIndentedString(terminalIPAddressURL))
@@ -267,6 +335,9 @@ public class Connectivity {
 
     Map<String, Object> nulls = new HashMap<>();
 
+    if (isSetSim2Apn) {
+      addIfNull(nulls, JSON_PROPERTY_SIM2_APN, this.sim2Apn);
+    }
     if (isSetSimcardStatus) {
       addIfNull(nulls, JSON_PROPERTY_SIMCARD_STATUS, this.simcardStatus);
     }

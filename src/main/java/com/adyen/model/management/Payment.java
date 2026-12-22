@@ -24,7 +24,8 @@ import java.util.List;
 /** Payment */
 @JsonPropertyOrder({
   Payment.JSON_PROPERTY_CONTACTLESS_CURRENCY,
-  Payment.JSON_PROPERTY_HIDE_MINOR_UNITS_IN_CURRENCIES
+  Payment.JSON_PROPERTY_HIDE_MINOR_UNITS_IN_CURRENCIES,
+  Payment.JSON_PROPERTY_PREFERRED_ALTERNATIVE_PAYMENT_METHOD
 })
 public class Payment {
   public static final String JSON_PROPERTY_CONTACTLESS_CURRENCY = "contactlessCurrency";
@@ -39,6 +40,13 @@ public class Payment {
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetHideMinorUnitsInCurrencies = false;
+
+  public static final String JSON_PROPERTY_PREFERRED_ALTERNATIVE_PAYMENT_METHOD =
+      "preferredAlternativePaymentMethod";
+  private String preferredAlternativePaymentMethod;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetPreferredAlternativePaymentMethod = false;
 
   /**
    * Sets whether attributes with null values should be explicitly included in the JSON payload.
@@ -154,6 +162,80 @@ public class Payment {
   }
 
   /**
+   * The alternative payment method (such as a QR code wallet) to show as a button on the
+   * terminal&#39;s payment screen. This lets customers choose that payment method directly, while
+   * they can still select a different one from a list. Specify the [payment method
+   * variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as
+   * the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen
+   * shows a button that lets customers view a list from which they can choose an alternative
+   * payment method.
+   *
+   * @param preferredAlternativePaymentMethod The alternative payment method (such as a QR code
+   *     wallet) to show as a button on the terminal&#39;s payment screen. This lets customers
+   *     choose that payment method directly, while they can still select a different one from a
+   *     list. Specify the [payment method
+   *     variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api)
+   *     as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment
+   *     screen shows a button that lets customers view a list from which they can choose an
+   *     alternative payment method.
+   * @return the current {@code Payment} instance, allowing for method chaining
+   */
+  public Payment preferredAlternativePaymentMethod(String preferredAlternativePaymentMethod) {
+    this.preferredAlternativePaymentMethod = preferredAlternativePaymentMethod;
+    isSetPreferredAlternativePaymentMethod = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The alternative payment method (such as a QR code wallet) to show as a button on the
+   * terminal&#39;s payment screen. This lets customers choose that payment method directly, while
+   * they can still select a different one from a list. Specify the [payment method
+   * variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as
+   * the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen
+   * shows a button that lets customers view a list from which they can choose an alternative
+   * payment method.
+   *
+   * @return preferredAlternativePaymentMethod The alternative payment method (such as a QR code
+   *     wallet) to show as a button on the terminal&#39;s payment screen. This lets customers
+   *     choose that payment method directly, while they can still select a different one from a
+   *     list. Specify the [payment method
+   *     variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api)
+   *     as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment
+   *     screen shows a button that lets customers view a list from which they can choose an
+   *     alternative payment method.
+   */
+  @JsonProperty(JSON_PROPERTY_PREFERRED_ALTERNATIVE_PAYMENT_METHOD)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getPreferredAlternativePaymentMethod() {
+    return preferredAlternativePaymentMethod;
+  }
+
+  /**
+   * The alternative payment method (such as a QR code wallet) to show as a button on the
+   * terminal&#39;s payment screen. This lets customers choose that payment method directly, while
+   * they can still select a different one from a list. Specify the [payment method
+   * variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as
+   * the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen
+   * shows a button that lets customers view a list from which they can choose an alternative
+   * payment method.
+   *
+   * @param preferredAlternativePaymentMethod The alternative payment method (such as a QR code
+   *     wallet) to show as a button on the terminal&#39;s payment screen. This lets customers
+   *     choose that payment method directly, while they can still select a different one from a
+   *     list. Specify the [payment method
+   *     variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api)
+   *     as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment
+   *     screen shows a button that lets customers view a list from which they can choose an
+   *     alternative payment method.
+   */
+  @JsonProperty(JSON_PROPERTY_PREFERRED_ALTERNATIVE_PAYMENT_METHOD)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPreferredAlternativePaymentMethod(String preferredAlternativePaymentMethod) {
+    this.preferredAlternativePaymentMethod = preferredAlternativePaymentMethod;
+    isSetPreferredAlternativePaymentMethod = true; // mark as set
+  }
+
+  /**
    * Configures whether null values are explicitly serialized in the JSON payload. Default is false.
    */
   public Payment includeNullValues(boolean includeNullValues) {
@@ -187,7 +269,12 @@ public class Payment {
         && Objects.equals(this.isSetContactlessCurrency, payment.isSetContactlessCurrency)
         && Objects.equals(this.hideMinorUnitsInCurrencies, payment.hideMinorUnitsInCurrencies)
         && Objects.equals(
-            this.isSetHideMinorUnitsInCurrencies, payment.isSetHideMinorUnitsInCurrencies);
+            this.isSetHideMinorUnitsInCurrencies, payment.isSetHideMinorUnitsInCurrencies)
+        && Objects.equals(
+            this.preferredAlternativePaymentMethod, payment.preferredAlternativePaymentMethod)
+        && Objects.equals(
+            this.isSetPreferredAlternativePaymentMethod,
+            payment.isSetPreferredAlternativePaymentMethod);
   }
 
   @Override
@@ -196,7 +283,9 @@ public class Payment {
         contactlessCurrency,
         isSetContactlessCurrency,
         hideMinorUnitsInCurrencies,
-        isSetHideMinorUnitsInCurrencies);
+        isSetHideMinorUnitsInCurrencies,
+        preferredAlternativePaymentMethod,
+        isSetPreferredAlternativePaymentMethod);
   }
 
   @Override
@@ -208,6 +297,9 @@ public class Payment {
         .append("\n");
     sb.append("    hideMinorUnitsInCurrencies: ")
         .append(toIndentedString(hideMinorUnitsInCurrencies))
+        .append("\n");
+    sb.append("    preferredAlternativePaymentMethod: ")
+        .append(toIndentedString(preferredAlternativePaymentMethod))
         .append("\n");
     sb.append("}");
     return sb.toString();
@@ -239,6 +331,12 @@ public class Payment {
     if (isSetHideMinorUnitsInCurrencies) {
       addIfNull(
           nulls, JSON_PROPERTY_HIDE_MINOR_UNITS_IN_CURRENCIES, this.hideMinorUnitsInCurrencies);
+    }
+    if (isSetPreferredAlternativePaymentMethod) {
+      addIfNull(
+          nulls,
+          JSON_PROPERTY_PREFERRED_ALTERNATIVE_PAYMENT_METHOD,
+          this.preferredAlternativePaymentMethod);
     }
 
     return nulls;

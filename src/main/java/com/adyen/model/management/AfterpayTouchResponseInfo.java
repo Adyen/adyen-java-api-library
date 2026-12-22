@@ -46,9 +46,13 @@ public class AfterpayTouchResponseInfo {
   public AfterpayTouchResponseInfo() {}
 
   /**
-   * Support Email
+   * Your customer support email address, used by Afterpay as your support contact. Use a real
+   * support email address that you monitor. Do not use a placeholder, no-reply, internal, or
+   * personal email address.
    *
-   * @param supportEmail Support Email
+   * @param supportEmail Your customer support email address, used by Afterpay as your support
+   *     contact. Use a real support email address that you monitor. Do not use a placeholder,
+   *     no-reply, internal, or personal email address.
    * @return the current {@code AfterpayTouchResponseInfo} instance, allowing for method chaining
    */
   public AfterpayTouchResponseInfo supportEmail(String supportEmail) {
@@ -58,9 +62,13 @@ public class AfterpayTouchResponseInfo {
   }
 
   /**
-   * Support Email
+   * Your customer support email address, used by Afterpay as your support contact. Use a real
+   * support email address that you monitor. Do not use a placeholder, no-reply, internal, or
+   * personal email address.
    *
-   * @return supportEmail Support Email
+   * @return supportEmail Your customer support email address, used by Afterpay as your support
+   *     contact. Use a real support email address that you monitor. Do not use a placeholder,
+   *     no-reply, internal, or personal email address.
    */
   @JsonProperty(JSON_PROPERTY_SUPPORT_EMAIL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -69,9 +77,13 @@ public class AfterpayTouchResponseInfo {
   }
 
   /**
-   * Support Email
+   * Your customer support email address, used by Afterpay as your support contact. Use a real
+   * support email address that you monitor. Do not use a placeholder, no-reply, internal, or
+   * personal email address.
    *
-   * @param supportEmail Support Email
+   * @param supportEmail Your customer support email address, used by Afterpay as your support
+   *     contact. Use a real support email address that you monitor. Do not use a placeholder,
+   *     no-reply, internal, or personal email address.
    */
   @JsonProperty(JSON_PROPERTY_SUPPORT_EMAIL)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)

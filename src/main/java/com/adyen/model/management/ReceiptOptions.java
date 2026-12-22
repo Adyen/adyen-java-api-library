@@ -12,17 +12,23 @@
 package com.adyen.model.management;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import java.util.*;
+import java.util.Arrays;
+import java.util.logging.Logger;
 
 /** ReceiptOptions */
 @JsonPropertyOrder({
   ReceiptOptions.JSON_PROPERTY_HEADER_LINE1,
+  ReceiptOptions.JSON_PROPERTY_HEADER_LINE1_FORMAT,
   ReceiptOptions.JSON_PROPERTY_HEADER_LINE2,
+  ReceiptOptions.JSON_PROPERTY_HEADER_LINE2_FORMAT,
   ReceiptOptions.JSON_PROPERTY_LOGO,
   ReceiptOptions.JSON_PROPERTY_PROMPT_BEFORE_PRINTING,
   ReceiptOptions.JSON_PROPERTY_QR_CODE_DATA
@@ -34,11 +40,111 @@ public class ReceiptOptions {
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetHeaderLine1 = false;
 
+  /**
+   * The text style of the first header line on the receipt. Default: **emphasis**. Possible values:
+   * * **normal**: regular text. * **emphasis**: bold text.
+   */
+  public enum HeaderLine1FormatEnum {
+    NORMAL(String.valueOf("normal")),
+
+    EMPHASIS(String.valueOf("emphasis"));
+
+    private static final Logger LOG = Logger.getLogger(HeaderLine1FormatEnum.class.getName());
+
+    private String value;
+
+    HeaderLine1FormatEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static HeaderLine1FormatEnum fromValue(String value) {
+      for (HeaderLine1FormatEnum b : HeaderLine1FormatEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      // handling unexpected value
+      LOG.warning(
+          "HeaderLine1FormatEnum: unexpected enum value '"
+              + value
+              + "' - Supported values are "
+              + Arrays.toString(HeaderLine1FormatEnum.values()));
+      return null;
+    }
+  }
+
+  public static final String JSON_PROPERTY_HEADER_LINE1_FORMAT = "headerLine1Format";
+  private HeaderLine1FormatEnum headerLine1Format;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetHeaderLine1Format = false;
+
   public static final String JSON_PROPERTY_HEADER_LINE2 = "headerLine2";
   private String headerLine2;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetHeaderLine2 = false;
+
+  /**
+   * The text style of the second header line on the receipt. Default: **emphasis**. Possible
+   * values: * **normal**: regular text. * **emphasis**: bold text.
+   */
+  public enum HeaderLine2FormatEnum {
+    NORMAL(String.valueOf("normal")),
+
+    EMPHASIS(String.valueOf("emphasis"));
+
+    private static final Logger LOG = Logger.getLogger(HeaderLine2FormatEnum.class.getName());
+
+    private String value;
+
+    HeaderLine2FormatEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static HeaderLine2FormatEnum fromValue(String value) {
+      for (HeaderLine2FormatEnum b : HeaderLine2FormatEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      // handling unexpected value
+      LOG.warning(
+          "HeaderLine2FormatEnum: unexpected enum value '"
+              + value
+              + "' - Supported values are "
+              + Arrays.toString(HeaderLine2FormatEnum.values()));
+      return null;
+    }
+  }
+
+  public static final String JSON_PROPERTY_HEADER_LINE2_FORMAT = "headerLine2Format";
+  private HeaderLine2FormatEnum headerLine2Format;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetHeaderLine2Format = false;
 
   public static final String JSON_PROPERTY_LOGO = "logo";
   private String logo;
@@ -102,6 +208,47 @@ public class ReceiptOptions {
   }
 
   /**
+   * The text style of the first header line on the receipt. Default: **emphasis**. Possible values:
+   * * **normal**: regular text. * **emphasis**: bold text.
+   *
+   * @param headerLine1Format The text style of the first header line on the receipt. Default:
+   *     **emphasis**. Possible values: * **normal**: regular text. * **emphasis**: bold text.
+   * @return the current {@code ReceiptOptions} instance, allowing for method chaining
+   */
+  public ReceiptOptions headerLine1Format(HeaderLine1FormatEnum headerLine1Format) {
+    this.headerLine1Format = headerLine1Format;
+    isSetHeaderLine1Format = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The text style of the first header line on the receipt. Default: **emphasis**. Possible values:
+   * * **normal**: regular text. * **emphasis**: bold text.
+   *
+   * @return headerLine1Format The text style of the first header line on the receipt. Default:
+   *     **emphasis**. Possible values: * **normal**: regular text. * **emphasis**: bold text.
+   */
+  @JsonProperty(JSON_PROPERTY_HEADER_LINE1_FORMAT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public HeaderLine1FormatEnum getHeaderLine1Format() {
+    return headerLine1Format;
+  }
+
+  /**
+   * The text style of the first header line on the receipt. Default: **emphasis**. Possible values:
+   * * **normal**: regular text. * **emphasis**: bold text.
+   *
+   * @param headerLine1Format The text style of the first header line on the receipt. Default:
+   *     **emphasis**. Possible values: * **normal**: regular text. * **emphasis**: bold text.
+   */
+  @JsonProperty(JSON_PROPERTY_HEADER_LINE1_FORMAT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setHeaderLine1Format(HeaderLine1FormatEnum headerLine1Format) {
+    this.headerLine1Format = headerLine1Format;
+    isSetHeaderLine1Format = true; // mark as set
+  }
+
+  /**
    * The text of the second header line to be shown on the receipt.
    *
    * @param headerLine2 The text of the second header line to be shown on the receipt.
@@ -134,6 +281,47 @@ public class ReceiptOptions {
   public void setHeaderLine2(String headerLine2) {
     this.headerLine2 = headerLine2;
     isSetHeaderLine2 = true; // mark as set
+  }
+
+  /**
+   * The text style of the second header line on the receipt. Default: **emphasis**. Possible
+   * values: * **normal**: regular text. * **emphasis**: bold text.
+   *
+   * @param headerLine2Format The text style of the second header line on the receipt. Default:
+   *     **emphasis**. Possible values: * **normal**: regular text. * **emphasis**: bold text.
+   * @return the current {@code ReceiptOptions} instance, allowing for method chaining
+   */
+  public ReceiptOptions headerLine2Format(HeaderLine2FormatEnum headerLine2Format) {
+    this.headerLine2Format = headerLine2Format;
+    isSetHeaderLine2Format = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The text style of the second header line on the receipt. Default: **emphasis**. Possible
+   * values: * **normal**: regular text. * **emphasis**: bold text.
+   *
+   * @return headerLine2Format The text style of the second header line on the receipt. Default:
+   *     **emphasis**. Possible values: * **normal**: regular text. * **emphasis**: bold text.
+   */
+  @JsonProperty(JSON_PROPERTY_HEADER_LINE2_FORMAT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public HeaderLine2FormatEnum getHeaderLine2Format() {
+    return headerLine2Format;
+  }
+
+  /**
+   * The text style of the second header line on the receipt. Default: **emphasis**. Possible
+   * values: * **normal**: regular text. * **emphasis**: bold text.
+   *
+   * @param headerLine2Format The text style of the second header line on the receipt. Default:
+   *     **emphasis**. Possible values: * **normal**: regular text. * **emphasis**: bold text.
+   */
+  @JsonProperty(JSON_PROPERTY_HEADER_LINE2_FORMAT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setHeaderLine2Format(HeaderLine2FormatEnum headerLine2Format) {
+    this.headerLine2Format = headerLine2Format;
+    isSetHeaderLine2Format = true; // mark as set
   }
 
   /**
@@ -300,8 +488,12 @@ public class ReceiptOptions {
     ReceiptOptions receiptOptions = (ReceiptOptions) o;
     return Objects.equals(this.headerLine1, receiptOptions.headerLine1)
         && Objects.equals(this.isSetHeaderLine1, receiptOptions.isSetHeaderLine1)
+        && Objects.equals(this.headerLine1Format, receiptOptions.headerLine1Format)
+        && Objects.equals(this.isSetHeaderLine1Format, receiptOptions.isSetHeaderLine1Format)
         && Objects.equals(this.headerLine2, receiptOptions.headerLine2)
         && Objects.equals(this.isSetHeaderLine2, receiptOptions.isSetHeaderLine2)
+        && Objects.equals(this.headerLine2Format, receiptOptions.headerLine2Format)
+        && Objects.equals(this.isSetHeaderLine2Format, receiptOptions.isSetHeaderLine2Format)
         && Objects.equals(this.logo, receiptOptions.logo)
         && Objects.equals(this.isSetLogo, receiptOptions.isSetLogo)
         && Objects.equals(this.promptBeforePrinting, receiptOptions.promptBeforePrinting)
@@ -315,8 +507,12 @@ public class ReceiptOptions {
     return Objects.hash(
         headerLine1,
         isSetHeaderLine1,
+        headerLine1Format,
+        isSetHeaderLine1Format,
         headerLine2,
         isSetHeaderLine2,
+        headerLine2Format,
+        isSetHeaderLine2Format,
         logo,
         isSetLogo,
         promptBeforePrinting,
@@ -330,7 +526,9 @@ public class ReceiptOptions {
     StringBuilder sb = new StringBuilder();
     sb.append("class ReceiptOptions {\n");
     sb.append("    headerLine1: ").append(toIndentedString(headerLine1)).append("\n");
+    sb.append("    headerLine1Format: ").append(toIndentedString(headerLine1Format)).append("\n");
     sb.append("    headerLine2: ").append(toIndentedString(headerLine2)).append("\n");
+    sb.append("    headerLine2Format: ").append(toIndentedString(headerLine2Format)).append("\n");
     sb.append("    logo: ").append(toIndentedString(logo)).append("\n");
     sb.append("    promptBeforePrinting: ")
         .append(toIndentedString(promptBeforePrinting))
@@ -363,8 +561,14 @@ public class ReceiptOptions {
     if (isSetHeaderLine1) {
       addIfNull(nulls, JSON_PROPERTY_HEADER_LINE1, this.headerLine1);
     }
+    if (isSetHeaderLine1Format) {
+      addIfNull(nulls, JSON_PROPERTY_HEADER_LINE1_FORMAT, this.headerLine1Format);
+    }
     if (isSetHeaderLine2) {
       addIfNull(nulls, JSON_PROPERTY_HEADER_LINE2, this.headerLine2);
+    }
+    if (isSetHeaderLine2Format) {
+      addIfNull(nulls, JSON_PROPERTY_HEADER_LINE2_FORMAT, this.headerLine2Format);
     }
     if (isSetLogo) {
       addIfNull(nulls, JSON_PROPERTY_LOGO, this.logo);
