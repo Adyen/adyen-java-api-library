@@ -23,7 +23,7 @@ import java.util.*;
 @JsonPropertyOrder({MandateUpdate.JSON_PROPERTY_PAYMENT_INSTRUMENT_ID})
 public class MandateUpdate {
   public static final String JSON_PROPERTY_PAYMENT_INSTRUMENT_ID = "paymentInstrumentId";
-  private Object paymentInstrumentId;
+  private String paymentInstrumentId;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetPaymentInstrumentId = false;
@@ -43,7 +43,7 @@ public class MandateUpdate {
    *     mandate.
    * @return the current {@code MandateUpdate} instance, allowing for method chaining
    */
-  public MandateUpdate paymentInstrumentId(Object paymentInstrumentId) {
+  public MandateUpdate paymentInstrumentId(String paymentInstrumentId) {
     this.paymentInstrumentId = paymentInstrumentId;
     isSetPaymentInstrumentId = true; // mark as set
     return this;
@@ -57,7 +57,7 @@ public class MandateUpdate {
    */
   @JsonProperty(JSON_PROPERTY_PAYMENT_INSTRUMENT_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Object getPaymentInstrumentId() {
+  public String getPaymentInstrumentId() {
     return paymentInstrumentId;
   }
 
@@ -69,7 +69,7 @@ public class MandateUpdate {
    */
   @JsonProperty(JSON_PROPERTY_PAYMENT_INSTRUMENT_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPaymentInstrumentId(Object paymentInstrumentId) {
+  public void setPaymentInstrumentId(String paymentInstrumentId) {
     this.paymentInstrumentId = paymentInstrumentId;
     isSetPaymentInstrumentId = true; // mark as set
   }
