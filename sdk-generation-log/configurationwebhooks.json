@@ -1,8 +1,8 @@
 {
   "service": "configurationwebhooks",
   "project": "java",
-  "generatedAt": "2026-10-28T13:13:01Z",
-  "openapiCommitSha": "aad1cc0bc1b27ad14146574de64a0f35eb9f3be9",
-  "automationCommitSha": "b78db5c1f857f1d7d8d45116ce61f6266043fa60",
-  "libraryCommitSha": "98728a5812faffb6044fb3f16b8529d4cffc3784"
+  "generatedAt": "2026-12-22T12:51:47Z",
+  "openapiCommitSha": "965853cf45cf708edab9147fd3b94d12ee73c88f",
+  "automationCommitSha": "3b8cb3c3374c6e675632329ea3392650c4ab5a35",
+  "libraryCommitSha": "da9822e54bd171e5216662e6064cfd96658357fb"
 }
