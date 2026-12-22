@@ -148,13 +148,14 @@ public class Ticket {
   }
 
   /**
-   * The ticket&#39;s unique identifier. * minLength: 1 character * maxLength: 15 characters * Must
-   * not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;airline.ticket_number&#x60;
+   * The ticket&#39;s unique identifier. * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 1
+   * character * maxLength: 15 characters * Must not start with a space or be all spaces. * Must not
+   * be all zeros. * **additionalData key:** &#x60;airline.ticket_number&#x60;
    *
-   * @param number The ticket&#39;s unique identifier. * minLength: 1 character * maxLength: 15
-   *     characters * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;airline.ticket_number&#x60;
+   * @param number The ticket&#39;s unique identifier. * Format: Alphanumeric (A-Z, a-z, 0-9) *
+   *     minLength: 1 character * maxLength: 15 characters * Must not start with a space or be all
+   *     spaces. * Must not be all zeros. * **additionalData key:**
+   *     &#x60;airline.ticket_number&#x60;
    * @return the current {@code Ticket} instance, allowing for method chaining
    */
   public Ticket number(String number) {
@@ -164,13 +165,14 @@ public class Ticket {
   }
 
   /**
-   * The ticket&#39;s unique identifier. * minLength: 1 character * maxLength: 15 characters * Must
-   * not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;airline.ticket_number&#x60;
+   * The ticket&#39;s unique identifier. * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 1
+   * character * maxLength: 15 characters * Must not start with a space or be all spaces. * Must not
+   * be all zeros. * **additionalData key:** &#x60;airline.ticket_number&#x60;
    *
-   * @return number The ticket&#39;s unique identifier. * minLength: 1 character * maxLength: 15
-   *     characters * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;airline.ticket_number&#x60;
+   * @return number The ticket&#39;s unique identifier. * Format: Alphanumeric (A-Z, a-z, 0-9) *
+   *     minLength: 1 character * maxLength: 15 characters * Must not start with a space or be all
+   *     spaces. * Must not be all zeros. * **additionalData key:**
+   *     &#x60;airline.ticket_number&#x60;
    */
   @JsonProperty(JSON_PROPERTY_NUMBER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -179,13 +181,14 @@ public class Ticket {
   }
 
   /**
-   * The ticket&#39;s unique identifier. * minLength: 1 character * maxLength: 15 characters * Must
-   * not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;airline.ticket_number&#x60;
+   * The ticket&#39;s unique identifier. * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 1
+   * character * maxLength: 15 characters * Must not start with a space or be all spaces. * Must not
+   * be all zeros. * **additionalData key:** &#x60;airline.ticket_number&#x60;
    *
-   * @param number The ticket&#39;s unique identifier. * minLength: 1 character * maxLength: 15
-   *     characters * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;airline.ticket_number&#x60;
+   * @param number The ticket&#39;s unique identifier. * Format: Alphanumeric (A-Z, a-z, 0-9) *
+   *     minLength: 1 character * maxLength: 15 characters * Must not start with a space or be all
+   *     spaces. * Must not be all zeros. * **additionalData key:**
+   *     &#x60;airline.ticket_number&#x60;
    */
   @JsonProperty(JSON_PROPERTY_NUMBER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
