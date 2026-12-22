@@ -41,7 +41,9 @@ import java.util.List;
   TerminalSettings.JSON_PROPERTY_RECEIPT_OPTIONS,
   TerminalSettings.JSON_PROPERTY_RECEIPT_PRINTING,
   TerminalSettings.JSON_PROPERTY_REFUNDS,
+  TerminalSettings.JSON_PROPERTY_SHOW_CALCULATED_PERCENTAGE_TIPPING_AMOUNT,
   TerminalSettings.JSON_PROPERTY_SIGNATURE,
+  TerminalSettings.JSON_PROPERTY_SKIP_TIP_CONFIRMATION_ON_TERMINAL,
   TerminalSettings.JSON_PROPERTY_STANDALONE,
   TerminalSettings.JSON_PROPERTY_STORE_AND_FORWARD,
   TerminalSettings.JSON_PROPERTY_SURCHARGE,
@@ -159,11 +161,25 @@ public class TerminalSettings {
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetRefunds = false;
 
+  public static final String JSON_PROPERTY_SHOW_CALCULATED_PERCENTAGE_TIPPING_AMOUNT =
+      "showCalculatedPercentageTippingAmount";
+  private Boolean showCalculatedPercentageTippingAmount;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetShowCalculatedPercentageTippingAmount = false;
+
   public static final String JSON_PROPERTY_SIGNATURE = "signature";
   private Signature signature;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetSignature = false;
+
+  public static final String JSON_PROPERTY_SKIP_TIP_CONFIRMATION_ON_TERMINAL =
+      "skipTipConfirmationOnTerminal";
+  private Boolean skipTipConfirmationOnTerminal;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetSkipTipConfirmationOnTerminal = false;
 
   public static final String JSON_PROPERTY_STANDALONE = "standalone";
   private Standalone standalone;
@@ -216,9 +232,9 @@ public class TerminalSettings {
   public TerminalSettings() {}
 
   /**
-   * cardholderReceipt
+   * Settings to define the header of the shopper receipt.
    *
-   * @param cardholderReceipt
+   * @param cardholderReceipt Settings to define the header of the shopper receipt.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings cardholderReceipt(CardholderReceipt cardholderReceipt) {
@@ -228,9 +244,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get cardholderReceipt
+   * Settings to define the header of the shopper receipt.
    *
-   * @return cardholderReceipt
+   * @return cardholderReceipt Settings to define the header of the shopper receipt.
    */
   @JsonProperty(JSON_PROPERTY_CARDHOLDER_RECEIPT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -239,9 +255,9 @@ public class TerminalSettings {
   }
 
   /**
-   * cardholderReceipt
+   * Settings to define the header of the shopper receipt.
    *
-   * @param cardholderReceipt
+   * @param cardholderReceipt Settings to define the header of the shopper receipt.
    */
   @JsonProperty(JSON_PROPERTY_CARDHOLDER_RECEIPT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -251,9 +267,9 @@ public class TerminalSettings {
   }
 
   /**
-   * connectivity
+   * Settings for terminal connectivity features.
    *
-   * @param connectivity
+   * @param connectivity Settings for terminal connectivity features.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings connectivity(Connectivity connectivity) {
@@ -263,9 +279,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get connectivity
+   * Settings for terminal connectivity features.
    *
-   * @return connectivity
+   * @return connectivity Settings for terminal connectivity features.
    */
   @JsonProperty(JSON_PROPERTY_CONNECTIVITY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -274,9 +290,9 @@ public class TerminalSettings {
   }
 
   /**
-   * connectivity
+   * Settings for terminal connectivity features.
    *
-   * @param connectivity
+   * @param connectivity Settings for terminal connectivity features.
    */
   @JsonProperty(JSON_PROPERTY_CONNECTIVITY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -286,9 +302,9 @@ public class TerminalSettings {
   }
 
   /**
-   * dcc
+   * Settings for Dynamic Currency Conversion (DCC).
    *
-   * @param dcc
+   * @param dcc Settings for Dynamic Currency Conversion (DCC).
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings dcc(Dcc dcc) {
@@ -298,9 +314,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get dcc
+   * Settings for Dynamic Currency Conversion (DCC).
    *
-   * @return dcc
+   * @return dcc Settings for Dynamic Currency Conversion (DCC).
    */
   @JsonProperty(JSON_PROPERTY_DCC)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -309,9 +325,9 @@ public class TerminalSettings {
   }
 
   /**
-   * dcc
+   * Settings for Dynamic Currency Conversion (DCC).
    *
-   * @param dcc
+   * @param dcc Settings for Dynamic Currency Conversion (DCC).
    */
   @JsonProperty(JSON_PROPERTY_DCC)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -373,9 +389,9 @@ public class TerminalSettings {
   }
 
   /**
-   * hardware
+   * Settings for terminal hardware features.
    *
-   * @param hardware
+   * @param hardware Settings for terminal hardware features.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings hardware(Hardware hardware) {
@@ -385,9 +401,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get hardware
+   * Settings for terminal hardware features.
    *
-   * @return hardware
+   * @return hardware Settings for terminal hardware features.
    */
   @JsonProperty(JSON_PROPERTY_HARDWARE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -396,9 +412,9 @@ public class TerminalSettings {
   }
 
   /**
-   * hardware
+   * Settings for terminal hardware features.
    *
-   * @param hardware
+   * @param hardware Settings for terminal hardware features.
    */
   @JsonProperty(JSON_PROPERTY_HARDWARE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -408,9 +424,9 @@ public class TerminalSettings {
   }
 
   /**
-   * homeScreen
+   * Settings for the home screen.
    *
-   * @param homeScreen
+   * @param homeScreen Settings for the home screen.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings homeScreen(HomeScreenSettings homeScreen) {
@@ -420,9 +436,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get homeScreen
+   * Settings for the home screen.
    *
-   * @return homeScreen
+   * @return homeScreen Settings for the home screen.
    */
   @JsonProperty(JSON_PROPERTY_HOME_SCREEN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -431,9 +447,9 @@ public class TerminalSettings {
   }
 
   /**
-   * homeScreen
+   * Settings for the home screen.
    *
-   * @param homeScreen
+   * @param homeScreen Settings for the home screen.
    */
   @JsonProperty(JSON_PROPERTY_HOME_SCREEN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -443,9 +459,9 @@ public class TerminalSettings {
   }
 
   /**
-   * kioskMode
+   * Settings for kiosk mode.
    *
-   * @param kioskMode
+   * @param kioskMode Settings for kiosk mode.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings kioskMode(KioskModeSettings kioskMode) {
@@ -455,9 +471,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get kioskMode
+   * Settings for kiosk mode.
    *
-   * @return kioskMode
+   * @return kioskMode Settings for kiosk mode.
    */
   @JsonProperty(JSON_PROPERTY_KIOSK_MODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -466,9 +482,9 @@ public class TerminalSettings {
   }
 
   /**
-   * kioskMode
+   * Settings for kiosk mode.
    *
-   * @param kioskMode
+   * @param kioskMode Settings for kiosk mode.
    */
   @JsonProperty(JSON_PROPERTY_KIOSK_MODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -478,9 +494,9 @@ public class TerminalSettings {
   }
 
   /**
-   * localization
+   * Settings for localization.
    *
-   * @param localization
+   * @param localization Settings for localization.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings localization(Localization localization) {
@@ -490,9 +506,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get localization
+   * Settings for localization.
    *
-   * @return localization
+   * @return localization Settings for localization.
    */
   @JsonProperty(JSON_PROPERTY_LOCALIZATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -501,9 +517,9 @@ public class TerminalSettings {
   }
 
   /**
-   * localization
+   * Settings for localization.
    *
-   * @param localization
+   * @param localization Settings for localization.
    */
   @JsonProperty(JSON_PROPERTY_LOCALIZATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -513,9 +529,9 @@ public class TerminalSettings {
   }
 
   /**
-   * moto
+   * Settings for Mail Order/Telephone Order transactions.
    *
-   * @param moto
+   * @param moto Settings for Mail Order/Telephone Order transactions.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings moto(Moto moto) {
@@ -525,9 +541,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get moto
+   * Settings for Mail Order/Telephone Order transactions.
    *
-   * @return moto
+   * @return moto Settings for Mail Order/Telephone Order transactions.
    */
   @JsonProperty(JSON_PROPERTY_MOTO)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -536,9 +552,9 @@ public class TerminalSettings {
   }
 
   /**
-   * moto
+   * Settings for Mail Order/Telephone Order transactions.
    *
-   * @param moto
+   * @param moto Settings for Mail Order/Telephone Order transactions.
    */
   @JsonProperty(JSON_PROPERTY_MOTO)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -548,9 +564,9 @@ public class TerminalSettings {
   }
 
   /**
-   * nexo
+   * Settings for a Terminal API integration.
    *
-   * @param nexo
+   * @param nexo Settings for a Terminal API integration.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings nexo(Nexo nexo) {
@@ -560,9 +576,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get nexo
+   * Settings for a Terminal API integration.
    *
-   * @return nexo
+   * @return nexo Settings for a Terminal API integration.
    */
   @JsonProperty(JSON_PROPERTY_NEXO)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -571,9 +587,9 @@ public class TerminalSettings {
   }
 
   /**
-   * nexo
+   * Settings for a Terminal API integration.
    *
-   * @param nexo
+   * @param nexo Settings for a Terminal API integration.
    */
   @JsonProperty(JSON_PROPERTY_NEXO)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -583,9 +599,11 @@ public class TerminalSettings {
   }
 
   /**
-   * offlineProcessing
+   * Settings for EMV [offline payment](https://docs.adyen.com/point-of-sale/offline-payments)
+   * features.
    *
-   * @param offlineProcessing
+   * @param offlineProcessing Settings for EMV [offline
+   *     payment](https://docs.adyen.com/point-of-sale/offline-payments) features.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings offlineProcessing(OfflineProcessing offlineProcessing) {
@@ -595,9 +613,11 @@ public class TerminalSettings {
   }
 
   /**
-   * Get offlineProcessing
+   * Settings for EMV [offline payment](https://docs.adyen.com/point-of-sale/offline-payments)
+   * features.
    *
-   * @return offlineProcessing
+   * @return offlineProcessing Settings for EMV [offline
+   *     payment](https://docs.adyen.com/point-of-sale/offline-payments) features.
    */
   @JsonProperty(JSON_PROPERTY_OFFLINE_PROCESSING)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -606,9 +626,11 @@ public class TerminalSettings {
   }
 
   /**
-   * offlineProcessing
+   * Settings for EMV [offline payment](https://docs.adyen.com/point-of-sale/offline-payments)
+   * features.
    *
-   * @param offlineProcessing
+   * @param offlineProcessing Settings for EMV [offline
+   *     payment](https://docs.adyen.com/point-of-sale/offline-payments) features.
    */
   @JsonProperty(JSON_PROPERTY_OFFLINE_PROCESSING)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -618,9 +640,9 @@ public class TerminalSettings {
   }
 
   /**
-   * opi
+   * Settings for an Oracle Payment Interface (OPI) integration.
    *
-   * @param opi
+   * @param opi Settings for an Oracle Payment Interface (OPI) integration.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings opi(Opi opi) {
@@ -630,9 +652,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get opi
+   * Settings for an Oracle Payment Interface (OPI) integration.
    *
-   * @return opi
+   * @return opi Settings for an Oracle Payment Interface (OPI) integration.
    */
   @JsonProperty(JSON_PROPERTY_OPI)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -641,9 +663,9 @@ public class TerminalSettings {
   }
 
   /**
-   * opi
+   * Settings for an Oracle Payment Interface (OPI) integration.
    *
-   * @param opi
+   * @param opi Settings for an Oracle Payment Interface (OPI) integration.
    */
   @JsonProperty(JSON_PROPERTY_OPI)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -653,9 +675,13 @@ public class TerminalSettings {
   }
 
   /**
-   * passcodes
+   * Settings for
+   * [passcodes](https://docs.adyen.com/point-of-sale/managing-terminals/menu-access?tab&#x3D;manage_passcodes_with_an_api_call_2#manage-passcodes)
+   * features.
    *
-   * @param passcodes
+   * @param passcodes Settings for
+   *     [passcodes](https://docs.adyen.com/point-of-sale/managing-terminals/menu-access?tab&#x3D;manage_passcodes_with_an_api_call_2#manage-passcodes)
+   *     features.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings passcodes(Passcodes passcodes) {
@@ -665,9 +691,13 @@ public class TerminalSettings {
   }
 
   /**
-   * Get passcodes
+   * Settings for
+   * [passcodes](https://docs.adyen.com/point-of-sale/managing-terminals/menu-access?tab&#x3D;manage_passcodes_with_an_api_call_2#manage-passcodes)
+   * features.
    *
-   * @return passcodes
+   * @return passcodes Settings for
+   *     [passcodes](https://docs.adyen.com/point-of-sale/managing-terminals/menu-access?tab&#x3D;manage_passcodes_with_an_api_call_2#manage-passcodes)
+   *     features.
    */
   @JsonProperty(JSON_PROPERTY_PASSCODES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -676,9 +706,13 @@ public class TerminalSettings {
   }
 
   /**
-   * passcodes
+   * Settings for
+   * [passcodes](https://docs.adyen.com/point-of-sale/managing-terminals/menu-access?tab&#x3D;manage_passcodes_with_an_api_call_2#manage-passcodes)
+   * features.
    *
-   * @param passcodes
+   * @param passcodes Settings for
+   *     [passcodes](https://docs.adyen.com/point-of-sale/managing-terminals/menu-access?tab&#x3D;manage_passcodes_with_an_api_call_2#manage-passcodes)
+   *     features.
    */
   @JsonProperty(JSON_PROPERTY_PASSCODES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -688,9 +722,10 @@ public class TerminalSettings {
   }
 
   /**
-   * payAtTable
+   * Settings for [Pay-at-table](https://docs.adyen.com/point-of-sale/pay-at-x) features.
    *
-   * @param payAtTable
+   * @param payAtTable Settings for [Pay-at-table](https://docs.adyen.com/point-of-sale/pay-at-x)
+   *     features.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings payAtTable(PayAtTable payAtTable) {
@@ -700,9 +735,10 @@ public class TerminalSettings {
   }
 
   /**
-   * Get payAtTable
+   * Settings for [Pay-at-table](https://docs.adyen.com/point-of-sale/pay-at-x) features.
    *
-   * @return payAtTable
+   * @return payAtTable Settings for [Pay-at-table](https://docs.adyen.com/point-of-sale/pay-at-x)
+   *     features.
    */
   @JsonProperty(JSON_PROPERTY_PAY_AT_TABLE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -711,9 +747,10 @@ public class TerminalSettings {
   }
 
   /**
-   * payAtTable
+   * Settings for [Pay-at-table](https://docs.adyen.com/point-of-sale/pay-at-x) features.
    *
-   * @param payAtTable
+   * @param payAtTable Settings for [Pay-at-table](https://docs.adyen.com/point-of-sale/pay-at-x)
+   *     features.
    */
   @JsonProperty(JSON_PROPERTY_PAY_AT_TABLE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -723,9 +760,9 @@ public class TerminalSettings {
   }
 
   /**
-   * payment
+   * Settings for payment features.
    *
-   * @param payment
+   * @param payment Settings for payment features.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings payment(Payment payment) {
@@ -735,9 +772,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get payment
+   * Settings for payment features.
    *
-   * @return payment
+   * @return payment Settings for payment features.
    */
   @JsonProperty(JSON_PROPERTY_PAYMENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -746,9 +783,9 @@ public class TerminalSettings {
   }
 
   /**
-   * payment
+   * Settings for payment features.
    *
-   * @param payment
+   * @param payment Settings for payment features.
    */
   @JsonProperty(JSON_PROPERTY_PAYMENT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -758,9 +795,9 @@ public class TerminalSettings {
   }
 
   /**
-   * receiptOptions
+   * Generic receipt settings.
    *
-   * @param receiptOptions
+   * @param receiptOptions Generic receipt settings.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings receiptOptions(ReceiptOptions receiptOptions) {
@@ -770,9 +807,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get receiptOptions
+   * Generic receipt settings.
    *
-   * @return receiptOptions
+   * @return receiptOptions Generic receipt settings.
    */
   @JsonProperty(JSON_PROPERTY_RECEIPT_OPTIONS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -781,9 +818,9 @@ public class TerminalSettings {
   }
 
   /**
-   * receiptOptions
+   * Generic receipt settings.
    *
-   * @param receiptOptions
+   * @param receiptOptions Generic receipt settings.
    */
   @JsonProperty(JSON_PROPERTY_RECEIPT_OPTIONS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -793,9 +830,11 @@ public class TerminalSettings {
   }
 
   /**
-   * receiptPrinting
+   * Transaction outcomes that you want the terminal to print a merchant receipt or a shopper
+   * receipt for.
    *
-   * @param receiptPrinting
+   * @param receiptPrinting Transaction outcomes that you want the terminal to print a merchant
+   *     receipt or a shopper receipt for.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings receiptPrinting(ReceiptPrinting receiptPrinting) {
@@ -805,9 +844,11 @@ public class TerminalSettings {
   }
 
   /**
-   * Get receiptPrinting
+   * Transaction outcomes that you want the terminal to print a merchant receipt or a shopper
+   * receipt for.
    *
-   * @return receiptPrinting
+   * @return receiptPrinting Transaction outcomes that you want the terminal to print a merchant
+   *     receipt or a shopper receipt for.
    */
   @JsonProperty(JSON_PROPERTY_RECEIPT_PRINTING)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -816,9 +857,11 @@ public class TerminalSettings {
   }
 
   /**
-   * receiptPrinting
+   * Transaction outcomes that you want the terminal to print a merchant receipt or a shopper
+   * receipt for.
    *
-   * @param receiptPrinting
+   * @param receiptPrinting Transaction outcomes that you want the terminal to print a merchant
+   *     receipt or a shopper receipt for.
    */
   @JsonProperty(JSON_PROPERTY_RECEIPT_PRINTING)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -828,9 +871,9 @@ public class TerminalSettings {
   }
 
   /**
-   * refunds
+   * Settings for refunds.
    *
-   * @param refunds
+   * @param refunds Settings for refunds.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings refunds(Refunds refunds) {
@@ -840,9 +883,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get refunds
+   * Settings for refunds.
    *
-   * @return refunds
+   * @return refunds Settings for refunds.
    */
   @JsonProperty(JSON_PROPERTY_REFUNDS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -851,9 +894,9 @@ public class TerminalSettings {
   }
 
   /**
-   * refunds
+   * Settings for refunds.
    *
-   * @param refunds
+   * @param refunds Settings for refunds.
    */
   @JsonProperty(JSON_PROPERTY_REFUNDS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -863,9 +906,55 @@ public class TerminalSettings {
   }
 
   /**
-   * signature
+   * Show the tipping amount calculated from the percentage next to each tipping percentage option
+   * on the terminal screen, for example &#x60;10 % | 10 EUR&#x60; for a 100 EUR payment.
    *
-   * @param signature
+   * @param showCalculatedPercentageTippingAmount Show the tipping amount calculated from the
+   *     percentage next to each tipping percentage option on the terminal screen, for example
+   *     &#x60;10 % | 10 EUR&#x60; for a 100 EUR payment.
+   * @return the current {@code TerminalSettings} instance, allowing for method chaining
+   */
+  public TerminalSettings showCalculatedPercentageTippingAmount(
+      Boolean showCalculatedPercentageTippingAmount) {
+    this.showCalculatedPercentageTippingAmount = showCalculatedPercentageTippingAmount;
+    isSetShowCalculatedPercentageTippingAmount = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Show the tipping amount calculated from the percentage next to each tipping percentage option
+   * on the terminal screen, for example &#x60;10 % | 10 EUR&#x60; for a 100 EUR payment.
+   *
+   * @return showCalculatedPercentageTippingAmount Show the tipping amount calculated from the
+   *     percentage next to each tipping percentage option on the terminal screen, for example
+   *     &#x60;10 % | 10 EUR&#x60; for a 100 EUR payment.
+   */
+  @JsonProperty(JSON_PROPERTY_SHOW_CALCULATED_PERCENTAGE_TIPPING_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getShowCalculatedPercentageTippingAmount() {
+    return showCalculatedPercentageTippingAmount;
+  }
+
+  /**
+   * Show the tipping amount calculated from the percentage next to each tipping percentage option
+   * on the terminal screen, for example &#x60;10 % | 10 EUR&#x60; for a 100 EUR payment.
+   *
+   * @param showCalculatedPercentageTippingAmount Show the tipping amount calculated from the
+   *     percentage next to each tipping percentage option on the terminal screen, for example
+   *     &#x60;10 % | 10 EUR&#x60; for a 100 EUR payment.
+   */
+  @JsonProperty(JSON_PROPERTY_SHOW_CALCULATED_PERCENTAGE_TIPPING_AMOUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setShowCalculatedPercentageTippingAmount(
+      Boolean showCalculatedPercentageTippingAmount) {
+    this.showCalculatedPercentageTippingAmount = showCalculatedPercentageTippingAmount;
+    isSetShowCalculatedPercentageTippingAmount = true; // mark as set
+  }
+
+  /**
+   * Settings to skip signature, sign on display, or sign on receipt.
+   *
+   * @param signature Settings to skip signature, sign on display, or sign on receipt.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings signature(Signature signature) {
@@ -875,9 +964,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get signature
+   * Settings to skip signature, sign on display, or sign on receipt.
    *
-   * @return signature
+   * @return signature Settings to skip signature, sign on display, or sign on receipt.
    */
   @JsonProperty(JSON_PROPERTY_SIGNATURE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -886,9 +975,9 @@ public class TerminalSettings {
   }
 
   /**
-   * signature
+   * Settings to skip signature, sign on display, or sign on receipt.
    *
-   * @param signature
+   * @param signature Settings to skip signature, sign on display, or sign on receipt.
    */
   @JsonProperty(JSON_PROPERTY_SIGNATURE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -898,9 +987,60 @@ public class TerminalSettings {
   }
 
   /**
-   * standalone
+   * Skip the tip confirmation step of the Adyen payment app on the terminal. Set to **true** only
+   * if your own app that handles tipping is installed on the same terminal. If your app is not
+   * installed on the terminal, set to **false**.
    *
-   * @param standalone
+   * @param skipTipConfirmationOnTerminal Skip the tip confirmation step of the Adyen payment app on
+   *     the terminal. Set to **true** only if your own app that handles tipping is installed on the
+   *     same terminal. If your app is not installed on the terminal, set to **false**.
+   * @return the current {@code TerminalSettings} instance, allowing for method chaining
+   */
+  public TerminalSettings skipTipConfirmationOnTerminal(Boolean skipTipConfirmationOnTerminal) {
+    this.skipTipConfirmationOnTerminal = skipTipConfirmationOnTerminal;
+    isSetSkipTipConfirmationOnTerminal = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Skip the tip confirmation step of the Adyen payment app on the terminal. Set to **true** only
+   * if your own app that handles tipping is installed on the same terminal. If your app is not
+   * installed on the terminal, set to **false**.
+   *
+   * @return skipTipConfirmationOnTerminal Skip the tip confirmation step of the Adyen payment app
+   *     on the terminal. Set to **true** only if your own app that handles tipping is installed on
+   *     the same terminal. If your app is not installed on the terminal, set to **false**.
+   */
+  @JsonProperty(JSON_PROPERTY_SKIP_TIP_CONFIRMATION_ON_TERMINAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getSkipTipConfirmationOnTerminal() {
+    return skipTipConfirmationOnTerminal;
+  }
+
+  /**
+   * Skip the tip confirmation step of the Adyen payment app on the terminal. Set to **true** only
+   * if your own app that handles tipping is installed on the same terminal. If your app is not
+   * installed on the terminal, set to **false**.
+   *
+   * @param skipTipConfirmationOnTerminal Skip the tip confirmation step of the Adyen payment app on
+   *     the terminal. Set to **true** only if your own app that handles tipping is installed on the
+   *     same terminal. If your app is not installed on the terminal, set to **false**.
+   */
+  @JsonProperty(JSON_PROPERTY_SKIP_TIP_CONFIRMATION_ON_TERMINAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSkipTipConfirmationOnTerminal(Boolean skipTipConfirmationOnTerminal) {
+    this.skipTipConfirmationOnTerminal = skipTipConfirmationOnTerminal;
+    isSetSkipTipConfirmationOnTerminal = true; // mark as set
+  }
+
+  /**
+   * Settings for
+   * [standalone](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#set-up-standalone-using-an-api-call)
+   * features.
+   *
+   * @param standalone Settings for
+   *     [standalone](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#set-up-standalone-using-an-api-call)
+   *     features.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings standalone(Standalone standalone) {
@@ -910,9 +1050,13 @@ public class TerminalSettings {
   }
 
   /**
-   * Get standalone
+   * Settings for
+   * [standalone](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#set-up-standalone-using-an-api-call)
+   * features.
    *
-   * @return standalone
+   * @return standalone Settings for
+   *     [standalone](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#set-up-standalone-using-an-api-call)
+   *     features.
    */
   @JsonProperty(JSON_PROPERTY_STANDALONE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -921,9 +1065,13 @@ public class TerminalSettings {
   }
 
   /**
-   * standalone
+   * Settings for
+   * [standalone](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#set-up-standalone-using-an-api-call)
+   * features.
    *
-   * @param standalone
+   * @param standalone Settings for
+   *     [standalone](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#set-up-standalone-using-an-api-call)
+   *     features.
    */
   @JsonProperty(JSON_PROPERTY_STANDALONE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -933,9 +1081,14 @@ public class TerminalSettings {
   }
 
   /**
-   * storeAndForward
+   * Settings for store-and-forward offline payments. The &#x60;maxAmount&#x60;,
+   * &#x60;maxPayments&#x60;, and &#x60;supportedCardTypes&#x60; parameters must be configured,
+   * either in the request or inherited from a higher level in your account structure.
    *
-   * @param storeAndForward
+   * @param storeAndForward Settings for store-and-forward offline payments. The
+   *     &#x60;maxAmount&#x60;, &#x60;maxPayments&#x60;, and &#x60;supportedCardTypes&#x60;
+   *     parameters must be configured, either in the request or inherited from a higher level in
+   *     your account structure.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings storeAndForward(StoreAndForward storeAndForward) {
@@ -945,9 +1098,14 @@ public class TerminalSettings {
   }
 
   /**
-   * Get storeAndForward
+   * Settings for store-and-forward offline payments. The &#x60;maxAmount&#x60;,
+   * &#x60;maxPayments&#x60;, and &#x60;supportedCardTypes&#x60; parameters must be configured,
+   * either in the request or inherited from a higher level in your account structure.
    *
-   * @return storeAndForward
+   * @return storeAndForward Settings for store-and-forward offline payments. The
+   *     &#x60;maxAmount&#x60;, &#x60;maxPayments&#x60;, and &#x60;supportedCardTypes&#x60;
+   *     parameters must be configured, either in the request or inherited from a higher level in
+   *     your account structure.
    */
   @JsonProperty(JSON_PROPERTY_STORE_AND_FORWARD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -956,9 +1114,14 @@ public class TerminalSettings {
   }
 
   /**
-   * storeAndForward
+   * Settings for store-and-forward offline payments. The &#x60;maxAmount&#x60;,
+   * &#x60;maxPayments&#x60;, and &#x60;supportedCardTypes&#x60; parameters must be configured,
+   * either in the request or inherited from a higher level in your account structure.
    *
-   * @param storeAndForward
+   * @param storeAndForward Settings for store-and-forward offline payments. The
+   *     &#x60;maxAmount&#x60;, &#x60;maxPayments&#x60;, and &#x60;supportedCardTypes&#x60;
+   *     parameters must be configured, either in the request or inherited from a higher level in
+   *     your account structure.
    */
   @JsonProperty(JSON_PROPERTY_STORE_AND_FORWARD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -968,9 +1131,10 @@ public class TerminalSettings {
   }
 
   /**
-   * surcharge
+   * Settings for payment [surcharge](https://docs.adyen.com/point-of-sale/surcharge) features.
    *
-   * @param surcharge
+   * @param surcharge Settings for payment
+   *     [surcharge](https://docs.adyen.com/point-of-sale/surcharge) features.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings surcharge(Surcharge surcharge) {
@@ -980,9 +1144,10 @@ public class TerminalSettings {
   }
 
   /**
-   * Get surcharge
+   * Settings for payment [surcharge](https://docs.adyen.com/point-of-sale/surcharge) features.
    *
-   * @return surcharge
+   * @return surcharge Settings for payment
+   *     [surcharge](https://docs.adyen.com/point-of-sale/surcharge) features.
    */
   @JsonProperty(JSON_PROPERTY_SURCHARGE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -991,9 +1156,10 @@ public class TerminalSettings {
   }
 
   /**
-   * surcharge
+   * Settings for payment [surcharge](https://docs.adyen.com/point-of-sale/surcharge) features.
    *
-   * @param surcharge
+   * @param surcharge Settings for payment
+   *     [surcharge](https://docs.adyen.com/point-of-sale/surcharge) features.
    */
   @JsonProperty(JSON_PROPERTY_SURCHARGE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1003,9 +1169,9 @@ public class TerminalSettings {
   }
 
   /**
-   * tapToPay
+   * Settings for Tap to Pay.
    *
-   * @param tapToPay
+   * @param tapToPay Settings for Tap to Pay.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings tapToPay(TapToPay tapToPay) {
@@ -1015,9 +1181,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get tapToPay
+   * Settings for Tap to Pay.
    *
-   * @return tapToPay
+   * @return tapToPay Settings for Tap to Pay.
    */
   @JsonProperty(JSON_PROPERTY_TAP_TO_PAY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1026,9 +1192,9 @@ public class TerminalSettings {
   }
 
   /**
-   * tapToPay
+   * Settings for Tap to Pay.
    *
-   * @param tapToPay
+   * @param tapToPay Settings for Tap to Pay.
    */
   @JsonProperty(JSON_PROPERTY_TAP_TO_PAY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1038,9 +1204,9 @@ public class TerminalSettings {
   }
 
   /**
-   * terminalInstructions
+   * Settings to define the behaviour of the payment terminal.
    *
-   * @param terminalInstructions
+   * @param terminalInstructions Settings to define the behaviour of the payment terminal.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings terminalInstructions(TerminalInstructions terminalInstructions) {
@@ -1050,9 +1216,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get terminalInstructions
+   * Settings to define the behaviour of the payment terminal.
    *
-   * @return terminalInstructions
+   * @return terminalInstructions Settings to define the behaviour of the payment terminal.
    */
   @JsonProperty(JSON_PROPERTY_TERMINAL_INSTRUCTIONS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1061,9 +1227,9 @@ public class TerminalSettings {
   }
 
   /**
-   * terminalInstructions
+   * Settings to define the behaviour of the payment terminal.
    *
-   * @param terminalInstructions
+   * @param terminalInstructions Settings to define the behaviour of the payment terminal.
    */
   @JsonProperty(JSON_PROPERTY_TERMINAL_INSTRUCTIONS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1073,9 +1239,11 @@ public class TerminalSettings {
   }
 
   /**
-   * timeouts
+   * Settings for device
+   * [time-outs](https://docs.adyen.com/point-of-sale/pos-timeouts#device-time-out).
    *
-   * @param timeouts
+   * @param timeouts Settings for device
+   *     [time-outs](https://docs.adyen.com/point-of-sale/pos-timeouts#device-time-out).
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings timeouts(Timeouts timeouts) {
@@ -1085,9 +1253,11 @@ public class TerminalSettings {
   }
 
   /**
-   * Get timeouts
+   * Settings for device
+   * [time-outs](https://docs.adyen.com/point-of-sale/pos-timeouts#device-time-out).
    *
-   * @return timeouts
+   * @return timeouts Settings for device
+   *     [time-outs](https://docs.adyen.com/point-of-sale/pos-timeouts#device-time-out).
    */
   @JsonProperty(JSON_PROPERTY_TIMEOUTS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1096,9 +1266,11 @@ public class TerminalSettings {
   }
 
   /**
-   * timeouts
+   * Settings for device
+   * [time-outs](https://docs.adyen.com/point-of-sale/pos-timeouts#device-time-out).
    *
-   * @param timeouts
+   * @param timeouts Settings for device
+   *     [time-outs](https://docs.adyen.com/point-of-sale/pos-timeouts#device-time-out).
    */
   @JsonProperty(JSON_PROPERTY_TIMEOUTS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1108,9 +1280,9 @@ public class TerminalSettings {
   }
 
   /**
-   * wifiProfiles
+   * Remote Wi-Fi profiles for WPA and WPA2 PSK and EAP Wi-Fi networks.
    *
-   * @param wifiProfiles
+   * @param wifiProfiles Remote Wi-Fi profiles for WPA and WPA2 PSK and EAP Wi-Fi networks.
    * @return the current {@code TerminalSettings} instance, allowing for method chaining
    */
   public TerminalSettings wifiProfiles(WifiProfiles wifiProfiles) {
@@ -1120,9 +1292,9 @@ public class TerminalSettings {
   }
 
   /**
-   * Get wifiProfiles
+   * Remote Wi-Fi profiles for WPA and WPA2 PSK and EAP Wi-Fi networks.
    *
-   * @return wifiProfiles
+   * @return wifiProfiles Remote Wi-Fi profiles for WPA and WPA2 PSK and EAP Wi-Fi networks.
    */
   @JsonProperty(JSON_PROPERTY_WIFI_PROFILES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1131,9 +1303,9 @@ public class TerminalSettings {
   }
 
   /**
-   * wifiProfiles
+   * Remote Wi-Fi profiles for WPA and WPA2 PSK and EAP Wi-Fi networks.
    *
-   * @param wifiProfiles
+   * @param wifiProfiles Remote Wi-Fi profiles for WPA and WPA2 PSK and EAP Wi-Fi networks.
    */
   @JsonProperty(JSON_PROPERTY_WIFI_PROFILES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -1208,8 +1380,19 @@ public class TerminalSettings {
         && Objects.equals(this.isSetReceiptPrinting, terminalSettings.isSetReceiptPrinting)
         && Objects.equals(this.refunds, terminalSettings.refunds)
         && Objects.equals(this.isSetRefunds, terminalSettings.isSetRefunds)
+        && Objects.equals(
+            this.showCalculatedPercentageTippingAmount,
+            terminalSettings.showCalculatedPercentageTippingAmount)
+        && Objects.equals(
+            this.isSetShowCalculatedPercentageTippingAmount,
+            terminalSettings.isSetShowCalculatedPercentageTippingAmount)
         && Objects.equals(this.signature, terminalSettings.signature)
         && Objects.equals(this.isSetSignature, terminalSettings.isSetSignature)
+        && Objects.equals(
+            this.skipTipConfirmationOnTerminal, terminalSettings.skipTipConfirmationOnTerminal)
+        && Objects.equals(
+            this.isSetSkipTipConfirmationOnTerminal,
+            terminalSettings.isSetSkipTipConfirmationOnTerminal)
         && Objects.equals(this.standalone, terminalSettings.standalone)
         && Objects.equals(this.isSetStandalone, terminalSettings.isSetStandalone)
         && Objects.equals(this.storeAndForward, terminalSettings.storeAndForward)
@@ -1266,8 +1449,12 @@ public class TerminalSettings {
         isSetReceiptPrinting,
         refunds,
         isSetRefunds,
+        showCalculatedPercentageTippingAmount,
+        isSetShowCalculatedPercentageTippingAmount,
         signature,
         isSetSignature,
+        skipTipConfirmationOnTerminal,
+        isSetSkipTipConfirmationOnTerminal,
         standalone,
         isSetStandalone,
         storeAndForward,
@@ -1306,7 +1493,13 @@ public class TerminalSettings {
     sb.append("    receiptOptions: ").append(toIndentedString(receiptOptions)).append("\n");
     sb.append("    receiptPrinting: ").append(toIndentedString(receiptPrinting)).append("\n");
     sb.append("    refunds: ").append(toIndentedString(refunds)).append("\n");
+    sb.append("    showCalculatedPercentageTippingAmount: ")
+        .append(toIndentedString(showCalculatedPercentageTippingAmount))
+        .append("\n");
     sb.append("    signature: ").append(toIndentedString(signature)).append("\n");
+    sb.append("    skipTipConfirmationOnTerminal: ")
+        .append(toIndentedString(skipTipConfirmationOnTerminal))
+        .append("\n");
     sb.append("    standalone: ").append(toIndentedString(standalone)).append("\n");
     sb.append("    storeAndForward: ").append(toIndentedString(storeAndForward)).append("\n");
     sb.append("    surcharge: ").append(toIndentedString(surcharge)).append("\n");
@@ -1394,8 +1587,20 @@ public class TerminalSettings {
     if (isSetRefunds) {
       addIfNull(nulls, JSON_PROPERTY_REFUNDS, this.refunds);
     }
+    if (isSetShowCalculatedPercentageTippingAmount) {
+      addIfNull(
+          nulls,
+          JSON_PROPERTY_SHOW_CALCULATED_PERCENTAGE_TIPPING_AMOUNT,
+          this.showCalculatedPercentageTippingAmount);
+    }
     if (isSetSignature) {
       addIfNull(nulls, JSON_PROPERTY_SIGNATURE, this.signature);
+    }
+    if (isSetSkipTipConfirmationOnTerminal) {
+      addIfNull(
+          nulls,
+          JSON_PROPERTY_SKIP_TIP_CONFIRMATION_ON_TERMINAL,
+          this.skipTipConfirmationOnTerminal);
     }
     if (isSetStandalone) {
       addIfNull(nulls, JSON_PROPERTY_STANDALONE, this.standalone);
