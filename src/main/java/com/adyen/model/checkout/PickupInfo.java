@@ -61,11 +61,12 @@ public class PickupInfo {
   public PickupInfo() {}
 
   /**
-   * The city where the car is rented. * Format: ASCII * Must not start with a space or be all
-   * spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.locationCity&#x60;
+   * The city where the car is rented. * Format: ASCII * maxLength: 18 characters * Must not start
+   * with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;carRental.locationCity&#x60;
    *
-   * @param city The city where the car is rented. * Format: ASCII * Must not start with a space or
-   *     be all spaces. * Must not be all zeros. * **additionalData key:**
+   * @param city The city where the car is rented. * Format: ASCII * maxLength: 18 characters * Must
+   *     not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
    *     &#x60;carRental.locationCity&#x60;
    * @return the current {@code PickupInfo} instance, allowing for method chaining
    */
@@ -76,12 +77,13 @@ public class PickupInfo {
   }
 
   /**
-   * The city where the car is rented. * Format: ASCII * Must not start with a space or be all
-   * spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.locationCity&#x60;
+   * The city where the car is rented. * Format: ASCII * maxLength: 18 characters * Must not start
+   * with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;carRental.locationCity&#x60;
    *
-   * @return city The city where the car is rented. * Format: ASCII * Must not start with a space or
-   *     be all spaces. * Must not be all zeros. * **additionalData key:**
-   *     &#x60;carRental.locationCity&#x60;
+   * @return city The city where the car is rented. * Format: ASCII * maxLength: 18 characters *
+   *     Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData
+   *     key:** &#x60;carRental.locationCity&#x60;
    */
   @JsonProperty(JSON_PROPERTY_CITY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -90,11 +92,12 @@ public class PickupInfo {
   }
 
   /**
-   * The city where the car is rented. * Format: ASCII * Must not start with a space or be all
-   * spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.locationCity&#x60;
+   * The city where the car is rented. * Format: ASCII * maxLength: 18 characters * Must not start
+   * with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;carRental.locationCity&#x60;
    *
-   * @param city The city where the car is rented. * Format: ASCII * Must not start with a space or
-   *     be all spaces. * Must not be all zeros. * **additionalData key:**
+   * @param city The city where the car is rented. * Format: ASCII * maxLength: 18 characters * Must
+   *     not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
    *     &#x60;carRental.locationCity&#x60;
    */
   @JsonProperty(JSON_PROPERTY_CITY)
@@ -106,12 +109,14 @@ public class PickupInfo {
 
   /**
    * The country where the car is rented, in [ISO 3166-1
-   * alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2 characters *
-   * **additionalData key:** &#x60;carRental.locationCountry&#x60;
+   * alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2 characters *
+   * maxLength: 2 characters * Must contain only letters (A-Z, a-z). * **additionalData key:**
+   * &#x60;carRental.locationCountry&#x60;
    *
    * @param countryCode The country where the car is rented, in [ISO 3166-1
-   *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2
-   *     characters * **additionalData key:** &#x60;carRental.locationCountry&#x60;
+   *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2
+   *     characters * maxLength: 2 characters * Must contain only letters (A-Z, a-z). *
+   *     **additionalData key:** &#x60;carRental.locationCountry&#x60;
    * @return the current {@code PickupInfo} instance, allowing for method chaining
    */
   public PickupInfo countryCode(String countryCode) {
@@ -122,12 +127,14 @@ public class PickupInfo {
 
   /**
    * The country where the car is rented, in [ISO 3166-1
-   * alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2 characters *
-   * **additionalData key:** &#x60;carRental.locationCountry&#x60;
+   * alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2 characters *
+   * maxLength: 2 characters * Must contain only letters (A-Z, a-z). * **additionalData key:**
+   * &#x60;carRental.locationCountry&#x60;
    *
    * @return countryCode The country where the car is rented, in [ISO 3166-1
-   *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2
-   *     characters * **additionalData key:** &#x60;carRental.locationCountry&#x60;
+   *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2
+   *     characters * maxLength: 2 characters * Must contain only letters (A-Z, a-z). *
+   *     **additionalData key:** &#x60;carRental.locationCountry&#x60;
    */
   @JsonProperty(JSON_PROPERTY_COUNTRY_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -137,12 +144,14 @@ public class PickupInfo {
 
   /**
    * The country where the car is rented, in [ISO 3166-1
-   * alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2 characters *
-   * **additionalData key:** &#x60;carRental.locationCountry&#x60;
+   * alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2 characters *
+   * maxLength: 2 characters * Must contain only letters (A-Z, a-z). * **additionalData key:**
+   * &#x60;carRental.locationCountry&#x60;
    *
    * @param countryCode The country where the car is rented, in [ISO 3166-1
-   *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2
-   *     characters * **additionalData key:** &#x60;carRental.locationCountry&#x60;
+   *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2
+   *     characters * maxLength: 2 characters * Must contain only letters (A-Z, a-z). *
+   *     **additionalData key:** &#x60;carRental.locationCountry&#x60;
    */
   @JsonProperty(JSON_PROPERTY_COUNTRY_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -199,13 +208,14 @@ public class PickupInfo {
   }
 
   /**
-   * The state or province where the car is rented. * maxLength: 3 characters * Must not start with
-   * a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;carRental.locationStateProvince&#x60;
+   * The state or province where the car is rented. * maxLength: 3 characters * Must contain only
+   * letters (A-Z, a-z). * Must not start with a space or be all spaces. * Must not be all zeros. *
+   * **additionalData key:** &#x60;carRental.locationStateProvince&#x60;
    *
    * @param stateOrProvince The state or province where the car is rented. * maxLength: 3 characters
-   *     * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData
-   *     key:** &#x60;carRental.locationStateProvince&#x60;
+   *     * Must contain only letters (A-Z, a-z). * Must not start with a space or be all spaces. *
+   *     Must not be all zeros. * **additionalData key:**
+   *     &#x60;carRental.locationStateProvince&#x60;
    * @return the current {@code PickupInfo} instance, allowing for method chaining
    */
   public PickupInfo stateOrProvince(String stateOrProvince) {
@@ -215,13 +225,14 @@ public class PickupInfo {
   }
 
   /**
-   * The state or province where the car is rented. * maxLength: 3 characters * Must not start with
-   * a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;carRental.locationStateProvince&#x60;
+   * The state or province where the car is rented. * maxLength: 3 characters * Must contain only
+   * letters (A-Z, a-z). * Must not start with a space or be all spaces. * Must not be all zeros. *
+   * **additionalData key:** &#x60;carRental.locationStateProvince&#x60;
    *
    * @return stateOrProvince The state or province where the car is rented. * maxLength: 3
-   *     characters * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;carRental.locationStateProvince&#x60;
+   *     characters * Must contain only letters (A-Z, a-z). * Must not start with a space or be all
+   *     spaces. * Must not be all zeros. * **additionalData key:**
+   *     &#x60;carRental.locationStateProvince&#x60;
    */
   @JsonProperty(JSON_PROPERTY_STATE_OR_PROVINCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -230,13 +241,14 @@ public class PickupInfo {
   }
 
   /**
-   * The state or province where the car is rented. * maxLength: 3 characters * Must not start with
-   * a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;carRental.locationStateProvince&#x60;
+   * The state or province where the car is rented. * maxLength: 3 characters * Must contain only
+   * letters (A-Z, a-z). * Must not start with a space or be all spaces. * Must not be all zeros. *
+   * **additionalData key:** &#x60;carRental.locationStateProvince&#x60;
    *
    * @param stateOrProvince The state or province where the car is rented. * maxLength: 3 characters
-   *     * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData
-   *     key:** &#x60;carRental.locationStateProvince&#x60;
+   *     * Must contain only letters (A-Z, a-z). * Must not start with a space or be all spaces. *
+   *     Must not be all zeros. * **additionalData key:**
+   *     &#x60;carRental.locationStateProvince&#x60;
    */
   @JsonProperty(JSON_PROPERTY_STATE_OR_PROVINCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)

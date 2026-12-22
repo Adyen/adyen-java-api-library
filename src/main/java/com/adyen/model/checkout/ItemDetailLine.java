@@ -291,12 +291,13 @@ public class ItemDetailLine {
   /**
    * The product code. Must be a unique product code associated with the item or service. This can
    * be your unique code for the item, or the manufacturer&#39;s product code. * Encoding: ASCII. *
-   * Max length: 12 characters * **additionalData key:**
-   * &#x60;enhancedSchemeData.itemDetailLine[N].productCode&#x60;
+   * Max length: 12 characters * Must not start with a space or be all spaces. * Must not be all
+   * zeros. * **additionalData key:** &#x60;enhancedSchemeData.itemDetailLine[N].productCode&#x60;
    *
    * @param productCode The product code. Must be a unique product code associated with the item or
    *     service. This can be your unique code for the item, or the manufacturer&#39;s product code.
-   *     * Encoding: ASCII. * Max length: 12 characters * **additionalData key:**
+   *     * Encoding: ASCII. * Max length: 12 characters * Must not start with a space or be all
+   *     spaces. * Must not be all zeros. * **additionalData key:**
    *     &#x60;enhancedSchemeData.itemDetailLine[N].productCode&#x60;
    * @return the current {@code ItemDetailLine} instance, allowing for method chaining
    */
@@ -309,12 +310,13 @@ public class ItemDetailLine {
   /**
    * The product code. Must be a unique product code associated with the item or service. This can
    * be your unique code for the item, or the manufacturer&#39;s product code. * Encoding: ASCII. *
-   * Max length: 12 characters * **additionalData key:**
-   * &#x60;enhancedSchemeData.itemDetailLine[N].productCode&#x60;
+   * Max length: 12 characters * Must not start with a space or be all spaces. * Must not be all
+   * zeros. * **additionalData key:** &#x60;enhancedSchemeData.itemDetailLine[N].productCode&#x60;
    *
    * @return productCode The product code. Must be a unique product code associated with the item or
    *     service. This can be your unique code for the item, or the manufacturer&#39;s product code.
-   *     * Encoding: ASCII. * Max length: 12 characters * **additionalData key:**
+   *     * Encoding: ASCII. * Max length: 12 characters * Must not start with a space or be all
+   *     spaces. * Must not be all zeros. * **additionalData key:**
    *     &#x60;enhancedSchemeData.itemDetailLine[N].productCode&#x60;
    */
   @JsonProperty(JSON_PROPERTY_PRODUCT_CODE)
@@ -326,12 +328,13 @@ public class ItemDetailLine {
   /**
    * The product code. Must be a unique product code associated with the item or service. This can
    * be your unique code for the item, or the manufacturer&#39;s product code. * Encoding: ASCII. *
-   * Max length: 12 characters * **additionalData key:**
-   * &#x60;enhancedSchemeData.itemDetailLine[N].productCode&#x60;
+   * Max length: 12 characters * Must not start with a space or be all spaces. * Must not be all
+   * zeros. * **additionalData key:** &#x60;enhancedSchemeData.itemDetailLine[N].productCode&#x60;
    *
    * @param productCode The product code. Must be a unique product code associated with the item or
    *     service. This can be your unique code for the item, or the manufacturer&#39;s product code.
-   *     * Encoding: ASCII. * Max length: 12 characters * **additionalData key:**
+   *     * Encoding: ASCII. * Max length: 12 characters * Must not start with a space or be all
+   *     spaces. * Must not be all zeros. * **additionalData key:**
    *     &#x60;enhancedSchemeData.itemDetailLine[N].productCode&#x60;
    */
   @JsonProperty(JSON_PROPERTY_PRODUCT_CODE)
@@ -454,12 +457,13 @@ public class ItemDetailLine {
   }
 
   /**
-   * The unit of measurement for an item. * Encoding: ASCII * Max length: 3 characters *
-   * **additionalData key:** &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
+   * The unit of measurement for an item. * Encoding: ASCII * Max length: 3 characters * Must not
+   * start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
    *
    * @param unitOfMeasure The unit of measurement for an item. * Encoding: ASCII * Max length: 3
-   *     characters * **additionalData key:**
-   *     &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
+   *     characters * Must not start with a space or be all spaces. * Must not be all zeros. *
+   *     **additionalData key:** &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
    * @return the current {@code ItemDetailLine} instance, allowing for method chaining
    */
   public ItemDetailLine unitOfMeasure(String unitOfMeasure) {
@@ -469,12 +473,13 @@ public class ItemDetailLine {
   }
 
   /**
-   * The unit of measurement for an item. * Encoding: ASCII * Max length: 3 characters *
-   * **additionalData key:** &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
+   * The unit of measurement for an item. * Encoding: ASCII * Max length: 3 characters * Must not
+   * start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
    *
    * @return unitOfMeasure The unit of measurement for an item. * Encoding: ASCII * Max length: 3
-   *     characters * **additionalData key:**
-   *     &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
+   *     characters * Must not start with a space or be all spaces. * Must not be all zeros. *
+   *     **additionalData key:** &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
    */
   @JsonProperty(JSON_PROPERTY_UNIT_OF_MEASURE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -483,12 +488,13 @@ public class ItemDetailLine {
   }
 
   /**
-   * The unit of measurement for an item. * Encoding: ASCII * Max length: 3 characters *
-   * **additionalData key:** &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
+   * The unit of measurement for an item. * Encoding: ASCII * Max length: 3 characters * Must not
+   * start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
+   * &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
    *
    * @param unitOfMeasure The unit of measurement for an item. * Encoding: ASCII * Max length: 3
-   *     characters * **additionalData key:**
-   *     &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
+   *     characters * Must not start with a space or be all spaces. * Must not be all zeros. *
+   *     **additionalData key:** &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
    */
   @JsonProperty(JSON_PROPERTY_UNIT_OF_MEASURE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
