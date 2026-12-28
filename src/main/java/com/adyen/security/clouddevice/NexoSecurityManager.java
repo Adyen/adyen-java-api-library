@@ -81,9 +81,8 @@ public class NexoSecurityManager {
       securityTrailer.setKeyVersion(this.encryptionCredentialDetails.getKeyVersion());
       // SecurityTrailer.nonce and .hmac are byte[] fields serialized by ByteArraySerializer as a
       // plain UTF-8 string (not re-encoded). Storing the Base64-encoded (ASCII) bytes means the
-      // JSON
-      // will contain the Base64 string directly, which is what the API expects. On deserialization,
-      // ByteArrayDeserializer recovers these UTF-8 bytes, and decrypt() Base64-decodes them back
+      // JSON will contain the Base64 string directly, which is what the API expects. On
+      // deserialization, ByteArrayDeserializer recovers these UTF-8 bytes, and decrypt() Base64-decodes them back
       // to raw bytes. Do not change this to raw bytes without updating decrypt() accordingly.
       securityTrailer.setNonce(Base64.encodeBase64(ivNonce));
       securityTrailer.setHmac(Base64.encodeBase64(hmacSignature));
