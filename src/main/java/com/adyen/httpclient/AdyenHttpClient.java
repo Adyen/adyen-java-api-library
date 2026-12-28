@@ -551,8 +551,7 @@ public class AdyenHttpClient implements ClientInterface {
       HttpUriRequest httpUriRequest, String username, String password) {
     // set basic authentication
     String authString = username + ":" + password;
-    byte[] authEncBytes = Base64.encodeBase64(authString.getBytes(StandardCharsets.UTF_8));
-    String authStringEnc = new String(authEncBytes, StandardCharsets.US_ASCII);
+    String authStringEnc = Base64.encodeBase64String(authString.getBytes(StandardCharsets.UTF_8));
 
     httpUriRequest.addHeader("Authorization", "Basic " + authStringEnc);
   }
