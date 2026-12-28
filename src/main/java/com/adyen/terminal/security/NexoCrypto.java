@@ -89,7 +89,7 @@ public class NexoCrypto {
     // Construct the secured message with the encrypted content and security trailer
     SaleToPOISecuredMessage saleToPoiSecuredMessage = new SaleToPOISecuredMessage();
     saleToPoiSecuredMessage.setMessageHeader(messageHeader);
-    saleToPoiSecuredMessage.setNexoBlob(new String(Base64.encodeBase64(encryptedSaleToPoiMessage)));
+    saleToPoiSecuredMessage.setNexoBlob(Base64.encodeBase64String(encryptedSaleToPoiMessage));
     saleToPoiSecuredMessage.setSecurityTrailer(securityTrailer);
 
     return saleToPoiSecuredMessage;
@@ -106,7 +106,7 @@ public class NexoCrypto {
 
     // Decode the encrypted blob
     byte[] encryptedSaleToPoiMessageByteArray =
-        Base64.decodeBase64(saleToPoiSecuredMessage.getNexoBlob().getBytes());
+        Base64.decodeBase64(saleToPoiSecuredMessage.getNexoBlob());
 
     // Retrieve the nonce (IV) from the security trailer
     byte[] ivNonce = saleToPoiSecuredMessage.getSecurityTrailer().getNonce();

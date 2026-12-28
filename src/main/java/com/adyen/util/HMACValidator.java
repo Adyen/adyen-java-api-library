@@ -69,7 +69,7 @@ public class HMACValidator {
       mac.init(signingKey);
 
       byte[] rawHmac = mac.doFinal(data.getBytes(StandardCharsets.UTF_8));
-      return new String(Base64.encodeBase64(rawHmac));
+      return Base64.encodeBase64String(rawHmac);
     } catch (IllegalArgumentException e) {
       throw new IllegalArgumentException("Missing data or key: " + e.getMessage());
     } catch (DecoderException e) {

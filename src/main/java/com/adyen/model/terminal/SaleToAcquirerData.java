@@ -28,6 +28,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Objects;
 import org.apache.commons.codec.binary.Base64;
@@ -327,13 +328,13 @@ public class SaleToAcquirerData {
 
   public String toBase64() {
     String json = PRETTY_PRINT_GSON.toJson(this);
-    byte[] encodedBytes = Base64.encodeBase64(json.getBytes());
-    return new String(encodedBytes);
+    return Base64.encodeBase64String(json.getBytes(StandardCharsets.UTF_8));
   }
 
   public static SaleToAcquirerData fromBase64(String base64) {
     byte[] decoded = Base64.decodeBase64(base64);
-    try (Reader reader = new InputStreamReader(new ByteArrayInputStream(decoded))) {
+    try (Reader reader =
+        new InputStreamReader(new ByteArrayInputStream(decoded), StandardCharsets.UTF_8)) {
       return PRETTY_PRINT_GSON.fromJson(reader, SaleToAcquirerData.class);
     } catch (IOException e) {
       throw new IllegalStateException(e);
