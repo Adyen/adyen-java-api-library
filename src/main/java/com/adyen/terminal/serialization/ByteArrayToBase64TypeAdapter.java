@@ -35,10 +35,10 @@ public class ByteArrayToBase64TypeAdapter
     implements JsonSerializer<byte[]>, JsonDeserializer<byte[]> {
   public byte[] deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context)
       throws JsonParseException {
-    return Base64.decodeBase64(json.getAsString().getBytes());
+    return Base64.decodeBase64(json.getAsString());
   }
 
   public JsonElement serialize(byte[] src, Type typeOfSrc, JsonSerializationContext context) {
-    return new JsonPrimitive(new String(Base64.encodeBase64(src)));
+    return new JsonPrimitive(Base64.encodeBase64String(src));
   }
 }

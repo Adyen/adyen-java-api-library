@@ -84,8 +84,9 @@ public class NexoSecurityManager {
       // contain the Base64 string directly, which is what the API expects. On deserialization,
       // ByteArrayDeserializer recovers these UTF-8 bytes, and decrypt() Base64-decodes them back
       // to raw bytes. Do not change this to raw bytes without updating decrypt() accordingly.
-      securityTrailer.setNonce(Base64.encodeBase64String(ivNonce).getBytes());
-      securityTrailer.setHmac(Base64.encodeBase64String(hmacSignature).getBytes());
+      securityTrailer.setNonce(Base64.encodeBase64String(ivNonce).getBytes(StandardCharsets.UTF_8));
+      securityTrailer.setHmac(
+          Base64.encodeBase64String(hmacSignature).getBytes(StandardCharsets.UTF_8));
 
       // Construct the secured message with the encrypted content and securityTrailer
       SaleToPOISecuredMessage saleToPoiSecuredMessage = new SaleToPOISecuredMessage();
@@ -114,7 +115,7 @@ public class NexoSecurityManager {
 
       // Decode the encrypted blob
       byte[] encryptedSaleToPoiMessageByteArray =
-          Base64.decodeBase64(saleToPoiSecuredMessage.getNexoBlob().getBytes());
+          Base64.decodeBase64(saleToPoiSecuredMessage.getNexoBlob());
 
       // Retrieve the nonce (IV) from the securityTrailer
       byte[] ivNonceB64 = saleToPoiSecuredMessage.getSecurityTrailer().getNonce();

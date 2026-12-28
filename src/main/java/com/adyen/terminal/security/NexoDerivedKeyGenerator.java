@@ -26,6 +26,7 @@ import static com.adyen.model.terminal.security.NexoDerivedKey.NEXO_HMAC_KEY_LEN
 import static com.adyen.model.terminal.security.NexoDerivedKey.NEXO_IV_LENGTH;
 
 import com.adyen.model.terminal.security.NexoDerivedKey;
+import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
 import java.security.spec.InvalidKeySpecException;
 import java.util.Arrays;
@@ -39,7 +40,7 @@ final class NexoDerivedKeyGenerator {
   /** Given a passphrase, compute 80 byte key of key material according to crypto.md */
   static NexoDerivedKey deriveKeyMaterial(String passphrase)
       throws NoSuchAlgorithmException, InvalidKeySpecException {
-    byte[] salt = "AdyenNexoV1Salt".getBytes();
+    byte[] salt = "AdyenNexoV1Salt".getBytes(StandardCharsets.UTF_8);
     int iterations = 4000;
 
     PBEKeySpec spec =
