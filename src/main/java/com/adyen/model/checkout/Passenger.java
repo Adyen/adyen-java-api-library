@@ -113,11 +113,14 @@ public class Passenger {
 
   /**
    * The passenger&#39;s first name. &gt; This field is required if the airline data includes
-   * passenger details or leg details. * Encoding: ASCII * **additionalData key:**
-   * &#x60;airline.passenger[N].first_name&#x60;
+   * passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character * maxLength: 49
+   * characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’ . _ * / \\ , :
+   * &amp; -&#x60; * **additionalData key:** &#x60;airline.passenger[N].first_name&#x60;
    *
    * @param firstName The passenger&#39;s first name. &gt; This field is required if the airline
-   *     data includes passenger details or leg details. * Encoding: ASCII * **additionalData key:**
+   *     data includes passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character
+   *     * maxLength: 49 characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’
+   *     . _ * / \\ , : &amp; -&#x60; * **additionalData key:**
    *     &#x60;airline.passenger[N].first_name&#x60;
    * @return the current {@code Passenger} instance, allowing for method chaining
    */
@@ -129,11 +132,14 @@ public class Passenger {
 
   /**
    * The passenger&#39;s first name. &gt; This field is required if the airline data includes
-   * passenger details or leg details. * Encoding: ASCII * **additionalData key:**
-   * &#x60;airline.passenger[N].first_name&#x60;
+   * passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character * maxLength: 49
+   * characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’ . _ * / \\ , :
+   * &amp; -&#x60; * **additionalData key:** &#x60;airline.passenger[N].first_name&#x60;
    *
    * @return firstName The passenger&#39;s first name. &gt; This field is required if the airline
-   *     data includes passenger details or leg details. * Encoding: ASCII * **additionalData key:**
+   *     data includes passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character
+   *     * maxLength: 49 characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’
+   *     . _ * / \\ , : &amp; -&#x60; * **additionalData key:**
    *     &#x60;airline.passenger[N].first_name&#x60;
    */
   @JsonProperty(JSON_PROPERTY_FIRST_NAME)
@@ -144,11 +150,14 @@ public class Passenger {
 
   /**
    * The passenger&#39;s first name. &gt; This field is required if the airline data includes
-   * passenger details or leg details. * Encoding: ASCII * **additionalData key:**
-   * &#x60;airline.passenger[N].first_name&#x60;
+   * passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character * maxLength: 49
+   * characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’ . _ * / \\ , :
+   * &amp; -&#x60; * **additionalData key:** &#x60;airline.passenger[N].first_name&#x60;
    *
    * @param firstName The passenger&#39;s first name. &gt; This field is required if the airline
-   *     data includes passenger details or leg details. * Encoding: ASCII * **additionalData key:**
+   *     data includes passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character
+   *     * maxLength: 49 characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’
+   *     . _ * / \\ , : &amp; -&#x60; * **additionalData key:**
    *     &#x60;airline.passenger[N].first_name&#x60;
    */
   @JsonProperty(JSON_PROPERTY_FIRST_NAME)
@@ -160,11 +169,14 @@ public class Passenger {
 
   /**
    * The passenger&#39;s last name. &gt; This field is required if the airline data includes
-   * passenger details or leg details. * Encoding: ASCII * **additionalData key:**
-   * &#x60;airline.passenger[N].last_name&#x60;
+   * passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character * maxLength: 49
+   * characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’ . _ * / \\ , :
+   * &amp; -&#x60; * **additionalData key:** &#x60;airline.passenger[N].last_name&#x60;
    *
    * @param lastName The passenger&#39;s last name. &gt; This field is required if the airline data
-   *     includes passenger details or leg details. * Encoding: ASCII * **additionalData key:**
+   *     includes passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character *
+   *     maxLength: 49 characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’ .
+   *     _ * / \\ , : &amp; -&#x60; * **additionalData key:**
    *     &#x60;airline.passenger[N].last_name&#x60;
    * @return the current {@code Passenger} instance, allowing for method chaining
    */
@@ -176,11 +188,14 @@ public class Passenger {
 
   /**
    * The passenger&#39;s last name. &gt; This field is required if the airline data includes
-   * passenger details or leg details. * Encoding: ASCII * **additionalData key:**
-   * &#x60;airline.passenger[N].last_name&#x60;
+   * passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character * maxLength: 49
+   * characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’ . _ * / \\ , :
+   * &amp; -&#x60; * **additionalData key:** &#x60;airline.passenger[N].last_name&#x60;
    *
    * @return lastName The passenger&#39;s last name. &gt; This field is required if the airline data
-   *     includes passenger details or leg details. * Encoding: ASCII * **additionalData key:**
+   *     includes passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character *
+   *     maxLength: 49 characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’ .
+   *     _ * / \\ , : &amp; -&#x60; * **additionalData key:**
    *     &#x60;airline.passenger[N].last_name&#x60;
    */
   @JsonProperty(JSON_PROPERTY_LAST_NAME)
@@ -191,11 +206,14 @@ public class Passenger {
 
   /**
    * The passenger&#39;s last name. &gt; This field is required if the airline data includes
-   * passenger details or leg details. * Encoding: ASCII * **additionalData key:**
-   * &#x60;airline.passenger[N].last_name&#x60;
+   * passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character * maxLength: 49
+   * characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’ . _ * / \\ , :
+   * &amp; -&#x60; * **additionalData key:** &#x60;airline.passenger[N].last_name&#x60;
    *
    * @param lastName The passenger&#39;s last name. &gt; This field is required if the airline data
-   *     includes passenger details or leg details. * Encoding: ASCII * **additionalData key:**
+   *     includes passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character *
+   *     maxLength: 49 characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’ .
+   *     _ * / \\ , : &amp; -&#x60; * **additionalData key:**
    *     &#x60;airline.passenger[N].last_name&#x60;
    */
   @JsonProperty(JSON_PROPERTY_LAST_NAME)
@@ -259,12 +277,13 @@ public class Passenger {
   }
 
   /**
-   * The IATA passenger type code (PTC). * Encoding: ASCII * minLength: 3 characters * maxLength: 6
-   * characters * **additionalData key:** &#x60;airline.passenger[N].traveller_type&#x60;
+   * The IATA passenger type code (PTC). * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) *
+   * minLength: 3 characters * maxLength: 6 characters * **additionalData key:**
+   * &#x60;airline.passenger[N].traveller_type&#x60;
    *
-   * @param travellerType The IATA passenger type code (PTC). * Encoding: ASCII * minLength: 3
-   *     characters * maxLength: 6 characters * **additionalData key:**
-   *     &#x60;airline.passenger[N].traveller_type&#x60;
+   * @param travellerType The IATA passenger type code (PTC). * Encoding: ASCII * Format:
+   *     Alphanumeric (A-Z, a-z, 0-9) * minLength: 3 characters * maxLength: 6 characters *
+   *     **additionalData key:** &#x60;airline.passenger[N].traveller_type&#x60;
    * @return the current {@code Passenger} instance, allowing for method chaining
    */
   public Passenger travellerType(String travellerType) {
@@ -274,12 +293,13 @@ public class Passenger {
   }
 
   /**
-   * The IATA passenger type code (PTC). * Encoding: ASCII * minLength: 3 characters * maxLength: 6
-   * characters * **additionalData key:** &#x60;airline.passenger[N].traveller_type&#x60;
+   * The IATA passenger type code (PTC). * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) *
+   * minLength: 3 characters * maxLength: 6 characters * **additionalData key:**
+   * &#x60;airline.passenger[N].traveller_type&#x60;
    *
-   * @return travellerType The IATA passenger type code (PTC). * Encoding: ASCII * minLength: 3
-   *     characters * maxLength: 6 characters * **additionalData key:**
-   *     &#x60;airline.passenger[N].traveller_type&#x60;
+   * @return travellerType The IATA passenger type code (PTC). * Encoding: ASCII * Format:
+   *     Alphanumeric (A-Z, a-z, 0-9) * minLength: 3 characters * maxLength: 6 characters *
+   *     **additionalData key:** &#x60;airline.passenger[N].traveller_type&#x60;
    */
   @JsonProperty(JSON_PROPERTY_TRAVELLER_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -288,12 +308,13 @@ public class Passenger {
   }
 
   /**
-   * The IATA passenger type code (PTC). * Encoding: ASCII * minLength: 3 characters * maxLength: 6
-   * characters * **additionalData key:** &#x60;airline.passenger[N].traveller_type&#x60;
+   * The IATA passenger type code (PTC). * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) *
+   * minLength: 3 characters * maxLength: 6 characters * **additionalData key:**
+   * &#x60;airline.passenger[N].traveller_type&#x60;
    *
-   * @param travellerType The IATA passenger type code (PTC). * Encoding: ASCII * minLength: 3
-   *     characters * maxLength: 6 characters * **additionalData key:**
-   *     &#x60;airline.passenger[N].traveller_type&#x60;
+   * @param travellerType The IATA passenger type code (PTC). * Encoding: ASCII * Format:
+   *     Alphanumeric (A-Z, a-z, 0-9) * minLength: 3 characters * maxLength: 6 characters *
+   *     **additionalData key:** &#x60;airline.passenger[N].traveller_type&#x60;
    */
   @JsonProperty(JSON_PROPERTY_TRAVELLER_TYPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)

@@ -42,7 +42,7 @@ public class VerifyShopperTaxIdentificationResponse {
   private boolean isSetReasonCode = false;
 
   public static final String JSON_PROPERTY_RESULT = "result";
-  private Result result;
+  private TaxVerificationResult result;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetResult = false;
@@ -76,9 +76,9 @@ public class VerifyShopperTaxIdentificationResponse {
   public VerifyShopperTaxIdentificationResponse() {}
 
   /**
-   * The human-readable reason for the unsuccessful result.
+   * The human-readable reason for an **invalid** verification result.
    *
-   * @param reason The human-readable reason for the unsuccessful result.
+   * @param reason The human-readable reason for an **invalid** verification result.
    * @return the current {@code VerifyShopperTaxIdentificationResponse} instance, allowing for
    *     method chaining
    */
@@ -89,9 +89,9 @@ public class VerifyShopperTaxIdentificationResponse {
   }
 
   /**
-   * The human-readable reason for the unsuccessful result.
+   * The human-readable reason for an **invalid** verification result.
    *
-   * @return reason The human-readable reason for the unsuccessful result.
+   * @return reason The human-readable reason for an **invalid** verification result.
    */
   @JsonProperty(JSON_PROPERTY_REASON)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -100,9 +100,9 @@ public class VerifyShopperTaxIdentificationResponse {
   }
 
   /**
-   * The human-readable reason for the unsuccessful result.
+   * The human-readable reason for an **invalid** verification result.
    *
-   * @param reason The human-readable reason for the unsuccessful result.
+   * @param reason The human-readable reason for an **invalid** verification result.
    */
   @JsonProperty(JSON_PROPERTY_REASON)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -112,9 +112,24 @@ public class VerifyShopperTaxIdentificationResponse {
   }
 
   /**
-   * The reason code for the unsuccessful result, when available.
+   * The code for an **invalid** verification result. Current codes include: *
+   * **invalidTaxIdentificationNumberFormat**: the tax identification number format is invalid. *
+   * **corporateTaxIdentificationNotAllowed**: a corporate tax identification number is not accepted
+   * for this merchant account. * **invalidTaxIdentificationNumber**: the tax identification number
+   * could not be verified as valid. * **verificationUnavailable**: the verification service did not
+   * return a response. * **missingVerifiedDetails**: verification did not return the required
+   * verified name or date of birth. Additional codes can be introduced. Handle unrecognized codes
+   * using the &#x60;result&#x60; and &#x60;reason&#x60; fields.
    *
-   * @param reasonCode The reason code for the unsuccessful result, when available.
+   * @param reasonCode The code for an **invalid** verification result. Current codes include: *
+   *     **invalidTaxIdentificationNumberFormat**: the tax identification number format is invalid.
+   *     * **corporateTaxIdentificationNotAllowed**: a corporate tax identification number is not
+   *     accepted for this merchant account. * **invalidTaxIdentificationNumber**: the tax
+   *     identification number could not be verified as valid. * **verificationUnavailable**: the
+   *     verification service did not return a response. * **missingVerifiedDetails**: verification
+   *     did not return the required verified name or date of birth. Additional codes can be
+   *     introduced. Handle unrecognized codes using the &#x60;result&#x60; and &#x60;reason&#x60;
+   *     fields.
    * @return the current {@code VerifyShopperTaxIdentificationResponse} instance, allowing for
    *     method chaining
    */
@@ -125,9 +140,24 @@ public class VerifyShopperTaxIdentificationResponse {
   }
 
   /**
-   * The reason code for the unsuccessful result, when available.
+   * The code for an **invalid** verification result. Current codes include: *
+   * **invalidTaxIdentificationNumberFormat**: the tax identification number format is invalid. *
+   * **corporateTaxIdentificationNotAllowed**: a corporate tax identification number is not accepted
+   * for this merchant account. * **invalidTaxIdentificationNumber**: the tax identification number
+   * could not be verified as valid. * **verificationUnavailable**: the verification service did not
+   * return a response. * **missingVerifiedDetails**: verification did not return the required
+   * verified name or date of birth. Additional codes can be introduced. Handle unrecognized codes
+   * using the &#x60;result&#x60; and &#x60;reason&#x60; fields.
    *
-   * @return reasonCode The reason code for the unsuccessful result, when available.
+   * @return reasonCode The code for an **invalid** verification result. Current codes include: *
+   *     **invalidTaxIdentificationNumberFormat**: the tax identification number format is invalid.
+   *     * **corporateTaxIdentificationNotAllowed**: a corporate tax identification number is not
+   *     accepted for this merchant account. * **invalidTaxIdentificationNumber**: the tax
+   *     identification number could not be verified as valid. * **verificationUnavailable**: the
+   *     verification service did not return a response. * **missingVerifiedDetails**: verification
+   *     did not return the required verified name or date of birth. Additional codes can be
+   *     introduced. Handle unrecognized codes using the &#x60;result&#x60; and &#x60;reason&#x60;
+   *     fields.
    */
   @JsonProperty(JSON_PROPERTY_REASON_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -136,9 +166,24 @@ public class VerifyShopperTaxIdentificationResponse {
   }
 
   /**
-   * The reason code for the unsuccessful result, when available.
+   * The code for an **invalid** verification result. Current codes include: *
+   * **invalidTaxIdentificationNumberFormat**: the tax identification number format is invalid. *
+   * **corporateTaxIdentificationNotAllowed**: a corporate tax identification number is not accepted
+   * for this merchant account. * **invalidTaxIdentificationNumber**: the tax identification number
+   * could not be verified as valid. * **verificationUnavailable**: the verification service did not
+   * return a response. * **missingVerifiedDetails**: verification did not return the required
+   * verified name or date of birth. Additional codes can be introduced. Handle unrecognized codes
+   * using the &#x60;result&#x60; and &#x60;reason&#x60; fields.
    *
-   * @param reasonCode The reason code for the unsuccessful result, when available.
+   * @param reasonCode The code for an **invalid** verification result. Current codes include: *
+   *     **invalidTaxIdentificationNumberFormat**: the tax identification number format is invalid.
+   *     * **corporateTaxIdentificationNotAllowed**: a corporate tax identification number is not
+   *     accepted for this merchant account. * **invalidTaxIdentificationNumber**: the tax
+   *     identification number could not be verified as valid. * **verificationUnavailable**: the
+   *     verification service did not return a response. * **missingVerifiedDetails**: verification
+   *     did not return the required verified name or date of birth. Additional codes can be
+   *     introduced. Handle unrecognized codes using the &#x60;result&#x60; and &#x60;reason&#x60;
+   *     fields.
    */
   @JsonProperty(JSON_PROPERTY_REASON_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -154,7 +199,7 @@ public class VerifyShopperTaxIdentificationResponse {
    * @return the current {@code VerifyShopperTaxIdentificationResponse} instance, allowing for
    *     method chaining
    */
-  public VerifyShopperTaxIdentificationResponse result(Result result) {
+  public VerifyShopperTaxIdentificationResponse result(TaxVerificationResult result) {
     this.result = result;
     isSetResult = true; // mark as set
     return this;
@@ -167,7 +212,7 @@ public class VerifyShopperTaxIdentificationResponse {
    */
   @JsonProperty(JSON_PROPERTY_RESULT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Result getResult() {
+  public TaxVerificationResult getResult() {
     return result;
   }
 
@@ -178,15 +223,16 @@ public class VerifyShopperTaxIdentificationResponse {
    */
   @JsonProperty(JSON_PROPERTY_RESULT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setResult(Result result) {
+  public void setResult(TaxVerificationResult result) {
     this.result = result;
     isSetResult = true; // mark as set
   }
 
   /**
-   * The unique reference for the verification attempt.
+   * The unique reference for the verification. Returned only when &#x60;result&#x60; is **valid**.
    *
-   * @param taxVerificationReference The unique reference for the verification attempt.
+   * @param taxVerificationReference The unique reference for the verification. Returned only when
+   *     &#x60;result&#x60; is **valid**.
    * @return the current {@code VerifyShopperTaxIdentificationResponse} instance, allowing for
    *     method chaining
    */
@@ -198,9 +244,10 @@ public class VerifyShopperTaxIdentificationResponse {
   }
 
   /**
-   * The unique reference for the verification attempt.
+   * The unique reference for the verification. Returned only when &#x60;result&#x60; is **valid**.
    *
-   * @return taxVerificationReference The unique reference for the verification attempt.
+   * @return taxVerificationReference The unique reference for the verification. Returned only when
+   *     &#x60;result&#x60; is **valid**.
    */
   @JsonProperty(JSON_PROPERTY_TAX_VERIFICATION_REFERENCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -209,9 +256,10 @@ public class VerifyShopperTaxIdentificationResponse {
   }
 
   /**
-   * The unique reference for the verification attempt.
+   * The unique reference for the verification. Returned only when &#x60;result&#x60; is **valid**.
    *
-   * @param taxVerificationReference The unique reference for the verification attempt.
+   * @param taxVerificationReference The unique reference for the verification. Returned only when
+   *     &#x60;result&#x60; is **valid**.
    */
   @JsonProperty(JSON_PROPERTY_TAX_VERIFICATION_REFERENCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -259,11 +307,21 @@ public class VerifyShopperTaxIdentificationResponse {
   }
 
   /**
-   * The opaque, encrypted, and signed token representing the successful verification. Required in
-   * /payments.
+   * The encrypted and signed token representing a successful verification. Returned only when
+   * &#x60;result&#x60; is **valid**. Submit this value as
+   * &#x60;shopperTaxIdentification.verifiedShopperTaxIdentificationToken&#x60; in
+   * &#x60;/payments&#x60; with the same &#x60;shopperReference&#x60; used for verification. The
+   * token expires 21600 seconds (six hours) after issuance by default. &#x60;/payments&#x60;
+   * rejects expired tokens. Call &#x60;/verifyShopperTaxIdentification&#x60; again to obtain a new
+   * token.
    *
-   * @param verifiedShopperTaxIdentificationToken The opaque, encrypted, and signed token
-   *     representing the successful verification. Required in /payments.
+   * @param verifiedShopperTaxIdentificationToken The encrypted and signed token representing a
+   *     successful verification. Returned only when &#x60;result&#x60; is **valid**. Submit this
+   *     value as &#x60;shopperTaxIdentification.verifiedShopperTaxIdentificationToken&#x60; in
+   *     &#x60;/payments&#x60; with the same &#x60;shopperReference&#x60; used for verification. The
+   *     token expires 21600 seconds (six hours) after issuance by default. &#x60;/payments&#x60;
+   *     rejects expired tokens. Call &#x60;/verifyShopperTaxIdentification&#x60; again to obtain a
+   *     new token.
    * @return the current {@code VerifyShopperTaxIdentificationResponse} instance, allowing for
    *     method chaining
    */
@@ -275,11 +333,21 @@ public class VerifyShopperTaxIdentificationResponse {
   }
 
   /**
-   * The opaque, encrypted, and signed token representing the successful verification. Required in
-   * /payments.
+   * The encrypted and signed token representing a successful verification. Returned only when
+   * &#x60;result&#x60; is **valid**. Submit this value as
+   * &#x60;shopperTaxIdentification.verifiedShopperTaxIdentificationToken&#x60; in
+   * &#x60;/payments&#x60; with the same &#x60;shopperReference&#x60; used for verification. The
+   * token expires 21600 seconds (six hours) after issuance by default. &#x60;/payments&#x60;
+   * rejects expired tokens. Call &#x60;/verifyShopperTaxIdentification&#x60; again to obtain a new
+   * token.
    *
-   * @return verifiedShopperTaxIdentificationToken The opaque, encrypted, and signed token
-   *     representing the successful verification. Required in /payments.
+   * @return verifiedShopperTaxIdentificationToken The encrypted and signed token representing a
+   *     successful verification. Returned only when &#x60;result&#x60; is **valid**. Submit this
+   *     value as &#x60;shopperTaxIdentification.verifiedShopperTaxIdentificationToken&#x60; in
+   *     &#x60;/payments&#x60; with the same &#x60;shopperReference&#x60; used for verification. The
+   *     token expires 21600 seconds (six hours) after issuance by default. &#x60;/payments&#x60;
+   *     rejects expired tokens. Call &#x60;/verifyShopperTaxIdentification&#x60; again to obtain a
+   *     new token.
    */
   @JsonProperty(JSON_PROPERTY_VERIFIED_SHOPPER_TAX_IDENTIFICATION_TOKEN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -288,11 +356,21 @@ public class VerifyShopperTaxIdentificationResponse {
   }
 
   /**
-   * The opaque, encrypted, and signed token representing the successful verification. Required in
-   * /payments.
+   * The encrypted and signed token representing a successful verification. Returned only when
+   * &#x60;result&#x60; is **valid**. Submit this value as
+   * &#x60;shopperTaxIdentification.verifiedShopperTaxIdentificationToken&#x60; in
+   * &#x60;/payments&#x60; with the same &#x60;shopperReference&#x60; used for verification. The
+   * token expires 21600 seconds (six hours) after issuance by default. &#x60;/payments&#x60;
+   * rejects expired tokens. Call &#x60;/verifyShopperTaxIdentification&#x60; again to obtain a new
+   * token.
    *
-   * @param verifiedShopperTaxIdentificationToken The opaque, encrypted, and signed token
-   *     representing the successful verification. Required in /payments.
+   * @param verifiedShopperTaxIdentificationToken The encrypted and signed token representing a
+   *     successful verification. Returned only when &#x60;result&#x60; is **valid**. Submit this
+   *     value as &#x60;shopperTaxIdentification.verifiedShopperTaxIdentificationToken&#x60; in
+   *     &#x60;/payments&#x60; with the same &#x60;shopperReference&#x60; used for verification. The
+   *     token expires 21600 seconds (six hours) after issuance by default. &#x60;/payments&#x60;
+   *     rejects expired tokens. Call &#x60;/verifyShopperTaxIdentification&#x60; again to obtain a
+   *     new token.
    */
   @JsonProperty(JSON_PROPERTY_VERIFIED_SHOPPER_TAX_IDENTIFICATION_TOKEN)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)

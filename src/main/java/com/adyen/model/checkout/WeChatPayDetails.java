@@ -26,7 +26,9 @@ import java.util.logging.Logger;
 /** WeChatPayDetails */
 @JsonPropertyOrder({
   WeChatPayDetails.JSON_PROPERTY_CHECKOUT_ATTEMPT_ID,
+  WeChatPayDetails.JSON_PROPERTY_RECURRING_DETAIL_REFERENCE,
   WeChatPayDetails.JSON_PROPERTY_SDK_DATA,
+  WeChatPayDetails.JSON_PROPERTY_STORED_PAYMENT_METHOD_ID,
   WeChatPayDetails.JSON_PROPERTY_TYPE
 })
 public class WeChatPayDetails {
@@ -36,11 +38,24 @@ public class WeChatPayDetails {
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetCheckoutAttemptId = false;
 
+  public static final String JSON_PROPERTY_RECURRING_DETAIL_REFERENCE = "recurringDetailReference";
+  /* deprecated since Adyen Checkout API v49: Use `storedPaymentMethodId` instead. */
+  @Deprecated private String recurringDetailReference;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetRecurringDetailReference = false;
+
   public static final String JSON_PROPERTY_SDK_DATA = "sdkData";
   private String sdkData;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetSdkData = false;
+
+  public static final String JSON_PROPERTY_STORED_PAYMENT_METHOD_ID = "storedPaymentMethodId";
+  private String storedPaymentMethodId;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetStoredPaymentMethodId = false;
 
   /** **wechatpay** */
   public enum TypeEnum {
@@ -133,6 +148,53 @@ public class WeChatPayDetails {
   }
 
   /**
+   * This is the &#x60;recurringDetailReference&#x60; returned in the response when you created the
+   * token.
+   *
+   * @param recurringDetailReference This is the &#x60;recurringDetailReference&#x60; returned in
+   *     the response when you created the token.
+   * @return the current {@code WeChatPayDetails} instance, allowing for method chaining
+   * @deprecated since Adyen Checkout API v49 Use `storedPaymentMethodId` instead.
+   */
+  @Deprecated
+  public WeChatPayDetails recurringDetailReference(String recurringDetailReference) {
+    this.recurringDetailReference = recurringDetailReference;
+    isSetRecurringDetailReference = true; // mark as set
+    return this;
+  }
+
+  /**
+   * This is the &#x60;recurringDetailReference&#x60; returned in the response when you created the
+   * token.
+   *
+   * @return recurringDetailReference This is the &#x60;recurringDetailReference&#x60; returned in
+   *     the response when you created the token.
+   * @deprecated since Adyen Checkout API v49 Use `storedPaymentMethodId` instead.
+   */
+  @Deprecated
+  @JsonProperty(JSON_PROPERTY_RECURRING_DETAIL_REFERENCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getRecurringDetailReference() {
+    return recurringDetailReference;
+  }
+
+  /**
+   * This is the &#x60;recurringDetailReference&#x60; returned in the response when you created the
+   * token.
+   *
+   * @param recurringDetailReference This is the &#x60;recurringDetailReference&#x60; returned in
+   *     the response when you created the token.
+   * @deprecated since Adyen Checkout API v49 Use `storedPaymentMethodId` instead.
+   */
+  @Deprecated
+  @JsonProperty(JSON_PROPERTY_RECURRING_DETAIL_REFERENCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setRecurringDetailReference(String recurringDetailReference) {
+    this.recurringDetailReference = recurringDetailReference;
+    isSetRecurringDetailReference = true; // mark as set
+  }
+
+  /**
    * Base64-encoded JSON object containing SDK related parameters required by the SDK
    *
    * @param sdkData Base64-encoded JSON object containing SDK related parameters required by the SDK
@@ -166,6 +228,47 @@ public class WeChatPayDetails {
   public void setSdkData(String sdkData) {
     this.sdkData = sdkData;
     isSetSdkData = true; // mark as set
+  }
+
+  /**
+   * This is the &#x60;recurringDetailReference&#x60; returned in the response when you created the
+   * token.
+   *
+   * @param storedPaymentMethodId This is the &#x60;recurringDetailReference&#x60; returned in the
+   *     response when you created the token.
+   * @return the current {@code WeChatPayDetails} instance, allowing for method chaining
+   */
+  public WeChatPayDetails storedPaymentMethodId(String storedPaymentMethodId) {
+    this.storedPaymentMethodId = storedPaymentMethodId;
+    isSetStoredPaymentMethodId = true; // mark as set
+    return this;
+  }
+
+  /**
+   * This is the &#x60;recurringDetailReference&#x60; returned in the response when you created the
+   * token.
+   *
+   * @return storedPaymentMethodId This is the &#x60;recurringDetailReference&#x60; returned in the
+   *     response when you created the token.
+   */
+  @JsonProperty(JSON_PROPERTY_STORED_PAYMENT_METHOD_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getStoredPaymentMethodId() {
+    return storedPaymentMethodId;
+  }
+
+  /**
+   * This is the &#x60;recurringDetailReference&#x60; returned in the response when you created the
+   * token.
+   *
+   * @param storedPaymentMethodId This is the &#x60;recurringDetailReference&#x60; returned in the
+   *     response when you created the token.
+   */
+  @JsonProperty(JSON_PROPERTY_STORED_PAYMENT_METHOD_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setStoredPaymentMethodId(String storedPaymentMethodId) {
+    this.storedPaymentMethodId = storedPaymentMethodId;
+    isSetStoredPaymentMethodId = true; // mark as set
   }
 
   /**
@@ -235,8 +338,14 @@ public class WeChatPayDetails {
     WeChatPayDetails weChatPayDetails = (WeChatPayDetails) o;
     return Objects.equals(this.checkoutAttemptId, weChatPayDetails.checkoutAttemptId)
         && Objects.equals(this.isSetCheckoutAttemptId, weChatPayDetails.isSetCheckoutAttemptId)
+        && Objects.equals(this.recurringDetailReference, weChatPayDetails.recurringDetailReference)
+        && Objects.equals(
+            this.isSetRecurringDetailReference, weChatPayDetails.isSetRecurringDetailReference)
         && Objects.equals(this.sdkData, weChatPayDetails.sdkData)
         && Objects.equals(this.isSetSdkData, weChatPayDetails.isSetSdkData)
+        && Objects.equals(this.storedPaymentMethodId, weChatPayDetails.storedPaymentMethodId)
+        && Objects.equals(
+            this.isSetStoredPaymentMethodId, weChatPayDetails.isSetStoredPaymentMethodId)
         && Objects.equals(this.type, weChatPayDetails.type)
         && Objects.equals(this.isSetType, weChatPayDetails.isSetType);
   }
@@ -244,7 +353,16 @@ public class WeChatPayDetails {
   @Override
   public int hashCode() {
     return Objects.hash(
-        checkoutAttemptId, isSetCheckoutAttemptId, sdkData, isSetSdkData, type, isSetType);
+        checkoutAttemptId,
+        isSetCheckoutAttemptId,
+        recurringDetailReference,
+        isSetRecurringDetailReference,
+        sdkData,
+        isSetSdkData,
+        storedPaymentMethodId,
+        isSetStoredPaymentMethodId,
+        type,
+        isSetType);
   }
 
   @Override
@@ -252,7 +370,13 @@ public class WeChatPayDetails {
     StringBuilder sb = new StringBuilder();
     sb.append("class WeChatPayDetails {\n");
     sb.append("    checkoutAttemptId: ").append(toIndentedString(checkoutAttemptId)).append("\n");
+    sb.append("    recurringDetailReference: ")
+        .append(toIndentedString(recurringDetailReference))
+        .append("\n");
     sb.append("    sdkData: ").append(toIndentedString(sdkData)).append("\n");
+    sb.append("    storedPaymentMethodId: ")
+        .append(toIndentedString(storedPaymentMethodId))
+        .append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -281,8 +405,14 @@ public class WeChatPayDetails {
     if (isSetCheckoutAttemptId) {
       addIfNull(nulls, JSON_PROPERTY_CHECKOUT_ATTEMPT_ID, this.checkoutAttemptId);
     }
+    if (isSetRecurringDetailReference) {
+      addIfNull(nulls, JSON_PROPERTY_RECURRING_DETAIL_REFERENCE, this.recurringDetailReference);
+    }
     if (isSetSdkData) {
       addIfNull(nulls, JSON_PROPERTY_SDK_DATA, this.sdkData);
+    }
+    if (isSetStoredPaymentMethodId) {
+      addIfNull(nulls, JSON_PROPERTY_STORED_PAYMENT_METHOD_ID, this.storedPaymentMethodId);
     }
     if (isSetType) {
       addIfNull(nulls, JSON_PROPERTY_TYPE, this.type);

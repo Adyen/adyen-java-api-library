@@ -116,12 +116,14 @@ public class ReturnInfo {
 
   /**
    * The country where the car must be returned, in [ISO 3166-1
-   * alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2 characters *
-   * **additionalData key:** &#x60;carRental.returnCountry&#x60;
+   * alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2 characters *
+   * maxLength: 2 characters * Must contain only letters (A-Z, a-z). * **additionalData key:**
+   * &#x60;carRental.returnCountry&#x60;
    *
    * @param countryCode The country where the car must be returned, in [ISO 3166-1
-   *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2
-   *     characters * **additionalData key:** &#x60;carRental.returnCountry&#x60;
+   *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2
+   *     characters * maxLength: 2 characters * Must contain only letters (A-Z, a-z). *
+   *     **additionalData key:** &#x60;carRental.returnCountry&#x60;
    * @return the current {@code ReturnInfo} instance, allowing for method chaining
    */
   public ReturnInfo countryCode(String countryCode) {
@@ -132,12 +134,14 @@ public class ReturnInfo {
 
   /**
    * The country where the car must be returned, in [ISO 3166-1
-   * alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2 characters *
-   * **additionalData key:** &#x60;carRental.returnCountry&#x60;
+   * alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2 characters *
+   * maxLength: 2 characters * Must contain only letters (A-Z, a-z). * **additionalData key:**
+   * &#x60;carRental.returnCountry&#x60;
    *
    * @return countryCode The country where the car must be returned, in [ISO 3166-1
-   *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2
-   *     characters * **additionalData key:** &#x60;carRental.returnCountry&#x60;
+   *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2
+   *     characters * maxLength: 2 characters * Must contain only letters (A-Z, a-z). *
+   *     **additionalData key:** &#x60;carRental.returnCountry&#x60;
    */
   @JsonProperty(JSON_PROPERTY_COUNTRY_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -147,12 +151,14 @@ public class ReturnInfo {
 
   /**
    * The country where the car must be returned, in [ISO 3166-1
-   * alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2 characters *
-   * **additionalData key:** &#x60;carRental.returnCountry&#x60;
+   * alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2 characters *
+   * maxLength: 2 characters * Must contain only letters (A-Z, a-z). * **additionalData key:**
+   * &#x60;carRental.returnCountry&#x60;
    *
    * @param countryCode The country where the car must be returned, in [ISO 3166-1
-   *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2
-   *     characters * **additionalData key:** &#x60;carRental.returnCountry&#x60;
+   *     alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2
+   *     characters * maxLength: 2 characters * Must contain only letters (A-Z, a-z). *
+   *     **additionalData key:** &#x60;carRental.returnCountry&#x60;
    */
   @JsonProperty(JSON_PROPERTY_COUNTRY_CODE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -257,12 +263,13 @@ public class ReturnInfo {
 
   /**
    * The state or province where the car must be returned. * Format: ASCII * maxLength: 3 characters
-   * * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData
-   * key:** &#x60;carRental.returnStateProvince&#x60;
+   * * Must contain only letters (A-Z, a-z). * Must not start with a space or be all spaces. * Must
+   * not be all zeros. * **additionalData key:** &#x60;carRental.returnStateProvince&#x60;
    *
    * @param stateOrProvince The state or province where the car must be returned. * Format: ASCII *
-   *     maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all
-   *     zeros. * **additionalData key:** &#x60;carRental.returnStateProvince&#x60;
+   *     maxLength: 3 characters * Must contain only letters (A-Z, a-z). * Must not start with a
+   *     space or be all spaces. * Must not be all zeros. * **additionalData key:**
+   *     &#x60;carRental.returnStateProvince&#x60;
    * @return the current {@code ReturnInfo} instance, allowing for method chaining
    */
   public ReturnInfo stateOrProvince(String stateOrProvince) {
@@ -273,12 +280,13 @@ public class ReturnInfo {
 
   /**
    * The state or province where the car must be returned. * Format: ASCII * maxLength: 3 characters
-   * * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData
-   * key:** &#x60;carRental.returnStateProvince&#x60;
+   * * Must contain only letters (A-Z, a-z). * Must not start with a space or be all spaces. * Must
+   * not be all zeros. * **additionalData key:** &#x60;carRental.returnStateProvince&#x60;
    *
    * @return stateOrProvince The state or province where the car must be returned. * Format: ASCII *
-   *     maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all
-   *     zeros. * **additionalData key:** &#x60;carRental.returnStateProvince&#x60;
+   *     maxLength: 3 characters * Must contain only letters (A-Z, a-z). * Must not start with a
+   *     space or be all spaces. * Must not be all zeros. * **additionalData key:**
+   *     &#x60;carRental.returnStateProvince&#x60;
    */
   @JsonProperty(JSON_PROPERTY_STATE_OR_PROVINCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -288,12 +296,13 @@ public class ReturnInfo {
 
   /**
    * The state or province where the car must be returned. * Format: ASCII * maxLength: 3 characters
-   * * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData
-   * key:** &#x60;carRental.returnStateProvince&#x60;
+   * * Must contain only letters (A-Z, a-z). * Must not start with a space or be all spaces. * Must
+   * not be all zeros. * **additionalData key:** &#x60;carRental.returnStateProvince&#x60;
    *
    * @param stateOrProvince The state or province where the car must be returned. * Format: ASCII *
-   *     maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all
-   *     zeros. * **additionalData key:** &#x60;carRental.returnStateProvince&#x60;
+   *     maxLength: 3 characters * Must contain only letters (A-Z, a-z). * Must not start with a
+   *     space or be all spaces. * Must not be all zeros. * **additionalData key:**
+   *     &#x60;carRental.returnStateProvince&#x60;
    */
   @JsonProperty(JSON_PROPERTY_STATE_OR_PROVINCE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)

@@ -37,9 +37,17 @@ public class CheckoutSessionPatchSessionResponse {
   public CheckoutSessionPatchSessionResponse() {}
 
   /**
-   * sessionData
+   * The encoded payment session data after the update. Use this value for subsequent updates and
+   * pass it to
+   * [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount)
+   * or [the
+   * Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
    *
-   * @param sessionData
+   * @param sessionData The encoded payment session data after the update. Use this value for
+   *     subsequent updates and pass it to
+   *     [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount)
+   *     or [the
+   *     Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
    * @return the current {@code CheckoutSessionPatchSessionResponse} instance, allowing for method
    *     chaining
    */
@@ -50,9 +58,17 @@ public class CheckoutSessionPatchSessionResponse {
   }
 
   /**
-   * Get sessionData
+   * The encoded payment session data after the update. Use this value for subsequent updates and
+   * pass it to
+   * [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount)
+   * or [the
+   * Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
    *
-   * @return sessionData
+   * @return sessionData The encoded payment session data after the update. Use this value for
+   *     subsequent updates and pass it to
+   *     [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount)
+   *     or [the
+   *     Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
    */
   @JsonProperty(JSON_PROPERTY_SESSION_DATA)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -61,9 +77,17 @@ public class CheckoutSessionPatchSessionResponse {
   }
 
   /**
-   * sessionData
+   * The encoded payment session data after the update. Use this value for subsequent updates and
+   * pass it to
+   * [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount)
+   * or [the
+   * Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
    *
-   * @param sessionData
+   * @param sessionData The encoded payment session data after the update. Use this value for
+   *     subsequent updates and pass it to
+   *     [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount)
+   *     or [the
+   *     Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
    */
   @JsonProperty(JSON_PROPERTY_SESSION_DATA)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)

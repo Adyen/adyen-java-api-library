@@ -48,6 +48,7 @@ import java.util.List;
   StoredPaymentMethodResource.JSON_PROPERTY_SHOPPER_EMAIL,
   StoredPaymentMethodResource.JSON_PROPERTY_SHOPPER_REFERENCE,
   StoredPaymentMethodResource.JSON_PROPERTY_SUPPORTED_RECURRING_PROCESSING_MODELS,
+  StoredPaymentMethodResource.JSON_PROPERTY_TRANSACTION_LINK_ID,
   StoredPaymentMethodResource.JSON_PROPERTY_TYPE
 })
 public class StoredPaymentMethodResource {
@@ -195,6 +196,12 @@ public class StoredPaymentMethodResource {
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetSupportedRecurringProcessingModels = false;
+
+  public static final String JSON_PROPERTY_TRANSACTION_LINK_ID = "transactionLinkId";
+  private String transactionLinkId;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetTransactionLinkId = false;
 
   public static final String JSON_PROPERTY_TYPE = "type";
   private String type;
@@ -1161,6 +1168,53 @@ public class StoredPaymentMethodResource {
   }
 
   /**
+   * The Mastercard transaction link ID associated with the stored card details, from the original
+   * transaction. Send the value exactly as you received it. You must also include a valid value in
+   * &#x60;networkTxReference&#x60;.
+   *
+   * @param transactionLinkId The Mastercard transaction link ID associated with the stored card
+   *     details, from the original transaction. Send the value exactly as you received it. You must
+   *     also include a valid value in &#x60;networkTxReference&#x60;.
+   * @return the current {@code StoredPaymentMethodResource} instance, allowing for method chaining
+   */
+  public StoredPaymentMethodResource transactionLinkId(String transactionLinkId) {
+    this.transactionLinkId = transactionLinkId;
+    isSetTransactionLinkId = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The Mastercard transaction link ID associated with the stored card details, from the original
+   * transaction. Send the value exactly as you received it. You must also include a valid value in
+   * &#x60;networkTxReference&#x60;.
+   *
+   * @return transactionLinkId The Mastercard transaction link ID associated with the stored card
+   *     details, from the original transaction. Send the value exactly as you received it. You must
+   *     also include a valid value in &#x60;networkTxReference&#x60;.
+   */
+  @JsonProperty(JSON_PROPERTY_TRANSACTION_LINK_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getTransactionLinkId() {
+    return transactionLinkId;
+  }
+
+  /**
+   * The Mastercard transaction link ID associated with the stored card details, from the original
+   * transaction. Send the value exactly as you received it. You must also include a valid value in
+   * &#x60;networkTxReference&#x60;.
+   *
+   * @param transactionLinkId The Mastercard transaction link ID associated with the stored card
+   *     details, from the original transaction. Send the value exactly as you received it. You must
+   *     also include a valid value in &#x60;networkTxReference&#x60;.
+   */
+  @JsonProperty(JSON_PROPERTY_TRANSACTION_LINK_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTransactionLinkId(String transactionLinkId) {
+    this.transactionLinkId = transactionLinkId;
+    isSetTransactionLinkId = true; // mark as set
+  }
+
+  /**
    * The type of payment method.
    *
    * @param type The type of payment method.
@@ -1285,6 +1339,9 @@ public class StoredPaymentMethodResource {
         && Objects.equals(
             this.isSetSupportedRecurringProcessingModels,
             storedPaymentMethodResource.isSetSupportedRecurringProcessingModels)
+        && Objects.equals(this.transactionLinkId, storedPaymentMethodResource.transactionLinkId)
+        && Objects.equals(
+            this.isSetTransactionLinkId, storedPaymentMethodResource.isSetTransactionLinkId)
         && Objects.equals(this.type, storedPaymentMethodResource.type)
         && Objects.equals(this.isSetType, storedPaymentMethodResource.isSetType);
   }
@@ -1340,6 +1397,8 @@ public class StoredPaymentMethodResource {
         isSetShopperReference,
         supportedRecurringProcessingModels,
         isSetSupportedRecurringProcessingModels,
+        transactionLinkId,
+        isSetTransactionLinkId,
         type,
         isSetType);
   }
@@ -1378,6 +1437,7 @@ public class StoredPaymentMethodResource {
     sb.append("    supportedRecurringProcessingModels: ")
         .append(toIndentedString(supportedRecurringProcessingModels))
         .append("\n");
+    sb.append("    transactionLinkId: ").append(toIndentedString(transactionLinkId)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -1477,6 +1537,9 @@ public class StoredPaymentMethodResource {
           nulls,
           JSON_PROPERTY_SUPPORTED_RECURRING_PROCESSING_MODELS,
           this.supportedRecurringProcessingModels);
+    }
+    if (isSetTransactionLinkId) {
+      addIfNull(nulls, JSON_PROPERTY_TRANSACTION_LINK_ID, this.transactionLinkId);
     }
     if (isSetType) {
       addIfNull(nulls, JSON_PROPERTY_TYPE, this.type);
