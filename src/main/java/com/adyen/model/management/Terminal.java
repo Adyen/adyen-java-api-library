@@ -24,7 +24,9 @@ import java.util.List;
 
 /** Terminal */
 @JsonPropertyOrder({
+  Terminal.JSON_PROPERTY_APPLICATION_FIRMWARE_VERSION,
   Terminal.JSON_PROPERTY_ASSIGNMENT,
+  Terminal.JSON_PROPERTY_BLUETOOTH_FIRMWARE_VERSION,
   Terminal.JSON_PROPERTY_CLOUD_DEVICE_API_ENDPOINT,
   Terminal.JSON_PROPERTY_CONNECTIVITY,
   Terminal.JSON_PROPERTY_COUNTRY_CODE,
@@ -38,11 +40,24 @@ import java.util.List;
   Terminal.JSON_PROPERTY_SERIAL_NUMBER
 })
 public class Terminal {
+  public static final String JSON_PROPERTY_APPLICATION_FIRMWARE_VERSION =
+      "applicationFirmwareVersion";
+  private String applicationFirmwareVersion;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetApplicationFirmwareVersion = false;
+
   public static final String JSON_PROPERTY_ASSIGNMENT = "assignment";
   private TerminalAssignment assignment;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetAssignment = false;
+
+  public static final String JSON_PROPERTY_BLUETOOTH_FIRMWARE_VERSION = "bluetoothFirmwareVersion";
+  private String bluetoothFirmwareVersion;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetBluetoothFirmwareVersion = false;
 
   public static final String JSON_PROPERTY_CLOUD_DEVICE_API_ENDPOINT = "cloudDeviceApiEndpoint";
   private String cloudDeviceApiEndpoint;
@@ -119,6 +134,47 @@ public class Terminal {
   public Terminal() {}
 
   /**
+   * The application firmware version currently in use on the card reader. Only returned for NYC1
+   * card readers.
+   *
+   * @param applicationFirmwareVersion The application firmware version currently in use on the card
+   *     reader. Only returned for NYC1 card readers.
+   * @return the current {@code Terminal} instance, allowing for method chaining
+   */
+  public Terminal applicationFirmwareVersion(String applicationFirmwareVersion) {
+    this.applicationFirmwareVersion = applicationFirmwareVersion;
+    isSetApplicationFirmwareVersion = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The application firmware version currently in use on the card reader. Only returned for NYC1
+   * card readers.
+   *
+   * @return applicationFirmwareVersion The application firmware version currently in use on the
+   *     card reader. Only returned for NYC1 card readers.
+   */
+  @JsonProperty(JSON_PROPERTY_APPLICATION_FIRMWARE_VERSION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getApplicationFirmwareVersion() {
+    return applicationFirmwareVersion;
+  }
+
+  /**
+   * The application firmware version currently in use on the card reader. Only returned for NYC1
+   * card readers.
+   *
+   * @param applicationFirmwareVersion The application firmware version currently in use on the card
+   *     reader. Only returned for NYC1 card readers.
+   */
+  @JsonProperty(JSON_PROPERTY_APPLICATION_FIRMWARE_VERSION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setApplicationFirmwareVersion(String applicationFirmwareVersion) {
+    this.applicationFirmwareVersion = applicationFirmwareVersion;
+    isSetApplicationFirmwareVersion = true; // mark as set
+  }
+
+  /**
    * assignment
    *
    * @param assignment
@@ -151,6 +207,47 @@ public class Terminal {
   public void setAssignment(TerminalAssignment assignment) {
     this.assignment = assignment;
     isSetAssignment = true; // mark as set
+  }
+
+  /**
+   * The Bluetooth firmware version currently in use on the card reader. Only returned for NYC1 card
+   * readers.
+   *
+   * @param bluetoothFirmwareVersion The Bluetooth firmware version currently in use on the card
+   *     reader. Only returned for NYC1 card readers.
+   * @return the current {@code Terminal} instance, allowing for method chaining
+   */
+  public Terminal bluetoothFirmwareVersion(String bluetoothFirmwareVersion) {
+    this.bluetoothFirmwareVersion = bluetoothFirmwareVersion;
+    isSetBluetoothFirmwareVersion = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The Bluetooth firmware version currently in use on the card reader. Only returned for NYC1 card
+   * readers.
+   *
+   * @return bluetoothFirmwareVersion The Bluetooth firmware version currently in use on the card
+   *     reader. Only returned for NYC1 card readers.
+   */
+  @JsonProperty(JSON_PROPERTY_BLUETOOTH_FIRMWARE_VERSION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getBluetoothFirmwareVersion() {
+    return bluetoothFirmwareVersion;
+  }
+
+  /**
+   * The Bluetooth firmware version currently in use on the card reader. Only returned for NYC1 card
+   * readers.
+   *
+   * @param bluetoothFirmwareVersion The Bluetooth firmware version currently in use on the card
+   *     reader. Only returned for NYC1 card readers.
+   */
+  @JsonProperty(JSON_PROPERTY_BLUETOOTH_FIRMWARE_VERSION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setBluetoothFirmwareVersion(String bluetoothFirmwareVersion) {
+    this.bluetoothFirmwareVersion = bluetoothFirmwareVersion;
+    isSetBluetoothFirmwareVersion = true; // mark as set
   }
 
   /**
@@ -271,9 +368,12 @@ public class Terminal {
   }
 
   /**
-   * The software release currently in use on the terminal.
+   * The software release currently in use on the terminal. For NYC1 card readers, this is the
+   * vendor-reported card reader firmware version instead of an Adyen software release.
    *
-   * @param firmwareVersion The software release currently in use on the terminal.
+   * @param firmwareVersion The software release currently in use on the terminal. For NYC1 card
+   *     readers, this is the vendor-reported card reader firmware version instead of an Adyen
+   *     software release.
    * @return the current {@code Terminal} instance, allowing for method chaining
    */
   public Terminal firmwareVersion(String firmwareVersion) {
@@ -283,9 +383,12 @@ public class Terminal {
   }
 
   /**
-   * The software release currently in use on the terminal.
+   * The software release currently in use on the terminal. For NYC1 card readers, this is the
+   * vendor-reported card reader firmware version instead of an Adyen software release.
    *
-   * @return firmwareVersion The software release currently in use on the terminal.
+   * @return firmwareVersion The software release currently in use on the terminal. For NYC1 card
+   *     readers, this is the vendor-reported card reader firmware version instead of an Adyen
+   *     software release.
    */
   @JsonProperty(JSON_PROPERTY_FIRMWARE_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -294,9 +397,12 @@ public class Terminal {
   }
 
   /**
-   * The software release currently in use on the terminal.
+   * The software release currently in use on the terminal. For NYC1 card readers, this is the
+   * vendor-reported card reader firmware version instead of an Adyen software release.
    *
-   * @param firmwareVersion The software release currently in use on the terminal.
+   * @param firmwareVersion The software release currently in use on the terminal. For NYC1 card
+   *     readers, this is the vendor-reported card reader firmware version instead of an Adyen
+   *     software release.
    */
   @JsonProperty(JSON_PROPERTY_FIRMWARE_VERSION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -603,8 +709,14 @@ public class Terminal {
       return false;
     }
     Terminal terminal = (Terminal) o;
-    return Objects.equals(this.assignment, terminal.assignment)
+    return Objects.equals(this.applicationFirmwareVersion, terminal.applicationFirmwareVersion)
+        && Objects.equals(
+            this.isSetApplicationFirmwareVersion, terminal.isSetApplicationFirmwareVersion)
+        && Objects.equals(this.assignment, terminal.assignment)
         && Objects.equals(this.isSetAssignment, terminal.isSetAssignment)
+        && Objects.equals(this.bluetoothFirmwareVersion, terminal.bluetoothFirmwareVersion)
+        && Objects.equals(
+            this.isSetBluetoothFirmwareVersion, terminal.isSetBluetoothFirmwareVersion)
         && Objects.equals(this.cloudDeviceApiEndpoint, terminal.cloudDeviceApiEndpoint)
         && Objects.equals(this.isSetCloudDeviceApiEndpoint, terminal.isSetCloudDeviceApiEndpoint)
         && Objects.equals(this.connectivity, terminal.connectivity)
@@ -632,8 +744,12 @@ public class Terminal {
   @Override
   public int hashCode() {
     return Objects.hash(
+        applicationFirmwareVersion,
+        isSetApplicationFirmwareVersion,
         assignment,
         isSetAssignment,
+        bluetoothFirmwareVersion,
+        isSetBluetoothFirmwareVersion,
         cloudDeviceApiEndpoint,
         isSetCloudDeviceApiEndpoint,
         connectivity,
@@ -662,7 +778,13 @@ public class Terminal {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Terminal {\n");
+    sb.append("    applicationFirmwareVersion: ")
+        .append(toIndentedString(applicationFirmwareVersion))
+        .append("\n");
     sb.append("    assignment: ").append(toIndentedString(assignment)).append("\n");
+    sb.append("    bluetoothFirmwareVersion: ")
+        .append(toIndentedString(bluetoothFirmwareVersion))
+        .append("\n");
     sb.append("    cloudDeviceApiEndpoint: ")
         .append(toIndentedString(cloudDeviceApiEndpoint))
         .append("\n");
@@ -700,8 +822,14 @@ public class Terminal {
 
     Map<String, Object> nulls = new HashMap<>();
 
+    if (isSetApplicationFirmwareVersion) {
+      addIfNull(nulls, JSON_PROPERTY_APPLICATION_FIRMWARE_VERSION, this.applicationFirmwareVersion);
+    }
     if (isSetAssignment) {
       addIfNull(nulls, JSON_PROPERTY_ASSIGNMENT, this.assignment);
+    }
+    if (isSetBluetoothFirmwareVersion) {
+      addIfNull(nulls, JSON_PROPERTY_BLUETOOTH_FIRMWARE_VERSION, this.bluetoothFirmwareVersion);
     }
     if (isSetCloudDeviceApiEndpoint) {
       addIfNull(nulls, JSON_PROPERTY_CLOUD_DEVICE_API_ENDPOINT, this.cloudDeviceApiEndpoint);

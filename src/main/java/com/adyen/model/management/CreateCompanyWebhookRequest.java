@@ -190,9 +190,9 @@ public class CreateCompanyWebhookRequest {
 
   /**
    * Shows how merchant accounts are filtered when configuring the webhook. Possible values: *
-   * **allAccounts** : Includes all merchant accounts, and does not require specifying
-   * &#x60;filterMerchantAccounts&#x60;. * **includeAccounts** : The webhook is configured for the
-   * merchant accounts listed in &#x60;filterMerchantAccounts&#x60;. * **excludeAccounts** : The
+   * **allAccounts**: Includes all merchant accounts, and does not require specifying
+   * &#x60;filterMerchantAccounts&#x60;. * **includeAccounts**: The webhook is configured for the
+   * merchant accounts listed in &#x60;filterMerchantAccounts&#x60;. * **excludeAccounts**: The
    * webhook is not configured for the merchant accounts listed in
    * &#x60;filterMerchantAccounts&#x60;.
    */
@@ -658,17 +658,17 @@ public class CreateCompanyWebhookRequest {
 
   /**
    * Shows how merchant accounts are filtered when configuring the webhook. Possible values: *
-   * **allAccounts** : Includes all merchant accounts, and does not require specifying
-   * &#x60;filterMerchantAccounts&#x60;. * **includeAccounts** : The webhook is configured for the
-   * merchant accounts listed in &#x60;filterMerchantAccounts&#x60;. * **excludeAccounts** : The
+   * **allAccounts**: Includes all merchant accounts, and does not require specifying
+   * &#x60;filterMerchantAccounts&#x60;. * **includeAccounts**: The webhook is configured for the
+   * merchant accounts listed in &#x60;filterMerchantAccounts&#x60;. * **excludeAccounts**: The
    * webhook is not configured for the merchant accounts listed in
    * &#x60;filterMerchantAccounts&#x60;.
    *
    * @param filterMerchantAccountType Shows how merchant accounts are filtered when configuring the
-   *     webhook. Possible values: * **allAccounts** : Includes all merchant accounts, and does not
-   *     require specifying &#x60;filterMerchantAccounts&#x60;. * **includeAccounts** : The webhook
+   *     webhook. Possible values: * **allAccounts**: Includes all merchant accounts, and does not
+   *     require specifying &#x60;filterMerchantAccounts&#x60;. * **includeAccounts**: The webhook
    *     is configured for the merchant accounts listed in &#x60;filterMerchantAccounts&#x60;. *
-   *     **excludeAccounts** : The webhook is not configured for the merchant accounts listed in
+   *     **excludeAccounts**: The webhook is not configured for the merchant accounts listed in
    *     &#x60;filterMerchantAccounts&#x60;.
    * @return the current {@code CreateCompanyWebhookRequest} instance, allowing for method chaining
    */
@@ -681,17 +681,17 @@ public class CreateCompanyWebhookRequest {
 
   /**
    * Shows how merchant accounts are filtered when configuring the webhook. Possible values: *
-   * **allAccounts** : Includes all merchant accounts, and does not require specifying
-   * &#x60;filterMerchantAccounts&#x60;. * **includeAccounts** : The webhook is configured for the
-   * merchant accounts listed in &#x60;filterMerchantAccounts&#x60;. * **excludeAccounts** : The
+   * **allAccounts**: Includes all merchant accounts, and does not require specifying
+   * &#x60;filterMerchantAccounts&#x60;. * **includeAccounts**: The webhook is configured for the
+   * merchant accounts listed in &#x60;filterMerchantAccounts&#x60;. * **excludeAccounts**: The
    * webhook is not configured for the merchant accounts listed in
    * &#x60;filterMerchantAccounts&#x60;.
    *
    * @return filterMerchantAccountType Shows how merchant accounts are filtered when configuring the
-   *     webhook. Possible values: * **allAccounts** : Includes all merchant accounts, and does not
-   *     require specifying &#x60;filterMerchantAccounts&#x60;. * **includeAccounts** : The webhook
+   *     webhook. Possible values: * **allAccounts**: Includes all merchant accounts, and does not
+   *     require specifying &#x60;filterMerchantAccounts&#x60;. * **includeAccounts**: The webhook
    *     is configured for the merchant accounts listed in &#x60;filterMerchantAccounts&#x60;. *
-   *     **excludeAccounts** : The webhook is not configured for the merchant accounts listed in
+   *     **excludeAccounts**: The webhook is not configured for the merchant accounts listed in
    *     &#x60;filterMerchantAccounts&#x60;.
    */
   @JsonProperty(JSON_PROPERTY_FILTER_MERCHANT_ACCOUNT_TYPE)
@@ -702,17 +702,17 @@ public class CreateCompanyWebhookRequest {
 
   /**
    * Shows how merchant accounts are filtered when configuring the webhook. Possible values: *
-   * **allAccounts** : Includes all merchant accounts, and does not require specifying
-   * &#x60;filterMerchantAccounts&#x60;. * **includeAccounts** : The webhook is configured for the
-   * merchant accounts listed in &#x60;filterMerchantAccounts&#x60;. * **excludeAccounts** : The
+   * **allAccounts**: Includes all merchant accounts, and does not require specifying
+   * &#x60;filterMerchantAccounts&#x60;. * **includeAccounts**: The webhook is configured for the
+   * merchant accounts listed in &#x60;filterMerchantAccounts&#x60;. * **excludeAccounts**: The
    * webhook is not configured for the merchant accounts listed in
    * &#x60;filterMerchantAccounts&#x60;.
    *
    * @param filterMerchantAccountType Shows how merchant accounts are filtered when configuring the
-   *     webhook. Possible values: * **allAccounts** : Includes all merchant accounts, and does not
-   *     require specifying &#x60;filterMerchantAccounts&#x60;. * **includeAccounts** : The webhook
+   *     webhook. Possible values: * **allAccounts**: Includes all merchant accounts, and does not
+   *     require specifying &#x60;filterMerchantAccounts&#x60;. * **includeAccounts**: The webhook
    *     is configured for the merchant accounts listed in &#x60;filterMerchantAccounts&#x60;. *
-   *     **excludeAccounts** : The webhook is not configured for the merchant accounts listed in
+   *     **excludeAccounts**: The webhook is not configured for the merchant accounts listed in
    *     &#x60;filterMerchantAccounts&#x60;.
    */
   @JsonProperty(JSON_PROPERTY_FILTER_MERCHANT_ACCOUNT_TYPE)

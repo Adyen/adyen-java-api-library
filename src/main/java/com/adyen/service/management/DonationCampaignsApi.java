@@ -26,7 +26,6 @@ import com.adyen.service.exception.ApiException;
 import com.adyen.service.resource.Resource;
 import java.io.IOException;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class DonationCampaignsApi extends Service {
@@ -246,9 +245,9 @@ public class DonationCampaignsApi extends Service {
    * @param pageNumber {@link Integer } Query: The number of the page to fetch. (optional)
    * @param pageSize {@link Integer } Query: The number of items to have on a page, maximum 100. The
    *     default is 10 items on a page. (optional, default to 10)
-   * @param goal {@code List<String> } Query: One or more United Nations Sustainable Development
-   *     Goals to return nonprofit organizations for. Format: &#x60;unsdg_&lt;number&gt;&#x60;, for
-   *     example, &#x60;&amp;goal&#x3D;unsdg_6&amp;goal&#x3D;unsdg_2&#x60;. (optional
+   * @param goal {@link String } Query: One or more United Nations Sustainable Development Goals to
+   *     return nonprofit organizations for. Format: &#x60;unsdg_&lt;number&gt;&#x60;, for example,
+   *     &#x60;?goal&#x3D;unsdg_6,unsdg_2&#x60;. (optional)
    * @param requestOptions {@link RequestOptions } Object to store additional HTTP headers such as
    *     idempotency-keys (optional)
    * @return {@link ListNonprofitsResponse }
@@ -259,7 +258,7 @@ public class DonationCampaignsApi extends Service {
       String searchTerm,
       Integer pageNumber,
       Integer pageSize,
-      List<String> goal,
+      String goal,
       ListNonprofitsRequest listNonprofitsRequest,
       RequestOptions requestOptions)
       throws ApiException, IOException {
@@ -282,7 +281,7 @@ public class DonationCampaignsApi extends Service {
       queryParams.put("pageSize", pageSize.toString());
     }
     if (goal != null) {
-      queryParams.put("goal", goal.toString());
+      queryParams.put("goal", goal);
     }
 
     String requestBody = listNonprofitsRequest.toJson();

@@ -23,6 +23,7 @@ import java.util.List;
 
 /** UpdateCompanyUserRequest */
 @JsonPropertyOrder({
+  UpdateCompanyUserRequest.JSON_PROPERTY_ACCOUNT_ACCESS,
   UpdateCompanyUserRequest.JSON_PROPERTY_ACCOUNT_GROUPS,
   UpdateCompanyUserRequest.JSON_PROPERTY_ACTIVE,
   UpdateCompanyUserRequest.JSON_PROPERTY_ASSOCIATED_MERCHANT_ACCOUNTS,
@@ -33,6 +34,12 @@ import java.util.List;
   UpdateCompanyUserRequest.JSON_PROPERTY_TIME_ZONE_CODE
 })
 public class UpdateCompanyUserRequest {
+  public static final String JSON_PROPERTY_ACCOUNT_ACCESS = "accountAccess";
+  private AccountAccess accountAccess;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetAccountAccess = false;
+
   public static final String JSON_PROPERTY_ACCOUNT_GROUPS = "accountGroups";
   private List<String> accountGroups;
 
@@ -89,6 +96,41 @@ public class UpdateCompanyUserRequest {
   @JsonIgnore private boolean includeNullValues = false;
 
   public UpdateCompanyUserRequest() {}
+
+  /**
+   * accountAccess
+   *
+   * @param accountAccess
+   * @return the current {@code UpdateCompanyUserRequest} instance, allowing for method chaining
+   */
+  public UpdateCompanyUserRequest accountAccess(AccountAccess accountAccess) {
+    this.accountAccess = accountAccess;
+    isSetAccountAccess = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Get accountAccess
+   *
+   * @return accountAccess
+   */
+  @JsonProperty(JSON_PROPERTY_ACCOUNT_ACCESS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public AccountAccess getAccountAccess() {
+    return accountAccess;
+  }
+
+  /**
+   * accountAccess
+   *
+   * @param accountAccess
+   */
+  @JsonProperty(JSON_PROPERTY_ACCOUNT_ACCESS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAccountAccess(AccountAccess accountAccess) {
+    this.accountAccess = accountAccess;
+    isSetAccountAccess = true; // mark as set
+  }
 
   /**
    * The list of [account groups](https://docs.adyen.com/account/account-structure#account-groups)
@@ -180,11 +222,15 @@ public class UpdateCompanyUserRequest {
   /**
    * The list of [merchant
    * accounts](https://docs.adyen.com/account/account-structure#merchant-accounts) to associate the
-   * user with.
+   * user with. Replaces the explicit merchant assignments. When omitted, existing merchant
+   * assignments remain unchanged. An empty list removes explicit merchant assignments. This field
+   * does not change company assignments.
    *
    * @param associatedMerchantAccounts The list of [merchant
    *     accounts](https://docs.adyen.com/account/account-structure#merchant-accounts) to associate
-   *     the user with.
+   *     the user with. Replaces the explicit merchant assignments. When omitted, existing merchant
+   *     assignments remain unchanged. An empty list removes explicit merchant assignments. This
+   *     field does not change company assignments.
    * @return the current {@code UpdateCompanyUserRequest} instance, allowing for method chaining
    */
   public UpdateCompanyUserRequest associatedMerchantAccounts(
@@ -206,11 +252,15 @@ public class UpdateCompanyUserRequest {
   /**
    * The list of [merchant
    * accounts](https://docs.adyen.com/account/account-structure#merchant-accounts) to associate the
-   * user with.
+   * user with. Replaces the explicit merchant assignments. When omitted, existing merchant
+   * assignments remain unchanged. An empty list removes explicit merchant assignments. This field
+   * does not change company assignments.
    *
    * @return associatedMerchantAccounts The list of [merchant
    *     accounts](https://docs.adyen.com/account/account-structure#merchant-accounts) to associate
-   *     the user with.
+   *     the user with. Replaces the explicit merchant assignments. When omitted, existing merchant
+   *     assignments remain unchanged. An empty list removes explicit merchant assignments. This
+   *     field does not change company assignments.
    */
   @JsonProperty(JSON_PROPERTY_ASSOCIATED_MERCHANT_ACCOUNTS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -221,11 +271,15 @@ public class UpdateCompanyUserRequest {
   /**
    * The list of [merchant
    * accounts](https://docs.adyen.com/account/account-structure#merchant-accounts) to associate the
-   * user with.
+   * user with. Replaces the explicit merchant assignments. When omitted, existing merchant
+   * assignments remain unchanged. An empty list removes explicit merchant assignments. This field
+   * does not change company assignments.
    *
    * @param associatedMerchantAccounts The list of [merchant
    *     accounts](https://docs.adyen.com/account/account-structure#merchant-accounts) to associate
-   *     the user with.
+   *     the user with. Replaces the explicit merchant assignments. When omitted, existing merchant
+   *     assignments remain unchanged. An empty list removes explicit merchant assignments. This
+   *     field does not change company assignments.
    */
   @JsonProperty(JSON_PROPERTY_ASSOCIATED_MERCHANT_ACCOUNTS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -462,7 +516,9 @@ public class UpdateCompanyUserRequest {
       return false;
     }
     UpdateCompanyUserRequest updateCompanyUserRequest = (UpdateCompanyUserRequest) o;
-    return Objects.equals(this.accountGroups, updateCompanyUserRequest.accountGroups)
+    return Objects.equals(this.accountAccess, updateCompanyUserRequest.accountAccess)
+        && Objects.equals(this.isSetAccountAccess, updateCompanyUserRequest.isSetAccountAccess)
+        && Objects.equals(this.accountGroups, updateCompanyUserRequest.accountGroups)
         && Objects.equals(this.isSetAccountGroups, updateCompanyUserRequest.isSetAccountGroups)
         && Objects.equals(this.active, updateCompanyUserRequest.active)
         && Objects.equals(this.isSetActive, updateCompanyUserRequest.isSetActive)
@@ -486,6 +542,8 @@ public class UpdateCompanyUserRequest {
   @Override
   public int hashCode() {
     return Objects.hash(
+        accountAccess,
+        isSetAccountAccess,
         accountGroups,
         isSetAccountGroups,
         active,
@@ -508,6 +566,7 @@ public class UpdateCompanyUserRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateCompanyUserRequest {\n");
+    sb.append("    accountAccess: ").append(toIndentedString(accountAccess)).append("\n");
     sb.append("    accountGroups: ").append(toIndentedString(accountGroups)).append("\n");
     sb.append("    active: ").append(toIndentedString(active)).append("\n");
     sb.append("    associatedMerchantAccounts: ")
@@ -542,6 +601,9 @@ public class UpdateCompanyUserRequest {
 
     Map<String, Object> nulls = new HashMap<>();
 
+    if (isSetAccountAccess) {
+      addIfNull(nulls, JSON_PROPERTY_ACCOUNT_ACCESS, this.accountAccess);
+    }
     if (isSetAccountGroups) {
       addIfNull(nulls, JSON_PROPERTY_ACCOUNT_GROUPS, this.accountGroups);
     }
