@@ -31,7 +31,9 @@ import java.util.*;
   PaymentMethodToStore.JSON_PROPERTY_EXPIRY_MONTH,
   PaymentMethodToStore.JSON_PROPERTY_EXPIRY_YEAR,
   PaymentMethodToStore.JSON_PROPERTY_HOLDER_NAME,
+  PaymentMethodToStore.JSON_PROPERTY_NETWORK_TX_REFERENCE,
   PaymentMethodToStore.JSON_PROPERTY_NUMBER,
+  PaymentMethodToStore.JSON_PROPERTY_TRANSACTION_LINK_ID,
   PaymentMethodToStore.JSON_PROPERTY_TYPE
 })
 public class PaymentMethodToStore {
@@ -95,11 +97,23 @@ public class PaymentMethodToStore {
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetHolderName = false;
 
+  public static final String JSON_PROPERTY_NETWORK_TX_REFERENCE = "networkTxReference";
+  private String networkTxReference;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetNetworkTxReference = false;
+
   public static final String JSON_PROPERTY_NUMBER = "number";
   private String number;
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetNumber = false;
+
+  public static final String JSON_PROPERTY_TRANSACTION_LINK_ID = "transactionLinkId";
+  private String transactionLinkId;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetTransactionLinkId = false;
 
   public static final String JSON_PROPERTY_TYPE = "type";
   private String type;
@@ -484,6 +498,44 @@ public class PaymentMethodToStore {
   }
 
   /**
+   * The network transaction reference associated with the stored payment method.
+   *
+   * @param networkTxReference The network transaction reference associated with the stored payment
+   *     method.
+   * @return the current {@code PaymentMethodToStore} instance, allowing for method chaining
+   */
+  public PaymentMethodToStore networkTxReference(String networkTxReference) {
+    this.networkTxReference = networkTxReference;
+    isSetNetworkTxReference = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The network transaction reference associated with the stored payment method.
+   *
+   * @return networkTxReference The network transaction reference associated with the stored payment
+   *     method.
+   */
+  @JsonProperty(JSON_PROPERTY_NETWORK_TX_REFERENCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getNetworkTxReference() {
+    return networkTxReference;
+  }
+
+  /**
+   * The network transaction reference associated with the stored payment method.
+   *
+   * @param networkTxReference The network transaction reference associated with the stored payment
+   *     method.
+   */
+  @JsonProperty(JSON_PROPERTY_NETWORK_TX_REFERENCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setNetworkTxReference(String networkTxReference) {
+    this.networkTxReference = networkTxReference;
+    isSetNetworkTxReference = true; // mark as set
+  }
+
+  /**
    * The card number. Only collect raw card data if you are [fully PCI
    * compliant](https://docs.adyen.com/development-resources/pci-dss-compliance-guide).
    *
@@ -522,6 +574,59 @@ public class PaymentMethodToStore {
   public void setNumber(String number) {
     this.number = number;
     isSetNumber = true; // mark as set
+  }
+
+  /**
+   * The Mastercard transaction link ID from the original transaction. Send the value exactly as you
+   * received it. Must be 22 printable ASCII characters. This parameter is ignored if: * The payment
+   * method is not Mastercard. * The value has an invalid format. * &#x60;networkTxReference&#x60;
+   * is missing or invalid.
+   *
+   * @param transactionLinkId The Mastercard transaction link ID from the original transaction. Send
+   *     the value exactly as you received it. Must be 22 printable ASCII characters. This parameter
+   *     is ignored if: * The payment method is not Mastercard. * The value has an invalid format. *
+   *     &#x60;networkTxReference&#x60; is missing or invalid.
+   * @return the current {@code PaymentMethodToStore} instance, allowing for method chaining
+   */
+  public PaymentMethodToStore transactionLinkId(String transactionLinkId) {
+    this.transactionLinkId = transactionLinkId;
+    isSetTransactionLinkId = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The Mastercard transaction link ID from the original transaction. Send the value exactly as you
+   * received it. Must be 22 printable ASCII characters. This parameter is ignored if: * The payment
+   * method is not Mastercard. * The value has an invalid format. * &#x60;networkTxReference&#x60;
+   * is missing or invalid.
+   *
+   * @return transactionLinkId The Mastercard transaction link ID from the original transaction.
+   *     Send the value exactly as you received it. Must be 22 printable ASCII characters. This
+   *     parameter is ignored if: * The payment method is not Mastercard. * The value has an invalid
+   *     format. * &#x60;networkTxReference&#x60; is missing or invalid.
+   */
+  @JsonProperty(JSON_PROPERTY_TRANSACTION_LINK_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getTransactionLinkId() {
+    return transactionLinkId;
+  }
+
+  /**
+   * The Mastercard transaction link ID from the original transaction. Send the value exactly as you
+   * received it. Must be 22 printable ASCII characters. This parameter is ignored if: * The payment
+   * method is not Mastercard. * The value has an invalid format. * &#x60;networkTxReference&#x60;
+   * is missing or invalid.
+   *
+   * @param transactionLinkId The Mastercard transaction link ID from the original transaction. Send
+   *     the value exactly as you received it. Must be 22 printable ASCII characters. This parameter
+   *     is ignored if: * The payment method is not Mastercard. * The value has an invalid format. *
+   *     &#x60;networkTxReference&#x60; is missing or invalid.
+   */
+  @JsonProperty(JSON_PROPERTY_TRANSACTION_LINK_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTransactionLinkId(String transactionLinkId) {
+    this.transactionLinkId = transactionLinkId;
+    isSetTransactionLinkId = true; // mark as set
   }
 
   /**
@@ -613,8 +718,13 @@ public class PaymentMethodToStore {
         && Objects.equals(this.isSetExpiryYear, paymentMethodToStore.isSetExpiryYear)
         && Objects.equals(this.holderName, paymentMethodToStore.holderName)
         && Objects.equals(this.isSetHolderName, paymentMethodToStore.isSetHolderName)
+        && Objects.equals(this.networkTxReference, paymentMethodToStore.networkTxReference)
+        && Objects.equals(
+            this.isSetNetworkTxReference, paymentMethodToStore.isSetNetworkTxReference)
         && Objects.equals(this.number, paymentMethodToStore.number)
         && Objects.equals(this.isSetNumber, paymentMethodToStore.isSetNumber)
+        && Objects.equals(this.transactionLinkId, paymentMethodToStore.transactionLinkId)
+        && Objects.equals(this.isSetTransactionLinkId, paymentMethodToStore.isSetTransactionLinkId)
         && Objects.equals(this.type, paymentMethodToStore.type)
         && Objects.equals(this.isSetType, paymentMethodToStore.isSetType);
   }
@@ -642,8 +752,12 @@ public class PaymentMethodToStore {
         isSetExpiryYear,
         holderName,
         isSetHolderName,
+        networkTxReference,
+        isSetNetworkTxReference,
         number,
         isSetNumber,
+        transactionLinkId,
+        isSetTransactionLinkId,
         type,
         isSetType);
   }
@@ -670,7 +784,9 @@ public class PaymentMethodToStore {
     sb.append("    expiryMonth: ").append(toIndentedString(expiryMonth)).append("\n");
     sb.append("    expiryYear: ").append(toIndentedString(expiryYear)).append("\n");
     sb.append("    holderName: ").append(toIndentedString(holderName)).append("\n");
+    sb.append("    networkTxReference: ").append(toIndentedString(networkTxReference)).append("\n");
     sb.append("    number: ").append(toIndentedString(number)).append("\n");
+    sb.append("    transactionLinkId: ").append(toIndentedString(transactionLinkId)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -726,8 +842,14 @@ public class PaymentMethodToStore {
     if (isSetHolderName) {
       addIfNull(nulls, JSON_PROPERTY_HOLDER_NAME, this.holderName);
     }
+    if (isSetNetworkTxReference) {
+      addIfNull(nulls, JSON_PROPERTY_NETWORK_TX_REFERENCE, this.networkTxReference);
+    }
     if (isSetNumber) {
       addIfNull(nulls, JSON_PROPERTY_NUMBER, this.number);
+    }
+    if (isSetTransactionLinkId) {
+      addIfNull(nulls, JSON_PROPERTY_TRANSACTION_LINK_ID, this.transactionLinkId);
     }
     if (isSetType) {
       addIfNull(nulls, JSON_PROPERTY_TYPE, this.type);

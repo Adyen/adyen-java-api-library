@@ -82,13 +82,13 @@ public class TemporaryServices {
   public TemporaryServices() {}
 
   /**
-   * The name or ID of the person working in a temporary capacity. * Format: ASCII * Must not start
-   * with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;enhancedSchemeData.employeeName&#x60;
+   * The name or ID of the person working in a temporary capacity. * Format: ASCII * Max length: 40
+   * characters * Must not start with a space or be all spaces. * Must not be all zeros. *
+   * **additionalData key:** &#x60;enhancedSchemeData.employeeName&#x60;
    *
    * @param employeeName The name or ID of the person working in a temporary capacity. * Format:
-   *     ASCII * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;enhancedSchemeData.employeeName&#x60;
+   *     ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must
+   *     not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.employeeName&#x60;
    * @return the current {@code TemporaryServices} instance, allowing for method chaining
    */
   public TemporaryServices employeeName(String employeeName) {
@@ -98,13 +98,13 @@ public class TemporaryServices {
   }
 
   /**
-   * The name or ID of the person working in a temporary capacity. * Format: ASCII * Must not start
-   * with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;enhancedSchemeData.employeeName&#x60;
+   * The name or ID of the person working in a temporary capacity. * Format: ASCII * Max length: 40
+   * characters * Must not start with a space or be all spaces. * Must not be all zeros. *
+   * **additionalData key:** &#x60;enhancedSchemeData.employeeName&#x60;
    *
    * @return employeeName The name or ID of the person working in a temporary capacity. * Format:
-   *     ASCII * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;enhancedSchemeData.employeeName&#x60;
+   *     ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must
+   *     not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.employeeName&#x60;
    */
   @JsonProperty(JSON_PROPERTY_EMPLOYEE_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -113,13 +113,13 @@ public class TemporaryServices {
   }
 
   /**
-   * The name or ID of the person working in a temporary capacity. * Format: ASCII * Must not start
-   * with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;enhancedSchemeData.employeeName&#x60;
+   * The name or ID of the person working in a temporary capacity. * Format: ASCII * Max length: 40
+   * characters * Must not start with a space or be all spaces. * Must not be all zeros. *
+   * **additionalData key:** &#x60;enhancedSchemeData.employeeName&#x60;
    *
    * @param employeeName The name or ID of the person working in a temporary capacity. * Format:
-   *     ASCII * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;enhancedSchemeData.employeeName&#x60;
+   *     ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must
+   *     not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.employeeName&#x60;
    */
   @JsonProperty(JSON_PROPERTY_EMPLOYEE_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -175,13 +175,13 @@ public class TemporaryServices {
   /**
    * The hourly rate for the temporary services, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
+   * USD 20.00. * Encoding: Numeric * Min value: 1 * Max value: 9999999 * **additionalData key:**
    * &#x60;enhancedSchemeData.regularHoursRate&#x60;
    *
    * @param hourRate The hourly rate for the temporary services, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;enhancedSchemeData.regularHoursRate&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Min value: 1 * Max value: 9999999 * **additionalData
+   *     key:** &#x60;enhancedSchemeData.regularHoursRate&#x60;
    * @return the current {@code TemporaryServices} instance, allowing for method chaining
    */
   public TemporaryServices hourRate(Integer hourRate) {
@@ -193,13 +193,13 @@ public class TemporaryServices {
   /**
    * The hourly rate for the temporary services, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
+   * USD 20.00. * Encoding: Numeric * Min value: 1 * Max value: 9999999 * **additionalData key:**
    * &#x60;enhancedSchemeData.regularHoursRate&#x60;
    *
    * @return hourRate The hourly rate for the temporary services, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;enhancedSchemeData.regularHoursRate&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Min value: 1 * Max value: 9999999 * **additionalData
+   *     key:** &#x60;enhancedSchemeData.regularHoursRate&#x60;
    */
   @JsonProperty(JSON_PROPERTY_HOUR_RATE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -210,13 +210,13 @@ public class TemporaryServices {
   /**
    * The hourly rate for the temporary services, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
+   * USD 20.00. * Encoding: Numeric * Min value: 1 * Max value: 9999999 * **additionalData key:**
    * &#x60;enhancedSchemeData.regularHoursRate&#x60;
    *
    * @param hourRate The hourly rate for the temporary services, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;enhancedSchemeData.regularHoursRate&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Min value: 1 * Max value: 9999999 * **additionalData
+   *     key:** &#x60;enhancedSchemeData.regularHoursRate&#x60;
    */
   @JsonProperty(JSON_PROPERTY_HOUR_RATE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -226,11 +226,12 @@ public class TemporaryServices {
   }
 
   /**
-   * The number of hours worked during the billing period. * Format: Numeric * **additionalData
-   * key:** &#x60;enhancedSchemeData.regularHoursWorked&#x60;
+   * The number of hours worked during the billing period. * Format: Numeric * Min value: 1 * Max
+   * value: 99999 * **additionalData key:** &#x60;enhancedSchemeData.regularHoursWorked&#x60;
    *
    * @param hoursWorked The number of hours worked during the billing period. * Format: Numeric *
-   *     **additionalData key:** &#x60;enhancedSchemeData.regularHoursWorked&#x60;
+   *     Min value: 1 * Max value: 99999 * **additionalData key:**
+   *     &#x60;enhancedSchemeData.regularHoursWorked&#x60;
    * @return the current {@code TemporaryServices} instance, allowing for method chaining
    */
   public TemporaryServices hoursWorked(Integer hoursWorked) {
@@ -240,11 +241,12 @@ public class TemporaryServices {
   }
 
   /**
-   * The number of hours worked during the billing period. * Format: Numeric * **additionalData
-   * key:** &#x60;enhancedSchemeData.regularHoursWorked&#x60;
+   * The number of hours worked during the billing period. * Format: Numeric * Min value: 1 * Max
+   * value: 99999 * **additionalData key:** &#x60;enhancedSchemeData.regularHoursWorked&#x60;
    *
    * @return hoursWorked The number of hours worked during the billing period. * Format: Numeric *
-   *     **additionalData key:** &#x60;enhancedSchemeData.regularHoursWorked&#x60;
+   *     Min value: 1 * Max value: 99999 * **additionalData key:**
+   *     &#x60;enhancedSchemeData.regularHoursWorked&#x60;
    */
   @JsonProperty(JSON_PROPERTY_HOURS_WORKED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -253,11 +255,12 @@ public class TemporaryServices {
   }
 
   /**
-   * The number of hours worked during the billing period. * Format: Numeric * **additionalData
-   * key:** &#x60;enhancedSchemeData.regularHoursWorked&#x60;
+   * The number of hours worked during the billing period. * Format: Numeric * Min value: 1 * Max
+   * value: 99999 * **additionalData key:** &#x60;enhancedSchemeData.regularHoursWorked&#x60;
    *
    * @param hoursWorked The number of hours worked during the billing period. * Format: Numeric *
-   *     **additionalData key:** &#x60;enhancedSchemeData.regularHoursWorked&#x60;
+   *     Min value: 1 * Max value: 99999 * **additionalData key:**
+   *     &#x60;enhancedSchemeData.regularHoursWorked&#x60;
    */
   @JsonProperty(JSON_PROPERTY_HOURS_WORKED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -267,13 +270,14 @@ public class TemporaryServices {
   }
 
   /**
-   * The job description of the person working in a temporary capacity. * Format: ASCII * Must not
-   * start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;enhancedSchemeData.jobDescription&#x60;
+   * The job description of the person working in a temporary capacity. * Format: ASCII * Max
+   * length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros.
+   * * **additionalData key:** &#x60;enhancedSchemeData.jobDescription&#x60;
    *
    * @param jobDescription The job description of the person working in a temporary capacity. *
-   *     Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;enhancedSchemeData.jobDescription&#x60;
+   *     Format: ASCII * Max length: 40 characters * Must not start with a space or be all spaces. *
+   *     Must not be all zeros. * **additionalData key:**
+   *     &#x60;enhancedSchemeData.jobDescription&#x60;
    * @return the current {@code TemporaryServices} instance, allowing for method chaining
    */
   public TemporaryServices jobDescription(String jobDescription) {
@@ -283,13 +287,14 @@ public class TemporaryServices {
   }
 
   /**
-   * The job description of the person working in a temporary capacity. * Format: ASCII * Must not
-   * start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;enhancedSchemeData.jobDescription&#x60;
+   * The job description of the person working in a temporary capacity. * Format: ASCII * Max
+   * length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros.
+   * * **additionalData key:** &#x60;enhancedSchemeData.jobDescription&#x60;
    *
    * @return jobDescription The job description of the person working in a temporary capacity. *
-   *     Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;enhancedSchemeData.jobDescription&#x60;
+   *     Format: ASCII * Max length: 40 characters * Must not start with a space or be all spaces. *
+   *     Must not be all zeros. * **additionalData key:**
+   *     &#x60;enhancedSchemeData.jobDescription&#x60;
    */
   @JsonProperty(JSON_PROPERTY_JOB_DESCRIPTION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -298,13 +303,14 @@ public class TemporaryServices {
   }
 
   /**
-   * The job description of the person working in a temporary capacity. * Format: ASCII * Must not
-   * start with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;enhancedSchemeData.jobDescription&#x60;
+   * The job description of the person working in a temporary capacity. * Format: ASCII * Max
+   * length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros.
+   * * **additionalData key:** &#x60;enhancedSchemeData.jobDescription&#x60;
    *
    * @param jobDescription The job description of the person working in a temporary capacity. *
-   *     Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;enhancedSchemeData.jobDescription&#x60;
+   *     Format: ASCII * Max length: 40 characters * Must not start with a space or be all spaces. *
+   *     Must not be all zeros. * **additionalData key:**
+   *     &#x60;enhancedSchemeData.jobDescription&#x60;
    */
   @JsonProperty(JSON_PROPERTY_JOB_DESCRIPTION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -314,13 +320,13 @@ public class TemporaryServices {
   }
 
   /**
-   * The name of the person requesting the temporary services. * Format: ASCII * Must not start with
-   * a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;enhancedSchemeData.requestName&#x60;
+   * The name of the person requesting the temporary services. * Format: ASCII * Max length: 40
+   * characters * Must not start with a space or be all spaces. * Must not be all zeros. *
+   * **additionalData key:** &#x60;enhancedSchemeData.requestName&#x60;
    *
    * @param serviceRequestor The name of the person requesting the temporary services. * Format:
-   *     ASCII * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;enhancedSchemeData.requestName&#x60;
+   *     ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must
+   *     not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.requestName&#x60;
    * @return the current {@code TemporaryServices} instance, allowing for method chaining
    */
   public TemporaryServices serviceRequestor(String serviceRequestor) {
@@ -330,13 +336,13 @@ public class TemporaryServices {
   }
 
   /**
-   * The name of the person requesting the temporary services. * Format: ASCII * Must not start with
-   * a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;enhancedSchemeData.requestName&#x60;
+   * The name of the person requesting the temporary services. * Format: ASCII * Max length: 40
+   * characters * Must not start with a space or be all spaces. * Must not be all zeros. *
+   * **additionalData key:** &#x60;enhancedSchemeData.requestName&#x60;
    *
    * @return serviceRequestor The name of the person requesting the temporary services. * Format:
-   *     ASCII * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;enhancedSchemeData.requestName&#x60;
+   *     ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must
+   *     not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.requestName&#x60;
    */
   @JsonProperty(JSON_PROPERTY_SERVICE_REQUESTOR)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -345,13 +351,13 @@ public class TemporaryServices {
   }
 
   /**
-   * The name of the person requesting the temporary services. * Format: ASCII * Must not start with
-   * a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   * &#x60;enhancedSchemeData.requestName&#x60;
+   * The name of the person requesting the temporary services. * Format: ASCII * Max length: 40
+   * characters * Must not start with a space or be all spaces. * Must not be all zeros. *
+   * **additionalData key:** &#x60;enhancedSchemeData.requestName&#x60;
    *
    * @param serviceRequestor The name of the person requesting the temporary services. * Format:
-   *     ASCII * Must not start with a space or be all spaces. * Must not be all zeros. *
-   *     **additionalData key:** &#x60;enhancedSchemeData.requestName&#x60;
+   *     ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must
+   *     not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.requestName&#x60;
    */
   @JsonProperty(JSON_PROPERTY_SERVICE_REQUESTOR)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)

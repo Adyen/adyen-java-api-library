@@ -278,15 +278,17 @@ public class Lodging {
   }
 
   /**
-   * The toll-free phone number for the lodging customer service. * Format: Alphanumeric * For US
-   * and CA numbers must be 10 characters in length * Must not start with a space * Must not contain
-   * any special characters such as + or - * Must not be all zeros. * **additionalData key:**
+   * The toll-free phone number for the lodging customer service. * Format: Alphanumeric * Max
+   * length: 17 characters * For US and CA numbers must be 10 characters in length * Must not start
+   * or end with a space, or be all spaces * Must not contain any special characters such as + or -
+   * * Must not be all zeros. * **additionalData key:**
    * &#x60;lodging.customerServiceTollFreeNumber&#x60;
    *
    * @param customerServicePhoneNumber The toll-free phone number for the lodging customer service.
-   *     * Format: Alphanumeric * For US and CA numbers must be 10 characters in length * Must not
-   *     start with a space * Must not contain any special characters such as + or - * Must not be
-   *     all zeros. * **additionalData key:** &#x60;lodging.customerServiceTollFreeNumber&#x60;
+   *     * Format: Alphanumeric * Max length: 17 characters * For US and CA numbers must be 10
+   *     characters in length * Must not start or end with a space, or be all spaces * Must not
+   *     contain any special characters such as + or - * Must not be all zeros. * **additionalData
+   *     key:** &#x60;lodging.customerServiceTollFreeNumber&#x60;
    * @return the current {@code Lodging} instance, allowing for method chaining
    */
   public Lodging customerServicePhoneNumber(String customerServicePhoneNumber) {
@@ -296,15 +298,17 @@ public class Lodging {
   }
 
   /**
-   * The toll-free phone number for the lodging customer service. * Format: Alphanumeric * For US
-   * and CA numbers must be 10 characters in length * Must not start with a space * Must not contain
-   * any special characters such as + or - * Must not be all zeros. * **additionalData key:**
+   * The toll-free phone number for the lodging customer service. * Format: Alphanumeric * Max
+   * length: 17 characters * For US and CA numbers must be 10 characters in length * Must not start
+   * or end with a space, or be all spaces * Must not contain any special characters such as + or -
+   * * Must not be all zeros. * **additionalData key:**
    * &#x60;lodging.customerServiceTollFreeNumber&#x60;
    *
    * @return customerServicePhoneNumber The toll-free phone number for the lodging customer service.
-   *     * Format: Alphanumeric * For US and CA numbers must be 10 characters in length * Must not
-   *     start with a space * Must not contain any special characters such as + or - * Must not be
-   *     all zeros. * **additionalData key:** &#x60;lodging.customerServiceTollFreeNumber&#x60;
+   *     * Format: Alphanumeric * Max length: 17 characters * For US and CA numbers must be 10
+   *     characters in length * Must not start or end with a space, or be all spaces * Must not
+   *     contain any special characters such as + or - * Must not be all zeros. * **additionalData
+   *     key:** &#x60;lodging.customerServiceTollFreeNumber&#x60;
    */
   @JsonProperty(JSON_PROPERTY_CUSTOMER_SERVICE_PHONE_NUMBER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -313,15 +317,17 @@ public class Lodging {
   }
 
   /**
-   * The toll-free phone number for the lodging customer service. * Format: Alphanumeric * For US
-   * and CA numbers must be 10 characters in length * Must not start with a space * Must not contain
-   * any special characters such as + or - * Must not be all zeros. * **additionalData key:**
+   * The toll-free phone number for the lodging customer service. * Format: Alphanumeric * Max
+   * length: 17 characters * For US and CA numbers must be 10 characters in length * Must not start
+   * or end with a space, or be all spaces * Must not contain any special characters such as + or -
+   * * Must not be all zeros. * **additionalData key:**
    * &#x60;lodging.customerServiceTollFreeNumber&#x60;
    *
    * @param customerServicePhoneNumber The toll-free phone number for the lodging customer service.
-   *     * Format: Alphanumeric * For US and CA numbers must be 10 characters in length * Must not
-   *     start with a space * Must not contain any special characters such as + or - * Must not be
-   *     all zeros. * **additionalData key:** &#x60;lodging.customerServiceTollFreeNumber&#x60;
+   *     * Format: Alphanumeric * Max length: 17 characters * For US and CA numbers must be 10
+   *     characters in length * Must not start or end with a space, or be all spaces * Must not
+   *     contain any special characters such as + or - * Must not be all zeros. * **additionalData
+   *     key:** &#x60;lodging.customerServiceTollFreeNumber&#x60;
    */
   @JsonProperty(JSON_PROPERTY_CUSTOMER_SERVICE_PHONE_NUMBER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -409,13 +415,13 @@ public class Lodging {
   /**
    * Any charges for food and beverages associated with the booking, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.foodBeverageCharges&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.foodBeverageCharges&#x60;
    *
    * @param foodBeverageCharges Any charges for food and beverages associated with the booking, in
    *     [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example,
-   *     2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData
-   *     key:** &#x60;lodging.foodBeverageCharges&#x60;
+   *     2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative.
+   *     * **additionalData key:** &#x60;lodging.foodBeverageCharges&#x60;
    * @return the current {@code Lodging} instance, allowing for method chaining
    */
   public Lodging foodBeverageCharges(Long foodBeverageCharges) {
@@ -427,13 +433,13 @@ public class Lodging {
   /**
    * Any charges for food and beverages associated with the booking, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.foodBeverageCharges&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.foodBeverageCharges&#x60;
    *
    * @return foodBeverageCharges Any charges for food and beverages associated with the booking, in
    *     [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example,
-   *     2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData
-   *     key:** &#x60;lodging.foodBeverageCharges&#x60;
+   *     2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative.
+   *     * **additionalData key:** &#x60;lodging.foodBeverageCharges&#x60;
    */
   @JsonProperty(JSON_PROPERTY_FOOD_BEVERAGE_CHARGES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -444,13 +450,13 @@ public class Lodging {
   /**
    * Any charges for food and beverages associated with the booking, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.foodBeverageCharges&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.foodBeverageCharges&#x60;
    *
    * @param foodBeverageCharges Any charges for food and beverages associated with the booking, in
    *     [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example,
-   *     2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData
-   *     key:** &#x60;lodging.foodBeverageCharges&#x60;
+   *     2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative.
+   *     * **additionalData key:** &#x60;lodging.foodBeverageCharges&#x60;
    */
   @JsonProperty(JSON_PROPERTY_FOOD_BEVERAGE_CHARGES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -544,13 +550,13 @@ public class Lodging {
   /**
    * The prepaid expenses for the booking, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.prepaidExpenses&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.prepaidExpenses&#x60;
    *
    * @param prepaidExpenses The prepaid expenses for the booking, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.prepaidExpenses&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;lodging.prepaidExpenses&#x60;
    * @return the current {@code Lodging} instance, allowing for method chaining
    */
   public Lodging prepaidExpenses(Long prepaidExpenses) {
@@ -562,13 +568,13 @@ public class Lodging {
   /**
    * The prepaid expenses for the booking, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.prepaidExpenses&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.prepaidExpenses&#x60;
    *
    * @return prepaidExpenses The prepaid expenses for the booking, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.prepaidExpenses&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;lodging.prepaidExpenses&#x60;
    */
   @JsonProperty(JSON_PROPERTY_PREPAID_EXPENSES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -579,13 +585,13 @@ public class Lodging {
   /**
    * The prepaid expenses for the booking, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.prepaidExpenses&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.prepaidExpenses&#x60;
    *
    * @param prepaidExpenses The prepaid expenses for the booking, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.prepaidExpenses&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;lodging.prepaidExpenses&#x60;
    */
   @JsonProperty(JSON_PROPERTY_PREPAID_EXPENSES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -596,15 +602,16 @@ public class Lodging {
 
   /**
    * The lodging property location&#39;s phone number. * Format: Alphanumeric * Min length: 10
-   * characters * For US and CA numbers must be 10 characters in length * Must not start with a
-   * space * Must not contain any special characters such as + or - * Must not be all zeros. *
-   * **additionalData key:** &#x60;lodging.propertyPhoneNumber&#x60;
+   * characters * Max length: 17 characters * For US and CA numbers must be 10 characters in length
+   * * Must not start or end with a space, or be all spaces * Must not contain any special
+   * characters such as + or - * Must not be all zeros. * **additionalData key:**
+   * &#x60;lodging.propertyPhoneNumber&#x60;
    *
    * @param propertyPhoneNumber The lodging property location&#39;s phone number. * Format:
-   *     Alphanumeric * Min length: 10 characters * For US and CA numbers must be 10 characters in
-   *     length * Must not start with a space * Must not contain any special characters such as + or
-   *     - * Must not be all zeros. * **additionalData key:**
-   *     &#x60;lodging.propertyPhoneNumber&#x60;
+   *     Alphanumeric * Min length: 10 characters * Max length: 17 characters * For US and CA
+   *     numbers must be 10 characters in length * Must not start or end with a space, or be all
+   *     spaces * Must not contain any special characters such as + or - * Must not be all zeros. *
+   *     **additionalData key:** &#x60;lodging.propertyPhoneNumber&#x60;
    * @return the current {@code Lodging} instance, allowing for method chaining
    */
   public Lodging propertyPhoneNumber(String propertyPhoneNumber) {
@@ -615,15 +622,16 @@ public class Lodging {
 
   /**
    * The lodging property location&#39;s phone number. * Format: Alphanumeric * Min length: 10
-   * characters * For US and CA numbers must be 10 characters in length * Must not start with a
-   * space * Must not contain any special characters such as + or - * Must not be all zeros. *
-   * **additionalData key:** &#x60;lodging.propertyPhoneNumber&#x60;
+   * characters * Max length: 17 characters * For US and CA numbers must be 10 characters in length
+   * * Must not start or end with a space, or be all spaces * Must not contain any special
+   * characters such as + or - * Must not be all zeros. * **additionalData key:**
+   * &#x60;lodging.propertyPhoneNumber&#x60;
    *
    * @return propertyPhoneNumber The lodging property location&#39;s phone number. * Format:
-   *     Alphanumeric * Min length: 10 characters * For US and CA numbers must be 10 characters in
-   *     length * Must not start with a space * Must not contain any special characters such as + or
-   *     - * Must not be all zeros. * **additionalData key:**
-   *     &#x60;lodging.propertyPhoneNumber&#x60;
+   *     Alphanumeric * Min length: 10 characters * Max length: 17 characters * For US and CA
+   *     numbers must be 10 characters in length * Must not start or end with a space, or be all
+   *     spaces * Must not contain any special characters such as + or - * Must not be all zeros. *
+   *     **additionalData key:** &#x60;lodging.propertyPhoneNumber&#x60;
    */
   @JsonProperty(JSON_PROPERTY_PROPERTY_PHONE_NUMBER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -633,15 +641,16 @@ public class Lodging {
 
   /**
    * The lodging property location&#39;s phone number. * Format: Alphanumeric * Min length: 10
-   * characters * For US and CA numbers must be 10 characters in length * Must not start with a
-   * space * Must not contain any special characters such as + or - * Must not be all zeros. *
-   * **additionalData key:** &#x60;lodging.propertyPhoneNumber&#x60;
+   * characters * Max length: 17 characters * For US and CA numbers must be 10 characters in length
+   * * Must not start or end with a space, or be all spaces * Must not contain any special
+   * characters such as + or - * Must not be all zeros. * **additionalData key:**
+   * &#x60;lodging.propertyPhoneNumber&#x60;
    *
    * @param propertyPhoneNumber The lodging property location&#39;s phone number. * Format:
-   *     Alphanumeric * Min length: 10 characters * For US and CA numbers must be 10 characters in
-   *     length * Must not start with a space * Must not contain any special characters such as + or
-   *     - * Must not be all zeros. * **additionalData key:**
-   *     &#x60;lodging.propertyPhoneNumber&#x60;
+   *     Alphanumeric * Min length: 10 characters * Max length: 17 characters * For US and CA
+   *     numbers must be 10 characters in length * Must not start or end with a space, or be all
+   *     spaces * Must not contain any special characters such as + or - * Must not be all zeros. *
+   *     **additionalData key:** &#x60;lodging.propertyPhoneNumber&#x60;
    */
   @JsonProperty(JSON_PROPERTY_PROPERTY_PHONE_NUMBER)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -651,12 +660,13 @@ public class Lodging {
   }
 
   /**
-   * The name of the person renting the room. * Format: ASCII * Must not start with a space or be
-   * all spaces. * Must not be all zeros. * **additionalData key:** &#x60;lodging.renterName&#x60;
+   * The name of the person renting the room. * Format: ASCII * Min length: 1 character * Max
+   * length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros.
+   * * **additionalData key:** &#x60;lodging.renterName&#x60;
    *
-   * @param renterName The name of the person renting the room. * Format: ASCII * Must not start
-   *     with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   *     &#x60;lodging.renterName&#x60;
+   * @param renterName The name of the person renting the room. * Format: ASCII * Min length: 1
+   *     character * Max length: 40 characters * Must not start with a space or be all spaces. *
+   *     Must not be all zeros. * **additionalData key:** &#x60;lodging.renterName&#x60;
    * @return the current {@code Lodging} instance, allowing for method chaining
    */
   public Lodging renterName(String renterName) {
@@ -666,12 +676,13 @@ public class Lodging {
   }
 
   /**
-   * The name of the person renting the room. * Format: ASCII * Must not start with a space or be
-   * all spaces. * Must not be all zeros. * **additionalData key:** &#x60;lodging.renterName&#x60;
+   * The name of the person renting the room. * Format: ASCII * Min length: 1 character * Max
+   * length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros.
+   * * **additionalData key:** &#x60;lodging.renterName&#x60;
    *
-   * @return renterName The name of the person renting the room. * Format: ASCII * Must not start
-   *     with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   *     &#x60;lodging.renterName&#x60;
+   * @return renterName The name of the person renting the room. * Format: ASCII * Min length: 1
+   *     character * Max length: 40 characters * Must not start with a space or be all spaces. *
+   *     Must not be all zeros. * **additionalData key:** &#x60;lodging.renterName&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RENTER_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -680,12 +691,13 @@ public class Lodging {
   }
 
   /**
-   * The name of the person renting the room. * Format: ASCII * Must not start with a space or be
-   * all spaces. * Must not be all zeros. * **additionalData key:** &#x60;lodging.renterName&#x60;
+   * The name of the person renting the room. * Format: ASCII * Min length: 1 character * Max
+   * length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros.
+   * * **additionalData key:** &#x60;lodging.renterName&#x60;
    *
-   * @param renterName The name of the person renting the room. * Format: ASCII * Must not start
-   *     with a space or be all spaces. * Must not be all zeros. * **additionalData key:**
-   *     &#x60;lodging.renterName&#x60;
+   * @param renterName The name of the person renting the room. * Format: ASCII * Min length: 1
+   *     character * Max length: 40 characters * Must not start with a space or be all spaces. *
+   *     Must not be all zeros. * **additionalData key:** &#x60;lodging.renterName&#x60;
    */
   @JsonProperty(JSON_PROPERTY_RENTER_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -695,9 +707,9 @@ public class Lodging {
   }
 
   /**
-   * The list of rooms booked.
+   * The list of rooms booked. * Maximum number of rooms: 100
    *
-   * @param rooms The list of rooms booked.
+   * @param rooms The list of rooms booked. * Maximum number of rooms: 100
    * @return the current {@code Lodging} instance, allowing for method chaining
    */
   public Lodging rooms(List<Room> rooms) {
@@ -715,9 +727,9 @@ public class Lodging {
   }
 
   /**
-   * The list of rooms booked.
+   * The list of rooms booked. * Maximum number of rooms: 100
    *
-   * @return rooms The list of rooms booked.
+   * @return rooms The list of rooms booked. * Maximum number of rooms: 100
    */
   @JsonProperty(JSON_PROPERTY_ROOMS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -726,9 +738,9 @@ public class Lodging {
   }
 
   /**
-   * The list of rooms booked.
+   * The list of rooms booked. * Maximum number of rooms: 100
    *
-   * @param rooms The list of rooms booked.
+   * @param rooms The list of rooms booked. * Maximum number of rooms: 100
    */
   @JsonProperty(JSON_PROPERTY_ROOMS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -740,13 +752,13 @@ public class Lodging {
   /**
    * The total room tax amount, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.totalRoomTax&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.totalRoomTax&#x60;
    *
    * @param totalRoomTax The total room tax amount, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.totalRoomTax&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;lodging.totalRoomTax&#x60;
    * @return the current {@code Lodging} instance, allowing for method chaining
    */
   public Lodging totalRoomTax(Long totalRoomTax) {
@@ -758,13 +770,13 @@ public class Lodging {
   /**
    * The total room tax amount, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.totalRoomTax&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.totalRoomTax&#x60;
    *
    * @return totalRoomTax The total room tax amount, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.totalRoomTax&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;lodging.totalRoomTax&#x60;
    */
   @JsonProperty(JSON_PROPERTY_TOTAL_ROOM_TAX)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -775,13 +787,13 @@ public class Lodging {
   /**
    * The total room tax amount, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.totalRoomTax&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.totalRoomTax&#x60;
    *
    * @param totalRoomTax The total room tax amount, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.totalRoomTax&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;lodging.totalRoomTax&#x60;
    */
   @JsonProperty(JSON_PROPERTY_TOTAL_ROOM_TAX)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -793,13 +805,13 @@ public class Lodging {
   /**
    * The total tax amount, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.totalTax&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.totalTax&#x60;
    *
    * @param totalTax The total tax amount, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.totalTax&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;lodging.totalTax&#x60;
    * @return the current {@code Lodging} instance, allowing for method chaining
    */
   public Lodging totalTax(Long totalTax) {
@@ -811,13 +823,13 @@ public class Lodging {
   /**
    * The total tax amount, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.totalTax&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.totalTax&#x60;
    *
    * @return totalTax The total tax amount, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.totalTax&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;lodging.totalTax&#x60;
    */
   @JsonProperty(JSON_PROPERTY_TOTAL_TAX)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -828,13 +840,13 @@ public class Lodging {
   /**
    * The total tax amount, in [minor
    * units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means
-   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   * &#x60;lodging.totalTax&#x60;
+   * USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   * **additionalData key:** &#x60;lodging.totalTax&#x60;
    *
    * @param totalTax The total tax amount, in [minor
    *     units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000
-   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:**
-   *     &#x60;lodging.totalTax&#x60;
+   *     means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. *
+   *     **additionalData key:** &#x60;lodging.totalTax&#x60;
    */
   @JsonProperty(JSON_PROPERTY_TOTAL_TAX)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)

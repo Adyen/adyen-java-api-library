@@ -23,7 +23,8 @@ import java.util.*;
 @JsonPropertyOrder({
   ApplePaySessionRequest.JSON_PROPERTY_DISPLAY_NAME,
   ApplePaySessionRequest.JSON_PROPERTY_DOMAIN_NAME,
-  ApplePaySessionRequest.JSON_PROPERTY_MERCHANT_IDENTIFIER
+  ApplePaySessionRequest.JSON_PROPERTY_MERCHANT_IDENTIFIER,
+  ApplePaySessionRequest.JSON_PROPERTY_VALIDATION_U_R_L
 })
 public class ApplePaySessionRequest {
   public static final String JSON_PROPERTY_DISPLAY_NAME = "displayName";
@@ -43,6 +44,12 @@ public class ApplePaySessionRequest {
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetMerchantIdentifier = false;
+
+  public static final String JSON_PROPERTY_VALIDATION_U_R_L = "validationURL";
+  private String validationURL;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetValidationURL = false;
 
   /**
    * Sets whether attributes with null values should be explicitly included in the JSON payload.
@@ -200,6 +207,65 @@ public class ApplePaySessionRequest {
   }
 
   /**
+   * The &#x60;validationURL&#x60; from the Apple Pay
+   * [&#x60;onvalidatemerchant&#x60;](https://developer.apple.com/documentation/applepayontheweb/applepaysession/onvalidatemerchant)
+   * event. Adyen uses it to select the Apple Pay gateway for the merchant session, for example the
+   * China gateway for China UnionPay (CUP) Apple Pay. If omitted, the global Apple Pay gateway is
+   * used.
+   *
+   * @param validationURL The &#x60;validationURL&#x60; from the Apple Pay
+   *     [&#x60;onvalidatemerchant&#x60;](https://developer.apple.com/documentation/applepayontheweb/applepaysession/onvalidatemerchant)
+   *     event. Adyen uses it to select the Apple Pay gateway for the merchant session, for example
+   *     the China gateway for China UnionPay (CUP) Apple Pay. If omitted, the global Apple Pay
+   *     gateway is used.
+   * @return the current {@code ApplePaySessionRequest} instance, allowing for method chaining
+   */
+  public ApplePaySessionRequest validationURL(String validationURL) {
+    this.validationURL = validationURL;
+    isSetValidationURL = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The &#x60;validationURL&#x60; from the Apple Pay
+   * [&#x60;onvalidatemerchant&#x60;](https://developer.apple.com/documentation/applepayontheweb/applepaysession/onvalidatemerchant)
+   * event. Adyen uses it to select the Apple Pay gateway for the merchant session, for example the
+   * China gateway for China UnionPay (CUP) Apple Pay. If omitted, the global Apple Pay gateway is
+   * used.
+   *
+   * @return validationURL The &#x60;validationURL&#x60; from the Apple Pay
+   *     [&#x60;onvalidatemerchant&#x60;](https://developer.apple.com/documentation/applepayontheweb/applepaysession/onvalidatemerchant)
+   *     event. Adyen uses it to select the Apple Pay gateway for the merchant session, for example
+   *     the China gateway for China UnionPay (CUP) Apple Pay. If omitted, the global Apple Pay
+   *     gateway is used.
+   */
+  @JsonProperty(JSON_PROPERTY_VALIDATION_U_R_L)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getValidationURL() {
+    return validationURL;
+  }
+
+  /**
+   * The &#x60;validationURL&#x60; from the Apple Pay
+   * [&#x60;onvalidatemerchant&#x60;](https://developer.apple.com/documentation/applepayontheweb/applepaysession/onvalidatemerchant)
+   * event. Adyen uses it to select the Apple Pay gateway for the merchant session, for example the
+   * China gateway for China UnionPay (CUP) Apple Pay. If omitted, the global Apple Pay gateway is
+   * used.
+   *
+   * @param validationURL The &#x60;validationURL&#x60; from the Apple Pay
+   *     [&#x60;onvalidatemerchant&#x60;](https://developer.apple.com/documentation/applepayontheweb/applepaysession/onvalidatemerchant)
+   *     event. Adyen uses it to select the Apple Pay gateway for the merchant session, for example
+   *     the China gateway for China UnionPay (CUP) Apple Pay. If omitted, the global Apple Pay
+   *     gateway is used.
+   */
+  @JsonProperty(JSON_PROPERTY_VALIDATION_U_R_L)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setValidationURL(String validationURL) {
+    this.validationURL = validationURL;
+    isSetValidationURL = true; // mark as set
+  }
+
+  /**
    * Configures whether null values are explicitly serialized in the JSON payload. Default is false.
    */
   public ApplePaySessionRequest includeNullValues(boolean includeNullValues) {
@@ -235,7 +301,9 @@ public class ApplePaySessionRequest {
         && Objects.equals(this.isSetDomainName, applePaySessionRequest.isSetDomainName)
         && Objects.equals(this.merchantIdentifier, applePaySessionRequest.merchantIdentifier)
         && Objects.equals(
-            this.isSetMerchantIdentifier, applePaySessionRequest.isSetMerchantIdentifier);
+            this.isSetMerchantIdentifier, applePaySessionRequest.isSetMerchantIdentifier)
+        && Objects.equals(this.validationURL, applePaySessionRequest.validationURL)
+        && Objects.equals(this.isSetValidationURL, applePaySessionRequest.isSetValidationURL);
   }
 
   @Override
@@ -246,7 +314,9 @@ public class ApplePaySessionRequest {
         domainName,
         isSetDomainName,
         merchantIdentifier,
-        isSetMerchantIdentifier);
+        isSetMerchantIdentifier,
+        validationURL,
+        isSetValidationURL);
   }
 
   @Override
@@ -256,6 +326,7 @@ public class ApplePaySessionRequest {
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    domainName: ").append(toIndentedString(domainName)).append("\n");
     sb.append("    merchantIdentifier: ").append(toIndentedString(merchantIdentifier)).append("\n");
+    sb.append("    validationURL: ").append(toIndentedString(validationURL)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -288,6 +359,9 @@ public class ApplePaySessionRequest {
     }
     if (isSetMerchantIdentifier) {
       addIfNull(nulls, JSON_PROPERTY_MERCHANT_IDENTIFIER, this.merchantIdentifier);
+    }
+    if (isSetValidationURL) {
+      addIfNull(nulls, JSON_PROPERTY_VALIDATION_U_R_L, this.validationURL);
     }
 
     return nulls;
