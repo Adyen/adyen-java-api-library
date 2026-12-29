@@ -20,9 +20,7 @@ import java.util.logging.Logger;
 public enum ExecutionResult {
   FAILED("failed"),
 
-  SUCCEEDED("succeeded"),
-
-  SKIPPED("skipped");
+  SUCCEEDED("succeeded");
 
   private static final Logger LOG = Logger.getLogger(ExecutionResult.class.getName());
 
