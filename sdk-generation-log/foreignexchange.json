@@ -1,0 +1,8 @@
+{
+  "service": "foreignexchange",
+  "project": "java",
+  "generatedAt": "2026-12-29T09:30:23Z",
+  "openapiCommitSha": "7a5920feaf20fb8a6771689df526a4a610b24979",
+  "automationCommitSha": "fc786dd67f32c2fda04b97ab5f9cbfc154deb135",
+  "libraryCommitSha": "5fe99479f8a8393535797d96dbe35b665b4d14a8"
+}
