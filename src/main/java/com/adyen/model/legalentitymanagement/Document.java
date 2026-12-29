@@ -126,7 +126,7 @@ public class Document {
    * **proofOfFundingOrWealthSource**. * For **individual**, the &#x60;type&#x60; values can be
    * **identityCard**, **driversLicense**, **passport**, **liveSelfie**,
    * **proofOfNationalIdNumber**, **proofOfResidency**, **proofOfIndustry**,
-   * **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource** or **proofOfRelationship**. * For
+   * **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource**, or **proofOfRelationship**. * For
    * **soleProprietorship**, the &#x60;type&#x60; values can be **constitutionalDocument**,
    * **proofOfAddress**, or **proofOfIndustry**. * For **trust**, the &#x60;type&#x60; value is
    * **constitutionalDocument**. * For **unincorporatedPartnership**, the &#x60;type&#x60; value is
@@ -631,7 +631,7 @@ public class Document {
    * **proofOfFundingOrWealthSource**. * For **individual**, the &#x60;type&#x60; values can be
    * **identityCard**, **driversLicense**, **passport**, **liveSelfie**,
    * **proofOfNationalIdNumber**, **proofOfResidency**, **proofOfIndustry**,
-   * **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource** or **proofOfRelationship**. * For
+   * **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource**, or **proofOfRelationship**. * For
    * **soleProprietorship**, the &#x60;type&#x60; values can be **constitutionalDocument**,
    * **proofOfAddress**, or **proofOfIndustry**. * For **trust**, the &#x60;type&#x60; value is
    * **constitutionalDocument**. * For **unincorporatedPartnership**, the &#x60;type&#x60; value is
@@ -645,7 +645,7 @@ public class Document {
    *     **proofOfSignatory**, **proofOfDirector**, or **proofOfFundingOrWealthSource**. * For
    *     **individual**, the &#x60;type&#x60; values can be **identityCard**, **driversLicense**,
    *     **passport**, **liveSelfie**, **proofOfNationalIdNumber**, **proofOfResidency**,
-   *     **proofOfIndustry**, **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource** or
+   *     **proofOfIndustry**, **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource**, or
    *     **proofOfRelationship**. * For **soleProprietorship**, the &#x60;type&#x60; values can be
    *     **constitutionalDocument**, **proofOfAddress**, or **proofOfIndustry**. * For **trust**,
    *     the &#x60;type&#x60; value is **constitutionalDocument**. * For
@@ -668,7 +668,7 @@ public class Document {
    * **proofOfFundingOrWealthSource**. * For **individual**, the &#x60;type&#x60; values can be
    * **identityCard**, **driversLicense**, **passport**, **liveSelfie**,
    * **proofOfNationalIdNumber**, **proofOfResidency**, **proofOfIndustry**,
-   * **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource** or **proofOfRelationship**. * For
+   * **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource**, or **proofOfRelationship**. * For
    * **soleProprietorship**, the &#x60;type&#x60; values can be **constitutionalDocument**,
    * **proofOfAddress**, or **proofOfIndustry**. * For **trust**, the &#x60;type&#x60; value is
    * **constitutionalDocument**. * For **unincorporatedPartnership**, the &#x60;type&#x60; value is
@@ -682,7 +682,7 @@ public class Document {
    *     **proofOfSignatory**, **proofOfDirector**, or **proofOfFundingOrWealthSource**. * For
    *     **individual**, the &#x60;type&#x60; values can be **identityCard**, **driversLicense**,
    *     **passport**, **liveSelfie**, **proofOfNationalIdNumber**, **proofOfResidency**,
-   *     **proofOfIndustry**, **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource** or
+   *     **proofOfIndustry**, **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource**, or
    *     **proofOfRelationship**. * For **soleProprietorship**, the &#x60;type&#x60; values can be
    *     **constitutionalDocument**, **proofOfAddress**, or **proofOfIndustry**. * For **trust**,
    *     the &#x60;type&#x60; value is **constitutionalDocument**. * For
@@ -704,7 +704,7 @@ public class Document {
    * **proofOfFundingOrWealthSource**. * For **individual**, the &#x60;type&#x60; values can be
    * **identityCard**, **driversLicense**, **passport**, **liveSelfie**,
    * **proofOfNationalIdNumber**, **proofOfResidency**, **proofOfIndustry**,
-   * **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource** or **proofOfRelationship**. * For
+   * **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource**, or **proofOfRelationship**. * For
    * **soleProprietorship**, the &#x60;type&#x60; values can be **constitutionalDocument**,
    * **proofOfAddress**, or **proofOfIndustry**. * For **trust**, the &#x60;type&#x60; value is
    * **constitutionalDocument**. * For **unincorporatedPartnership**, the &#x60;type&#x60; value is
@@ -718,7 +718,7 @@ public class Document {
    *     **proofOfSignatory**, **proofOfDirector**, or **proofOfFundingOrWealthSource**. * For
    *     **individual**, the &#x60;type&#x60; values can be **identityCard**, **driversLicense**,
    *     **passport**, **liveSelfie**, **proofOfNationalIdNumber**, **proofOfResidency**,
-   *     **proofOfIndustry**, **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource** or
+   *     **proofOfIndustry**, **proofOfIndividualTaxId**, **proofOfFundingOrWealthSource**, or
    *     **proofOfRelationship**. * For **soleProprietorship**, the &#x60;type&#x60; values can be
    *     **constitutionalDocument**, **proofOfAddress**, or **proofOfIndustry**. * For **trust**,
    *     the &#x60;type&#x60; value is **constitutionalDocument**. * For
