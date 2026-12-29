@@ -1,8 +1,8 @@
 {
   "service": "management",
   "project": "java",
-  "generatedAt": "2026-07-21T13:17:05Z",
-  "openapiCommitSha": "c2ff0637d25d1c34aa1b19113e1b4e5eaa289960",
-  "automationCommitSha": "0c108bd8050cf480d2710b78b770afdfbdd89397",
-  "libraryCommitSha": "eebe7978ae86e44506c5a2dc292a119d58212d88"
+  "generatedAt": "2026-12-29T09:30:24Z",
+  "openapiCommitSha": "7a5920feaf20fb8a6771689df526a4a610b24979",
+  "automationCommitSha": "fc786dd67f32c2fda04b97ab5f9cbfc154deb135",
+  "libraryCommitSha": "5fe99479f8a8393535797d96dbe35b665b4d14a8"
 }

@@ -43,15 +43,22 @@ public class KlarnaResponseInfo {
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetDisputeEmail = false;
 
-  /** The region of operation. */
+  /**
+   * The region of operation. Possible values: * **NA**: North America. * **EU**: Europe. * **CH**:
+   * Switzerland. * **AU**: Australia. * **US**: United States. * **CA**: Canada.
+   */
   public enum RegionEnum {
     AU(String.valueOf("AU")),
+
+    CA(String.valueOf("CA")),
 
     CH(String.valueOf("CH")),
 
     EU(String.valueOf("EU")),
 
-    NA(String.valueOf("NA"));
+    NA(String.valueOf("NA")),
+
+    US(String.valueOf("US"));
 
     private static final Logger LOG = Logger.getLogger(RegionEnum.class.getName());
 
@@ -185,9 +192,12 @@ public class KlarnaResponseInfo {
   }
 
   /**
-   * The region of operation.
+   * The region of operation. Possible values: * **NA**: North America. * **EU**: Europe. * **CH**:
+   * Switzerland. * **AU**: Australia. * **US**: United States. * **CA**: Canada.
    *
-   * @param region The region of operation.
+   * @param region The region of operation. Possible values: * **NA**: North America. * **EU**:
+   *     Europe. * **CH**: Switzerland. * **AU**: Australia. * **US**: United States. * **CA**:
+   *     Canada.
    * @return the current {@code KlarnaResponseInfo} instance, allowing for method chaining
    */
   public KlarnaResponseInfo region(RegionEnum region) {
@@ -197,9 +207,12 @@ public class KlarnaResponseInfo {
   }
 
   /**
-   * The region of operation.
+   * The region of operation. Possible values: * **NA**: North America. * **EU**: Europe. * **CH**:
+   * Switzerland. * **AU**: Australia. * **US**: United States. * **CA**: Canada.
    *
-   * @return region The region of operation.
+   * @return region The region of operation. Possible values: * **NA**: North America. * **EU**:
+   *     Europe. * **CH**: Switzerland. * **AU**: Australia. * **US**: United States. * **CA**:
+   *     Canada.
    */
   @JsonProperty(JSON_PROPERTY_REGION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -208,9 +221,12 @@ public class KlarnaResponseInfo {
   }
 
   /**
-   * The region of operation.
+   * The region of operation. Possible values: * **NA**: North America. * **EU**: Europe. * **CH**:
+   * Switzerland. * **AU**: Australia. * **US**: United States. * **CA**: Canada.
    *
-   * @param region The region of operation.
+   * @param region The region of operation. Possible values: * **NA**: North America. * **EU**:
+   *     Europe. * **CH**: Switzerland. * **AU**: Australia. * **US**: United States. * **CA**:
+   *     Canada.
    */
   @JsonProperty(JSON_PROPERTY_REGION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)

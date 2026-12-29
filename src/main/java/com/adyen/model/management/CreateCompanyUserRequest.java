@@ -23,6 +23,7 @@ import java.util.List;
 
 /** CreateCompanyUserRequest */
 @JsonPropertyOrder({
+  CreateCompanyUserRequest.JSON_PROPERTY_ACCOUNT_ACCESS,
   CreateCompanyUserRequest.JSON_PROPERTY_ACCOUNT_GROUPS,
   CreateCompanyUserRequest.JSON_PROPERTY_ASSOCIATED_MERCHANT_ACCOUNTS,
   CreateCompanyUserRequest.JSON_PROPERTY_EMAIL,
@@ -33,6 +34,12 @@ import java.util.List;
   CreateCompanyUserRequest.JSON_PROPERTY_USERNAME
 })
 public class CreateCompanyUserRequest {
+  public static final String JSON_PROPERTY_ACCOUNT_ACCESS = "accountAccess";
+  private AccountAccess accountAccess;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetAccountAccess = false;
+
   public static final String JSON_PROPERTY_ACCOUNT_GROUPS = "accountGroups";
   private List<String> accountGroups;
 
@@ -89,6 +96,41 @@ public class CreateCompanyUserRequest {
   @JsonIgnore private boolean includeNullValues = false;
 
   public CreateCompanyUserRequest() {}
+
+  /**
+   * accountAccess
+   *
+   * @param accountAccess
+   * @return the current {@code CreateCompanyUserRequest} instance, allowing for method chaining
+   */
+  public CreateCompanyUserRequest accountAccess(AccountAccess accountAccess) {
+    this.accountAccess = accountAccess;
+    isSetAccountAccess = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Get accountAccess
+   *
+   * @return accountAccess
+   */
+  @JsonProperty(JSON_PROPERTY_ACCOUNT_ACCESS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public AccountAccess getAccountAccess() {
+    return accountAccess;
+  }
+
+  /**
+   * accountAccess
+   *
+   * @param accountAccess
+   */
+  @JsonProperty(JSON_PROPERTY_ACCOUNT_ACCESS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAccountAccess(AccountAccess accountAccess) {
+    this.accountAccess = accountAccess;
+    isSetAccountAccess = true; // mark as set
+  }
 
   /**
    * The list of [account groups](https://docs.adyen.com/account/account-structure#account-groups)
@@ -468,7 +510,9 @@ public class CreateCompanyUserRequest {
       return false;
     }
     CreateCompanyUserRequest createCompanyUserRequest = (CreateCompanyUserRequest) o;
-    return Objects.equals(this.accountGroups, createCompanyUserRequest.accountGroups)
+    return Objects.equals(this.accountAccess, createCompanyUserRequest.accountAccess)
+        && Objects.equals(this.isSetAccountAccess, createCompanyUserRequest.isSetAccountAccess)
+        && Objects.equals(this.accountGroups, createCompanyUserRequest.accountGroups)
         && Objects.equals(this.isSetAccountGroups, createCompanyUserRequest.isSetAccountGroups)
         && Objects.equals(
             this.associatedMerchantAccounts, createCompanyUserRequest.associatedMerchantAccounts)
@@ -492,6 +536,8 @@ public class CreateCompanyUserRequest {
   @Override
   public int hashCode() {
     return Objects.hash(
+        accountAccess,
+        isSetAccountAccess,
         accountGroups,
         isSetAccountGroups,
         associatedMerchantAccounts,
@@ -514,6 +560,7 @@ public class CreateCompanyUserRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateCompanyUserRequest {\n");
+    sb.append("    accountAccess: ").append(toIndentedString(accountAccess)).append("\n");
     sb.append("    accountGroups: ").append(toIndentedString(accountGroups)).append("\n");
     sb.append("    associatedMerchantAccounts: ")
         .append(toIndentedString(associatedMerchantAccounts))
@@ -548,6 +595,9 @@ public class CreateCompanyUserRequest {
 
     Map<String, Object> nulls = new HashMap<>();
 
+    if (isSetAccountAccess) {
+      addIfNull(nulls, JSON_PROPERTY_ACCOUNT_ACCESS, this.accountAccess);
+    }
     if (isSetAccountGroups) {
       addIfNull(nulls, JSON_PROPERTY_ACCOUNT_GROUPS, this.accountGroups);
     }

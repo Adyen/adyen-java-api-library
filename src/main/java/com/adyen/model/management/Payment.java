@@ -24,7 +24,11 @@ import java.util.List;
 /** Payment */
 @JsonPropertyOrder({
   Payment.JSON_PROPERTY_CONTACTLESS_CURRENCY,
-  Payment.JSON_PROPERTY_HIDE_MINOR_UNITS_IN_CURRENCIES
+  Payment.JSON_PROPERTY_HIDE_MINOR_UNITS_IN_CURRENCIES,
+  Payment.JSON_PROPERTY_MANUAL_KEY_ENTRY,
+  Payment.JSON_PROPERTY_PRE_AUTHORIZATION,
+  Payment.JSON_PROPERTY_PREFERRED_ALTERNATIVE_PAYMENT_METHOD,
+  Payment.JSON_PROPERTY_TRANSACTION_LIMITS
 })
 public class Payment {
   public static final String JSON_PROPERTY_CONTACTLESS_CURRENCY = "contactlessCurrency";
@@ -39,6 +43,31 @@ public class Payment {
 
   /** Mark when the attribute has been explicitly set. */
   private boolean isSetHideMinorUnitsInCurrencies = false;
+
+  public static final String JSON_PROPERTY_MANUAL_KEY_ENTRY = "manualKeyEntry";
+  private ManualKeyEntry manualKeyEntry;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetManualKeyEntry = false;
+
+  public static final String JSON_PROPERTY_PRE_AUTHORIZATION = "preAuthorization";
+  private PreAuthorization preAuthorization;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetPreAuthorization = false;
+
+  public static final String JSON_PROPERTY_PREFERRED_ALTERNATIVE_PAYMENT_METHOD =
+      "preferredAlternativePaymentMethod";
+  private String preferredAlternativePaymentMethod;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetPreferredAlternativePaymentMethod = false;
+
+  public static final String JSON_PROPERTY_TRANSACTION_LIMITS = "transactionLimits";
+  private TransactionLimits transactionLimits;
+
+  /** Mark when the attribute has been explicitly set. */
+  private boolean isSetTransactionLimits = false;
 
   /**
    * Sets whether attributes with null values should be explicitly included in the JSON payload.
@@ -154,6 +183,185 @@ public class Payment {
   }
 
   /**
+   * Settings for Manual Key Entry (MKE).
+   *
+   * @param manualKeyEntry Settings for Manual Key Entry (MKE).
+   * @return the current {@code Payment} instance, allowing for method chaining
+   */
+  public Payment manualKeyEntry(ManualKeyEntry manualKeyEntry) {
+    this.manualKeyEntry = manualKeyEntry;
+    isSetManualKeyEntry = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Settings for Manual Key Entry (MKE).
+   *
+   * @return manualKeyEntry Settings for Manual Key Entry (MKE).
+   */
+  @JsonProperty(JSON_PROPERTY_MANUAL_KEY_ENTRY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ManualKeyEntry getManualKeyEntry() {
+    return manualKeyEntry;
+  }
+
+  /**
+   * Settings for Manual Key Entry (MKE).
+   *
+   * @param manualKeyEntry Settings for Manual Key Entry (MKE).
+   */
+  @JsonProperty(JSON_PROPERTY_MANUAL_KEY_ENTRY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setManualKeyEntry(ManualKeyEntry manualKeyEntry) {
+    this.manualKeyEntry = manualKeyEntry;
+    isSetManualKeyEntry = true; // mark as set
+  }
+
+  /**
+   * Settings for smart pre-authorization.
+   *
+   * @param preAuthorization Settings for smart pre-authorization.
+   * @return the current {@code Payment} instance, allowing for method chaining
+   */
+  public Payment preAuthorization(PreAuthorization preAuthorization) {
+    this.preAuthorization = preAuthorization;
+    isSetPreAuthorization = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Settings for smart pre-authorization.
+   *
+   * @return preAuthorization Settings for smart pre-authorization.
+   */
+  @JsonProperty(JSON_PROPERTY_PRE_AUTHORIZATION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public PreAuthorization getPreAuthorization() {
+    return preAuthorization;
+  }
+
+  /**
+   * Settings for smart pre-authorization.
+   *
+   * @param preAuthorization Settings for smart pre-authorization.
+   */
+  @JsonProperty(JSON_PROPERTY_PRE_AUTHORIZATION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPreAuthorization(PreAuthorization preAuthorization) {
+    this.preAuthorization = preAuthorization;
+    isSetPreAuthorization = true; // mark as set
+  }
+
+  /**
+   * The alternative payment method (such as a QR code wallet) to show as a button on the
+   * terminal&#39;s payment screen. This lets customers choose that payment method directly, while
+   * they can still select a different one from a list. Specify the [payment method
+   * variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as
+   * the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen
+   * shows a button that lets customers view a list from which they can choose an alternative
+   * payment method.
+   *
+   * @param preferredAlternativePaymentMethod The alternative payment method (such as a QR code
+   *     wallet) to show as a button on the terminal&#39;s payment screen. This lets customers
+   *     choose that payment method directly, while they can still select a different one from a
+   *     list. Specify the [payment method
+   *     variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api)
+   *     as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment
+   *     screen shows a button that lets customers view a list from which they can choose an
+   *     alternative payment method.
+   * @return the current {@code Payment} instance, allowing for method chaining
+   */
+  public Payment preferredAlternativePaymentMethod(String preferredAlternativePaymentMethod) {
+    this.preferredAlternativePaymentMethod = preferredAlternativePaymentMethod;
+    isSetPreferredAlternativePaymentMethod = true; // mark as set
+    return this;
+  }
+
+  /**
+   * The alternative payment method (such as a QR code wallet) to show as a button on the
+   * terminal&#39;s payment screen. This lets customers choose that payment method directly, while
+   * they can still select a different one from a list. Specify the [payment method
+   * variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as
+   * the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen
+   * shows a button that lets customers view a list from which they can choose an alternative
+   * payment method.
+   *
+   * @return preferredAlternativePaymentMethod The alternative payment method (such as a QR code
+   *     wallet) to show as a button on the terminal&#39;s payment screen. This lets customers
+   *     choose that payment method directly, while they can still select a different one from a
+   *     list. Specify the [payment method
+   *     variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api)
+   *     as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment
+   *     screen shows a button that lets customers view a list from which they can choose an
+   *     alternative payment method.
+   */
+  @JsonProperty(JSON_PROPERTY_PREFERRED_ALTERNATIVE_PAYMENT_METHOD)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getPreferredAlternativePaymentMethod() {
+    return preferredAlternativePaymentMethod;
+  }
+
+  /**
+   * The alternative payment method (such as a QR code wallet) to show as a button on the
+   * terminal&#39;s payment screen. This lets customers choose that payment method directly, while
+   * they can still select a different one from a list. Specify the [payment method
+   * variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as
+   * the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen
+   * shows a button that lets customers view a list from which they can choose an alternative
+   * payment method.
+   *
+   * @param preferredAlternativePaymentMethod The alternative payment method (such as a QR code
+   *     wallet) to show as a button on the terminal&#39;s payment screen. This lets customers
+   *     choose that payment method directly, while they can still select a different one from a
+   *     list. Specify the [payment method
+   *     variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api)
+   *     as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment
+   *     screen shows a button that lets customers view a list from which they can choose an
+   *     alternative payment method.
+   */
+  @JsonProperty(JSON_PROPERTY_PREFERRED_ALTERNATIVE_PAYMENT_METHOD)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPreferredAlternativePaymentMethod(String preferredAlternativePaymentMethod) {
+    this.preferredAlternativePaymentMethod = preferredAlternativePaymentMethod;
+    isSetPreferredAlternativePaymentMethod = true; // mark as set
+  }
+
+  /**
+   * Settings for transaction amount limits.
+   *
+   * @param transactionLimits Settings for transaction amount limits.
+   * @return the current {@code Payment} instance, allowing for method chaining
+   */
+  public Payment transactionLimits(TransactionLimits transactionLimits) {
+    this.transactionLimits = transactionLimits;
+    isSetTransactionLimits = true; // mark as set
+    return this;
+  }
+
+  /**
+   * Settings for transaction amount limits.
+   *
+   * @return transactionLimits Settings for transaction amount limits.
+   */
+  @JsonProperty(JSON_PROPERTY_TRANSACTION_LIMITS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public TransactionLimits getTransactionLimits() {
+    return transactionLimits;
+  }
+
+  /**
+   * Settings for transaction amount limits.
+   *
+   * @param transactionLimits Settings for transaction amount limits.
+   */
+  @JsonProperty(JSON_PROPERTY_TRANSACTION_LIMITS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTransactionLimits(TransactionLimits transactionLimits) {
+    this.transactionLimits = transactionLimits;
+    isSetTransactionLimits = true; // mark as set
+  }
+
+  /**
    * Configures whether null values are explicitly serialized in the JSON payload. Default is false.
    */
   public Payment includeNullValues(boolean includeNullValues) {
@@ -187,7 +395,18 @@ public class Payment {
         && Objects.equals(this.isSetContactlessCurrency, payment.isSetContactlessCurrency)
         && Objects.equals(this.hideMinorUnitsInCurrencies, payment.hideMinorUnitsInCurrencies)
         && Objects.equals(
-            this.isSetHideMinorUnitsInCurrencies, payment.isSetHideMinorUnitsInCurrencies);
+            this.isSetHideMinorUnitsInCurrencies, payment.isSetHideMinorUnitsInCurrencies)
+        && Objects.equals(this.manualKeyEntry, payment.manualKeyEntry)
+        && Objects.equals(this.isSetManualKeyEntry, payment.isSetManualKeyEntry)
+        && Objects.equals(this.preAuthorization, payment.preAuthorization)
+        && Objects.equals(this.isSetPreAuthorization, payment.isSetPreAuthorization)
+        && Objects.equals(
+            this.preferredAlternativePaymentMethod, payment.preferredAlternativePaymentMethod)
+        && Objects.equals(
+            this.isSetPreferredAlternativePaymentMethod,
+            payment.isSetPreferredAlternativePaymentMethod)
+        && Objects.equals(this.transactionLimits, payment.transactionLimits)
+        && Objects.equals(this.isSetTransactionLimits, payment.isSetTransactionLimits);
   }
 
   @Override
@@ -196,7 +415,15 @@ public class Payment {
         contactlessCurrency,
         isSetContactlessCurrency,
         hideMinorUnitsInCurrencies,
-        isSetHideMinorUnitsInCurrencies);
+        isSetHideMinorUnitsInCurrencies,
+        manualKeyEntry,
+        isSetManualKeyEntry,
+        preAuthorization,
+        isSetPreAuthorization,
+        preferredAlternativePaymentMethod,
+        isSetPreferredAlternativePaymentMethod,
+        transactionLimits,
+        isSetTransactionLimits);
   }
 
   @Override
@@ -209,6 +436,12 @@ public class Payment {
     sb.append("    hideMinorUnitsInCurrencies: ")
         .append(toIndentedString(hideMinorUnitsInCurrencies))
         .append("\n");
+    sb.append("    manualKeyEntry: ").append(toIndentedString(manualKeyEntry)).append("\n");
+    sb.append("    preAuthorization: ").append(toIndentedString(preAuthorization)).append("\n");
+    sb.append("    preferredAlternativePaymentMethod: ")
+        .append(toIndentedString(preferredAlternativePaymentMethod))
+        .append("\n");
+    sb.append("    transactionLimits: ").append(toIndentedString(transactionLimits)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -239,6 +472,21 @@ public class Payment {
     if (isSetHideMinorUnitsInCurrencies) {
       addIfNull(
           nulls, JSON_PROPERTY_HIDE_MINOR_UNITS_IN_CURRENCIES, this.hideMinorUnitsInCurrencies);
+    }
+    if (isSetManualKeyEntry) {
+      addIfNull(nulls, JSON_PROPERTY_MANUAL_KEY_ENTRY, this.manualKeyEntry);
+    }
+    if (isSetPreAuthorization) {
+      addIfNull(nulls, JSON_PROPERTY_PRE_AUTHORIZATION, this.preAuthorization);
+    }
+    if (isSetPreferredAlternativePaymentMethod) {
+      addIfNull(
+          nulls,
+          JSON_PROPERTY_PREFERRED_ALTERNATIVE_PAYMENT_METHOD,
+          this.preferredAlternativePaymentMethod);
+    }
+    if (isSetTransactionLimits) {
+      addIfNull(nulls, JSON_PROPERTY_TRANSACTION_LIMITS, this.transactionLimits);
     }
 
     return nulls;
