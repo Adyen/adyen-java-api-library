@@ -1,0 +1,21 @@
+{
+  "localStoreName": [
+    {
+      "script": "ja-Hani",
+      "value": "テスト店舗"
+    }
+  ],
+  "localizedAddress": [
+    {
+      "script": "ja-Hani",
+      "fields": {
+        "building": "テストビル",
+        "city": "千代田区",
+        "district": "丸の内",
+        "line1": "1-2-3",
+        "postalCode": "1000005",
+        "prefecture": "東京都"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "data": [
+    {
+      "id": "CERT00000000000000000001",
+      "caChain": ["AQID"],
+      "leaf": "BwgJ",
+      "serialNumber": "1234567890",
+      "subjectDN": "CN=test"
+    }
+  ]
+}
