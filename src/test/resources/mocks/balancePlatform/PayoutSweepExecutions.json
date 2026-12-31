@@ -1,0 +1,31 @@
+{
+  "sweepExecutions": [
+    {
+      "id": "SWPE12345678901234567890123456",
+      "result": "succeeded",
+      "triggeredAt": "2026-02-16T08:00:00+02:00",
+      "resultDetails": {
+        "transferId": "4VXLNP68FCFE5FQ1",
+        "sweepConfigurationDisabled": false
+      }
+    },
+    {
+      "id": "SWPE12345678901234567890123457",
+      "result": "failed",
+      "triggeredAt": "2026-02-17T08:00:00Z",
+      "resultDetails": {
+        "reason": "Counterparty account blocked",
+        "reasonCode": "counterpartyAccountBlocked",
+        "sweepConfigurationDisabled": true
+      }
+    }
+  ],
+  "link": {
+    "next": {
+      "href": "https://balanceplatform-api-test.adyen.com/bcl/v2/balanceAccounts/BA123/sweeps/SWPC123/executions?cursor=next"
+    },
+    "previous": {
+      "href": "https://balanceplatform-api-test.adyen.com/bcl/v2/balanceAccounts/BA123/sweeps/SWPC123/executions?cursor=previous"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "recurringTopUps": [
+    {
+      "id": "TUPC0000000000000000000001",
+      "counterparty": {
+        "transferInstrumentId": "SE000000000000000000000001"
+      },
+      "description": "Monthly account funding",
+      "status": "inactive",
+      "topUpAmount": {
+        "target": {
+          "currency": "EUR",
+          "value": 2000
+        }
+      },
+      "trigger": {
+        "schedule": {
+          "type": "monthly"
+        },
+        "threshold": {
+          "currency": "EUR",
+          "value": 0
+        }
+      }
+    }
+  ],
+  "link": {
+    "next": {
+      "href": "https://balanceplatform-api-test.adyen.com/bcl/v2/balanceAccounts/BA000000000000000000001/recurringTopUps?cursor=next"
+    },
+    "previous": {
+      "href": "https://balanceplatform-api-test.adyen.com/bcl/v2/balanceAccounts/BA000000000000000000001/recurringTopUps?cursor=previous"
+    }
+  }
+}

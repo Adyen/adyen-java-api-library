@@ -1,0 +1,24 @@
+{
+  "id": "TUPC0000000000000000000001",
+  "counterparty": {
+    "transferInstrumentId": "SE000000000000000000000001"
+  },
+  "description": "Daily account funding",
+  "referenceForBeneficiary": "FUNDING123",
+  "status": "active",
+  "topUpAmount": {
+    "fixed": {
+      "currency": "EUR",
+      "value": 1000
+    }
+  },
+  "trigger": {
+    "schedule": {
+      "type": "weekdays"
+    },
+    "threshold": {
+      "currency": "EUR",
+      "value": 100
+    }
+  }
+}
