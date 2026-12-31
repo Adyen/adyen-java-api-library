@@ -1,0 +1,11 @@
+{
+  "id": "SWPE1",
+  "result": "{{RESULT}}",
+  "triggeredAt": "2026-02-16T08:00:00+02:00",
+  "resultDetails": {
+    "reason": "Counterparty account blocked",
+    "reasonCode": "counterpartyAccountBlocked",
+    "sweepConfigurationDisabled": true,
+    "transferId": "4VXLNP68FCFE5FQ1"
+  }
+}

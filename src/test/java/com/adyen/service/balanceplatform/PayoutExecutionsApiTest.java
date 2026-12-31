@@ -100,9 +100,7 @@ public class PayoutExecutionsApiTest extends BaseTest {
   @ValueSource(strings = {"succeeded", "failed", "succeeded,failed"})
   public void testSendsManagedPayoutResultsAsACommaSeparatedString(String results)
       throws Exception {
-    Client client =
-        createMockClientFromResponse(
-            "{\"payoutScheduleExecutions\":[{\"id\":\"PS1\",\"result\":\"failed\"}],\"link\":{}}");
+    Client client = createMockClientFromFile("mocks/balancePlatform/PayoutScheduleExecutions.json");
     RequestOptions options = new RequestOptions().idempotencyKey("managed-executions");
 
     PayoutScheduleExecutions response =

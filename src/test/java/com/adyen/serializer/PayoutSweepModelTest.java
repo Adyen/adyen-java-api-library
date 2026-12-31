@@ -2,6 +2,7 @@ package com.adyen.serializer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.adyen.BaseTest;
 import com.adyen.model.balanceplatform.PayoutSweepExecution;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -9,19 +10,15 @@ import java.time.OffsetDateTime;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-public class PayoutSweepModelTest {
+public class PayoutSweepModelTest extends BaseTest {
 
   @ParameterizedTest
   @CsvSource({"succeeded,SUCCEEDED", "failed,FAILED", "skipped,", "futureResult,"})
   public void testReadsSupportedResultsAndToleratesRemovedOrUnknownResults(
       String wireResult, String expectedResultName) throws Exception {
     String json =
-        "{\"id\":\"SWPE1\",\"result\":\""
-            + wireResult
-            + "\",\"triggeredAt\":\"2026-02-16T08:00:00+02:00\","
-            + "\"resultDetails\":{\"reason\":\"Counterparty account blocked\","
-            + "\"reasonCode\":\"counterpartyAccountBlocked\","
-            + "\"sweepConfigurationDisabled\":true,\"transferId\":\"4VXLNP68FCFE5FQ1\"}}";
+        getFileContents("mocks/balancePlatform/PayoutSweepExecution.json")
+            .replace("{{RESULT}}", wireResult);
 
     PayoutSweepExecution execution = PayoutSweepExecution.fromJson(json);
 
