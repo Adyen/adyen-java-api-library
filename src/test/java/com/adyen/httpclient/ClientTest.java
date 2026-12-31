@@ -9,13 +9,17 @@ import com.adyen.constants.ApiConstants;
 import com.adyen.enums.Environment;
 import com.adyen.enums.Region;
 import com.adyen.model.RequestOptions;
+import com.sun.net.httpserver.HttpServer;
 import java.io.ByteArrayOutputStream;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 import javax.net.ssl.SSLContext;
 import org.apache.hc.client5.http.classic.methods.HttpDelete;
@@ -29,6 +33,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mock;
 
@@ -500,5 +505,39 @@ public class ClientTest extends BaseTest {
     assertNotNull(authorization);
     // Base64 of the UTF-8 bytes of "ws@Company.Test:p\u00e4ssw\u00f6rd\u20ac" (RFC 7617)
     assertEquals("Basic d3NAQ29tcGFueS5UZXN0OnDDpHNzd8O2cmTigqw=", authorization.getValue());
+  }
+
+  @ParameterizedTest
+  @CsvSource({"POST, 429", "POST, 503", "PATCH, 503", "DELETE, 503", "GET, 503"})
+  public void testRequestIsNotRepeatedOnErrorResponse(
+      ApiConstants.HttpMethod httpMethod, int statusCode) throws Exception {
+    AtomicInteger requestCount = new AtomicInteger();
+    HttpServer server =
+        HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+    server.createContext(
+        "/",
+        exchange -> {
+          // only the first request fails, so a repeated request would succeed
+          int status = requestCount.incrementAndGet() == 1 ? statusCode : 200;
+          exchange.sendResponseHeaders(status, -1);
+          exchange.close();
+        });
+    server.start();
+
+    try (AdyenHttpClient client = new AdyenHttpClient()) {
+      String endpoint =
+          "http://" + server.getAddress().getHostString() + ":" + server.getAddress().getPort();
+      Config config = new Config().apiKey("API_KEY");
+
+      HTTPClientException exception =
+          assertThrows(
+              HTTPClientException.class,
+              () -> client.request(endpoint, "{}", config, true, null, httpMethod));
+
+      assertEquals(statusCode, exception.getCode());
+      assertEquals(1, requestCount.get());
+    } finally {
+      server.stop(0);
+    }
   }
 }
